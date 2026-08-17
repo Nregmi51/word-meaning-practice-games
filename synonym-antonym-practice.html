@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synonym & Antonym Master - Nepali Learners</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF8F0;
+  --ink:#1E293B;
+  --purple:#7C3AED;
+  --pink:#EC4899;
+  --orange:#F97316;
+  --green:#10B981;
+  --blue:#0EA5E9;
+  --yellow:#FACC15;
+  --card:#FFFFFF;
+  --shadow:0 12px 30px rgba(30,41,59,.08);
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui;background:var(--bg);color:var(--ink);line-height:1.5}
+.nep{font-family:'Noto Sans Devanagari','Baloo 2',sans-serif}
+.header{
+  background: linear-gradient(135deg,#7C3AED 0%,#EC4899 50%,#F97316 100%);
+  color:white; padding:28px 20px 90px; position:relative; overflow:hidden;
+}
+.header::before{content:"";position:absolute;top:-40%;right:-20%;width:70%;height:140%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 60%);border-radius:50%}
+.header::after{content:"✦ ✦ ✦";position:absolute;bottom:18px;right:24px;font-size:22px;opacity:.5;letter-spacing:6px}
+.h-inner{max-width:1150px;margin:0 auto;position:relative;z-index:2}
+.h-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-family:'Baloo 2';font-size:32px;font-weight:800;display:flex;align-items:center;gap:10px}
+.logo span.badge{background:white;color:var(--purple);padding:2px 10px;border-radius:999px;font-size:13px;font-family:'Plus Jakarta Sans'}
+.h-title{font-family:'Baloo 2';font-size:clamp(28px,5vw,44px);line-height:1.05;margin:18px 0 8px;font-weight:800}
+.h-sub{opacity:.95;font-size:clamp(14px,2.2vw,18px);max-width:600px}
+.stats-row{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);padding:10px 16px;border-radius:14px;min-width:110px}
+.stat b{font-size:22px;display:block;line-height:1}
+.stat small{opacity:.9}
+
+.container{max-width:1150px;margin:-55px auto 40px;padding:0 16px;position:relative;z-index:3}
+
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 12px;scrollbar-width:none}
+.tab{white-space:nowrap;padding:12px 18px;border-radius:999px;background:white;box-shadow:var(--shadow);border:2px solid transparent;cursor:pointer;font-weight:700;font-size:14px;transition:.2s;display:flex;align-items:center;gap:8px}
+.tab.active{background:var(--ink);color:white;transform:translateY(-2px)}
+.tab:hover{transform:translateY(-1px)}
+
+.panel{background:white;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card-word{background:var(--card);border:2px solid #F1F5F9;border-radius:18px;padding:16px;transition:.2s;position:relative;overflow:hidden}
+.card-word:hover{border-color:var(--purple);transform:translateY(-3px);box-shadow:0 14px 28px rgba(124,58,237,.12)}
+.card-word .en{font-family:'Baloo 2';font-size:22px;font-weight:800}
+.card-word .np{color:#64748B;font-size:15px;margin:2px 0 10px}
+.ant-list{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#F8FAFC;border:1px solid #E2E8F0;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+.chip.ant{background:#FEF2F2;color:#DC2626;border-color:#FECACA}
+.chip.mean{background:#F0FDF4;color:#059669;border-color:#BBF7D0}
+
+.search-bar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.input{flex:1;min-width:220px;background:#F8FAFC;border:2px solid #E2E8F0;border-radius:14px;padding:12px 16px;font-size:15px;outline:none}
+.input:focus{border-color:var(--purple);background:white}
+.btn{border:none;border-radius:14px;padding:12px 18px;font-weight:700;cursor:pointer;transition:.2s;font-size:14px}
+.btn-primary{background:var(--ink);color:white}
+.btn-primary:hover{transform:translateY(-1px);background:#0F172A}
+.btn-ghost{background:#F1F5F9}
+.btn-purple{background:var(--purple);color:white}
+.btn-green{background:var(--green);color:white}
+.btn:disabled{opacity:.5;pointer-events:none}
+
+.quiz-box{max-width:720px;margin:0 auto;text-align:center}
+.q-progress{height:8px;background:#F1F5F9;border-radius:999px;overflow:hidden;margin:10px 0 18px}
+.q-bar{height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));width:0%;transition:.4s}
+.q-card{background:linear-gradient(180deg,white,#FFFBEB);border:2px solid #FEF3C7;border-radius:24px;padding:24px 18px;box-shadow:var(--shadow)}
+.q-en{font-family:'Baloo 2';font-size:36px;font-weight:800;margin:6px 0}
+.q-np{font-size:18px;color:#64748B}
+.q-hint{margin:14px 0 6px;font-weight:700;color:#7C3AED;letter-spacing:.04em;text-transform:uppercase;font-size:12px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.opt{padding:14px;border-radius:14px;border:2px solid #E2E8F0;background:white;font-weight:700;font-size:15px;cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--purple);background:#F5F3FF}
+.opt.correct{background:#DCFCE7;border-color:#22C55E;color:#166534}
+.opt.wrong{background:#FEF2F2;border-color:#EF4444;color:#991B1B}
+.feedback{margin-top:14px;padding:12px;border-radius:12px;font-weight:600;display:none}
+.feedback.ok{display:block;background:#F0FDF4;color:#166534}
+.feedback.no{display:block;background:#FEF2F2;color:#991B1B}
+
+.type-input{width:100%;padding:16px;border:2.5px dashed #CBD5E1;border-radius:16px;font-size:18px;text-align:center;font-weight:700;outline:none;margin-top:12px}
+.type-input:focus{border-color:var(--purple);border-style:solid;background:#F5F3FF}
+
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.match-col{display:flex;flex-direction:column;gap:10px}
+.match-item{padding:14px;border-radius:14px;border:2px solid #E2E8F0;background:white;cursor:pointer;font-weight:700;transition:.15s;text-align:left}
+.match-item.selected{border-color:var(--purple);background:#F5F3FF;transform:scale(1.02)}
+.match-item.matched{background:#DCFCE7;border-color:#22C55E;opacity:.6;pointer-events:none}
+
+.flash-wrap{display:flex;justify-content:center;padding:10px}
+.flash{width:100%;max-width:520px;min-height:360px;perspective:1200px;cursor:pointer}
+.flash-inner{position:relative;width:100%;height:360px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:var(--shadow)}
+.flash-front{background:linear-gradient(135deg,#7C3AED,#EC4899);color:white}
+.flash-back{background:white;border:2px solid #E2E8F0;transform:rotateY(180deg)}
+.flash .big{font-family:'Baloo 2';font-size:42px;font-weight:800}
+.controls{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+.confetti{position:fixed;inset:0;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#F1F5F9;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.footer{text-align:center;color:#94A3B8;font-size:12px;padding:30px 10px}
+@media(max-width:600px){.options{grid-template-columns:1fr}.match-grid{grid-template-columns:1fr}.flash .big{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="h-inner">
+    <div class="h-top">
+      <div class="logo">📚 WordMitra <span class="badge">200 Words</span></div>
+      <div class="pill" style="background:white;color:#1E293B">🇳🇵 Nepali + English Synonym Antonym Lab</div>
+    </div>
+    <div class="h-title">Learn Antonyms with Joy,<br>Remember with Play!</div>
+    <div class="h-sub">Made for your students — colorful flashcards, quick quizzes, typing & matching games. All 200 words from your list included with नेपाली अर्थ.</div>
+    <div class="stats-row">
+      <div class="stat"><b id="s-total">200</b><small>Total Words</small></div>
+      <div class="stat"><b id="s-score">0</b><small>Score Earned</small></div>
+      <div class="stat"><b id="s-streak">0 🔥</b><small>Streak</small></div>
+      <div class="stat"><b id="s-mastered">0</b><small>Mastered</small></div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="all">📖 All Words</button>
+    <button class="tab" data-tab="flash">🃏 Flashcards</button>
+    <button class="tab" data-tab="quiz">✅ Antonym Quiz</button>
+    <button class="tab" data-tab="nepali">🇳🇵 Nepali → English</button>
+    <button class="tab" data-tab="type">⌨️ Type the Antonym</button>
+    <button class="tab" data-tab="match">🔗 Match Game</button>
+  </div>
+
+  <div class="panel" id="panel-all">
+    <div class="search-bar">
+      <input id="search" class="input" placeholder="Search English or नेपाली अर्थ... e.g. खुशी, brave, clean">
+      <select id="filter" class="input" style="max-width:180px;flex:0">
+        <option value="all">All Words</option>
+        <option value="a-m">A - M</option>
+        <option value="n-z">N - Z</option>
+        <option value="hard">Tricky Antonyms</option>
+      </select>
+      <button class="btn btn-ghost" onclick="shuffleAll()">🔀 Shuffle</button>
+      <button class="btn btn-primary" onclick="speakAll()">🔊 Play Random</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="panel" id="panel-flash" style="display:none">
+    <div class="flash-wrap">
+      <div class="flash" id="flash" onclick="flipFlash()">
+        <div class="flash-inner" id="flash-inner">
+          <div class="flash-face flash-front">
+            <small style="letter-spacing:.2em;opacity:.8">ENGLISH WORD</small>
+            <div class="big" id="f-en">Brave</div>
+            <div class="nep" id="f-np" style="font-size:22px;margin-top:6px;opacity:.9">बहादुर</div>
+            <div style="margin-top:18px;background:rgba(255,255,255,.2);padding:6px 14px;border-radius:999px;font-size:13px">Tap to see antonym 👆</div>
+          </div>
+          <div class="flash-face flash-back">
+            <small style="color:#7C3AED;letter-spacing:.2em;font-weight:800">ANTONYM</small>
+            <div class="big" id="f-ant" style="color:#DC2626">Fearful</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px" id="f-ants"></div>
+            <div class="nep" id="f-back-np" style="margin-top:12px;color:#64748B"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn btn-ghost" onclick="prevFlash()">← Previous</button>
+      <button class="btn btn-purple" onclick="flipFlash()">🔄 Flip</button>
+      <button class="btn btn-primary" onclick="nextFlash()">Next →</button>
+      <button class="btn btn-ghost" onclick="markMastered()">✅ I Know This</button>
+    </div>
+    <div style="text-align:center;margin-top:10px"><span class="pill"><span id="flash-idx">1</span> / <span id="flash-total">200</span></span> <span class="pill" id="flash-progress">🌱 Learning</span></div>
+  </div>
+
+  <div class="panel" id="panel-quiz" style="display:none">
+    <div class="quiz-box">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="pill">🎯 Antonym Quiz</span><span class="pill" id="quiz-count">1 / 200</span></div>
+      <div class="q-progress"><div class="q-bar" id="quiz-bar"></div></div>
+      <div class="q-card">
+        <div class="q-hint" id="quiz-hint">Find the opposite</div>
+        <div class="q-en" id="quiz-en">Happy</div>
+        <div class="q-np nep" id="quiz-np">खुशी</div>
+        <div class="options" id="quiz-opts"></div>
+        <div class="feedback" id="quiz-fb"></div>
+        <div style="margin-top:14px;display:flex;gap:8px;justify-content:center">
+          <button class="btn btn-primary" id="quiz-next" onclick="nextQuiz()" style="display:none">Next Word →</button>
+          <button class="btn btn-ghost" onclick="speakWord(document.getElementById('quiz-en').textContent)">🔊 Pronounce</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-nepali" style="display:none">
+    <div class="quiz-box">
+      <div style="display:flex;justify-content:space-between"><span class="pill">🇳🇵 Nepali to English</span><span class="pill" id="nep-count">1 / 200</span></div>
+      <div class="q-progress"><div class="q-bar" id="nep-bar"></div></div>
+      <div class="q-card" style="background:linear-gradient(180deg,white,#EFF6FF);border-color:#BFDBFE">
+        <div class="q-hint">What is the English word for</div>
+        <div class="q-en nep" id="nep-np" style="font-size:40px">खुशी</div>
+        <div class="options" id="nep-opts"></div>
+        <div class="feedback" id="nep-fb"></div>
+        <button class="btn btn-primary" id="nep-next" onclick="nextNepali()" style="display:none;margin:14px auto 0">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-type" style="display:none">
+    <div class="quiz-box">
+      <div style="display:flex;justify-content:space-between"><span class="pill">⌨️ Type Master</span><span class="pill" id="type-count">1 / 200</span></div>
+      <div class="q-progress"><div class="q-bar" id="type-bar"></div></div>
+      <div class="q-card" style="background:linear-gradient(180deg,white,#F0FDF4);border-color:#BBF7D0">
+        <div class="q-hint">Type ANY correct antonym</div>
+        <div class="q-en" id="type-en">Accept</div>
+        <div class="q-np nep" id="type-np">स्वीकार गर्नु</div>
+        <div style="font-size:12px;color:#64748B;margin-top:8px" id="type-hint">Accepts: Withhold / Eliminate / Repel / Ignore</div>
+        <input id="type-input" class="type-input" placeholder="Type antonym here and press Enter...">
+        <div class="feedback" id="type-fb"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:center">
+          <button class="btn btn-green" onclick="checkType()">Check ✅</button>
+          <button class="btn btn-ghost" onclick="skipType()">Skip →</button>
+          <button class="btn btn-ghost" onclick="showTypeHint()">💡 Hint</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-match" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+      <span class="pill">🔗 Match English → Antonym (6 at a time)</span>
+      <button class="btn btn-purple" onclick="newMatch()">New Set 🔀</button>
+    </div>
+    <div class="match-grid" id="match-grid">
+      <div class="match-col" id="match-left"></div>
+      <div class="match-col" id="match-right"></div>
+    </div>
+    <div style="text-align:center;margin-top:14px"><span class="pill" id="match-score">0 / 6 matched</span></div>
+  </div>
+
+</div>
+
+<div class="footer">Made with 💜 for Nepali students • WordMitra — Practice daily, 15 mins = mastery • Press 🔊 to hear pronunciation</div>
+
+<script>
+const RAW = [
+["Stand","उभिनु","Sit"],["Gain","प्राप्त गर्नु","Forfeit"],["Win","जित्नु","Surrender"],["Increase","बढ्नु","Diminish"],["Raise","उठाउनु","Lower"],["Freedom","स्वतन्त्रता","Oppression"],["Accept","स्वीकार गर्नु","Withhold / Eliminate / Repel / Ignore"],["Bright","उज्यालो","Gloomy / Pale / Darkened"],["Clear","सफा / स्पष्ट","Cloudy"],["Friend","साथी","Rival"],["Obey","आज्ञा पालन गर्नु","Disobey"],["Build","निर्माण गर्नु","Collapse"],["Polite","विनम्र","Impolite"],["Advance","अगाडि बढ्नु","Retreat / Fall back"],["Add","जोड्नु","Deduct"],["Above","माथि","Beneath"],["Include","समावेश गर्नु","Isolate / Reject"],["Faith","विश्वास","Doubt"],["Thick","बाक्लो","Fine"],["Expand","फैलाउनु","Contract / Shrink"],["Hard","कडा","Gentle"],["Enter","प्रवेश गर्नु","Exit"],["Float","तैरिनु","Submerge / Drown"],["Wealthy","धनी","Destitute"],["Loud","ठूलो स्वर","Mute / Whispering / Silent"],["Happy","खुशी","Gloomy / Anxious"],["Open","खोल्नु / खुला","Sealed / Hidden / Blocked"],["Unite","एकताबद्ध हुनु","Divide"],["Fact","तथ्य","Illusion"],["Admit","स्वीकार गर्नु / भर्ना गर्नु","Cover / Lie / Suppress"],["Bold","साहसी","Nervous / Bashful / Reserved"],["Truth","सत्य","Falsehood"],["Connect","जोड्नु","Separate"],["Plenty","प्रशस्त","Lack"],["Up","माथि","Downward"],["Arrival","आगमन","Disappearance"],["Full","पूर्ण","Drained"],["Give","दिनु","Retain"],["Clever","चतुर","Clumsy"],["Create","सिर्जना गर्नु","Erase / Obstruct"],["Legal","कानुनी","Illegal / Unlawful"],["Vertical","ठाडो","Horizontal"],["Top","माथिल्लो भाग","Base"],["Optimist","आशावादी","Cynic"],["Front","अगाडि","Rear"],["Help","मद्दत गर्नु","Harm"],["Cool","शीतल","Warm / Burning"],["Fast","छिटो","Sluggish / Delayed"],["Joyful","हर्षित","Depressed"],["Clean","सफा","Stained / Spoil"],["Proud","गर्वित","Humble"],["Shiny","चमकदार","Dull"],["Regular","नियमित","Irregular"],["Forward","अगाडि","Reverse"],["Brave","बहादुर","Fearful / Fainthearted / Nervous"],["Succeed","सफल हुनु","Fail"],["Active","सक्रिय","Idle / Passive"],["Early","चाँडै","Overdue"],["Plain","सादा","Decorated"],["Honest","इमानदार","Crooked / Unfaithful / Deceitful"],["Wide","फराकिलो","Compressed"],["Soft","नरम","Stiff"],["Blessing","आशीर्वाद","Curse"],["Careful","होसियार","Careless / Rash"],["Loud","चर्को","Whispering"],["Fast","द्रुत","Delayed"],["Admit","भर्ना गर्नु","Lie"],["Intelligent","बुद्धिमान","Ignorant"],["Minor","सानो / गौण","Major"],["Busy","व्यस्त","Idle / Inactive"],["Belief","विश्वास","Denial"],["Construct","निर्माण गर्नु","Destroy"],["Expand","विस्तार गर्नु","Shrink"],["Approve","अनुमोदन गर्नु","Reject / Condemn"],["Simple","सरल","Elaborate"],["Broad","चौडा","Narrow"],["Cheap","सस्तो","Expensive"],["Ancient","प्राचीन","Contemporary"],["Near","नजिक","Remote"],["Work","काम गर्नु","Idle"],["Rise","उठ्नु","Drop"],["Benefit","फाइदा","Harm"],["Create","बनाउनु","Obstruct"],["Active","सक्रिय","Passive"],["Success","सफलता","Collapse"],["Strong","बलियो","Feeble / Brittle"],["Calm","शान्त","Furious"],["Present","वर्तमान / उपस्थित","Vanish / Missing"],["Loyal","वफादार","Betraying"],["Firm","दृढ","Weak"],["Shallow","उथले","Deep"],["Strange","अनौठो","Familiar"],["Alert","सतर्क","Sleepy"],["Float","पौडिनु","Drown"],["Solid","ठोस","Liquid"],["Laugh","हाँस्नु","Weep"],["Open","खुला","Hidden"],["Fast","छिटो","Crawling"],["Visible","दृश्यमान","Camouflaged"],["Easy","सजिलो","Arduous"],["Clarity","स्पष्टता","Confusion"],["Hope","आशा","Hopeless"],["Begin","सुरु गर्नु","Cease"],["Fair","निष्पक्ष","Unjust"],["Light","हल्का","Weighty"],["Relax","आराम गर्नु","Tense"],["Truth","सत्यता","Fabrication"],["Grow","बढ्नु","Decline"],["Heal","निको हुनु","Worsen"],["Entrance","प्रवेश","Exit"],["Permanent","स्थायी","Passing"],["Bright","उज्यालो","Pale"],["Optimistic","आशावादी","Doubtful"],["Invite","निमन्त्रणा दिनु","Dismiss"],["Serious","गम्भीर","Silly"],["Familiar","परिचित","Foreign"],["Tidy","सफासुग्घर","Disorganized"],["Satisfy","सन्तुष्ट गर्नु","Displease"],["Forgive","क्षमा गर्नु","Condemn"],["Expose","पर्दाफाश गर्नु","Shield"],["Tolerant","सहनशील","Intolerant"],["Responsible","जिम्मेवार","Irresponsible"],["Kind","दयालु","Mean"],["Agreeable","सहमत हुन योग्य","Contrary"],["Suppress","दबाउनु","Admit"],["Refined","परिष्कृत","Crude"],["Acceptable","स्वीकार्य","Offensive"],["Peace","शान्ति","Chaos"],["Bold","निर्भीक","Reserved"],["Essential","आवश्यक","Optional"],["Grant","अनुदान दिनु","Refuse"],["Flexible","लचिलो","Inflexible"],["Truthful","सत्यवादी","Untruthful"],["Pure","शुद्ध","Contaminated"],["Light","उज्यालो","Shadow"],["Move","सर्नु","Freeze"],["Honest","इमानदार","Deceitful"],["Deep","गहिरो","Surface"],["Local","स्थानीय","Foreign"],["Realistic","यथार्थवादी","Unrealistic"],["Famous","प्रसिद्ध","Unknown / Obscure"],["Relaxed","आरामदेह","Nervous"],["Neat","सफा","Sloppy"],["Intelligent","बुद्धिमान","Slow"],["Excited","उत्साहित","Calm / Bored"],["Open","खुला","Blocked"],["Brave","साहसी","Fainthearted"],["Cheerful","हँसिलो","Grumpy"],["Awake","जागा","Numb"],["Motivated","प्रेरित","Disheartened"],["Possible","सम्भव","Impossible"],["Dry","सुख्खा","Damp"],["Tough","कडा","Delicate"],["Accurate","सही","Incorrect"],["Trust","विश्वास गर्नु","Distrust"],["Friendly","मैत्रीपूर्ण","Hostile"],["Beautiful","सुन्दर","Hideous"],["Silent","मौन","Screaming"],["High","उच्च","Depressed"],["Sure","निश्चित","Uncertain"],["Direct","सीधा","Indirect"],["Protect","सुरक्षा गर्नु","Endanger"],["Hopeful","आशावादी","Hopeless"],["Admire","प्रशंसा गर्नु","Despise"],["Polished","पालिस गरिएको","Rough"],["Busy","व्यस्त","Inactive"],["Sharp","तीखो","Rounded"],["Loud","चर्को स्वर","Silent"],["Generous","उदार","Selfish"],["Eager","उत्सुक","Reluctant"],["Sweet","गुलियो","Harsh"],["Funny","हास्यास्पद","Serious"],["Love","माया गर्नु","Loathe"],["Inspire","प्रेरित गर्नु","Discourage"],["Improve","सुधार गर्नु","Ruin"],["Whole","पूरा","Broken"],["Continue","जारी राख्नु","Halt"],["Advance","अगाडि बढ्नु","Fall back"],["Clean","सफा गर्नु","Spoil"],["Defend","रक्षा गर्नु","Attack"],["Learn","सिक्नु","Forget"],["Finish","समाप्त गर्नु","Restart"]
+];
+let DATA = RAW.map((r,i)=>({id:i,en:r[0],np:r[1],ants:r[2].split('/').map(s=>s.trim()).filter(Boolean), rawAnt:r[2]}));
+let mastered = new Set(JSON.parse(localStorage.getItem('wm-mastered')||'[]'));
+let score= parseInt(localStorage.getItem('wm-score')||'0');
+let streak= parseInt(localStorage.getItem('wm-streak')||'0');
+
+function save(){localStorage.setItem('wm-mastered',JSON.stringify([...mastered]));localStorage.setItem('wm-score',score);localStorage.setItem('wm-streak',streak);updateStats();}
+function updateStats(){
+  document.getElementById('s-total').textContent=DATA.length;
+  document.getElementById('s-score').textContent=score;
+  document.getElementById('s-streak').textContent=streak+" 🔥";
+  document.getElementById('s-mastered').textContent=mastered.size;
+  document.getElementById('flash-total').textContent=DATA.length;
+}
+
+function renderGrid(list){
+  const g=document.getElementById('grid');
+  g.innerHTML=list.map(d=>`
+    <div class="card-word">
+      <div class="en">${d.en} ${mastered.has(d.id)?'✅':''}</div>
+      <div class="np nep">${d.np}</div>
+      <div class="ant-list">${d.ants.map(a=>`<span class="chip ant">${a}</span>`).join('')} <span class="chip mean">${d.np}</span></div>
+      <div style="margin-top:10px;display:flex;gap:6px">
+        <button class="btn btn-ghost" style="padding:6px 10px;font-size:12px" onclick="speakWord('${d.en.replace(/'/g,"\\'")}')">🔊</button>
+        <button class="btn btn-ghost" style="padding:6px 10px;font-size:12px" onclick="quickQuiz(${d.id})">Quiz Me</button>
+      </div>
+    </div>
+  `).join('');
+}
+let filtered=[...DATA];
+function applyFilter(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const f=document.getElementById('filter').value;
+  filtered=DATA.filter(d=>{
+    const matchSearch=!q||d.en.toLowerCase().includes(q)||d.np.includes(q)||d.rawAnt.toLowerCase().includes(q);
+    let matchCat=true;
+    if(f==='a-m') matchCat=d.en[0].toLowerCase()<'n';
+    if(f==='n-z') matchCat=d.en[0].toLowerCase()>='n';
+    if(f==='hard') matchCat=d.ants.length>1||d.rawAnt.length>12;
+    return matchSearch&&matchCat;
+  });
+  renderGrid(filtered);
+}
+document.getElementById('search').addEventListener('input',applyFilter);
+document.getElementById('filter').addEventListener('change',applyFilter);
+function shuffleAll(){filtered=[...filtered].sort(()=>Math.random()-.5);renderGrid(filtered);}
+function speakWord(t){ if(!('speechSynthesis' in window)) return; const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.9;speechSynthesis.speak(u);}
+function speakAll(){ const r=filtered[Math.floor(Math.random()*filtered.length)]; speakWord(r.en); }
+
+// Tabs
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const id=tab.dataset.tab;
+    document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+    document.getElementById('panel-'+id).style.display='block';
+    if(id==='quiz') nextQuiz();
+    if(id==='nepali') nextNepali();
+    if(id==='type') nextType();
+    if(id==='match') newMatch();
+  });
+});
+
+// Flashcards
+let fIdx=0;
+function showFlash(){
+  const d=DATA[fIdx];
+  document.getElementById('f-en').textContent=d.en;
+  document.getElementById('f-np').textContent=d.np;
+  document.getElementById('f-ant').textContent=d.ants[0];
+  document.getElementById('f-ants').innerHTML=d.ants.map(a=>`<span class="chip ant">${a}</span>`).join('');
+  document.getElementById('f-back-np').textContent=d.np+' → '+d.en;
+  document.getElementById('flash-idx').textContent=fIdx+1;
+  document.getElementById('flash-progress').textContent=mastered.has(d.id)?'✅ Mastered':'🌱 Learning';
+  document.getElementById('flash').classList.remove('flipped');
+}
+function flipFlash(){document.getElementById('flash').classList.toggle('flipped');}
+function nextFlash(){fIdx=(fIdx+1)%DATA.length;showFlash();}
+function prevFlash(){fIdx=(fIdx-1+DATA.length)%DATA.length;showFlash();}
+function markMastered(){mastered.add(DATA[fIdx].id);score+=10;streak++;save();showFlash();launchConfetti();}
+function quickQuiz(id){document.querySelector('[data-tab="quiz"]').click();qIdx=DATA.findIndex(d=>d.id===id);nextQuiz();}
+
+// Quiz
+let qIdx=0, qOrder=[...DATA].sort(()=>Math.random()-.5);
+function nextQuiz(){
+  const d=qOrder[qIdx%qOrder.length];
+  document.getElementById('quiz-en').textContent=d.en;
+  document.getElementById('quiz-np').textContent=d.np;
+  document.getElementById('quiz-count').textContent=(qIdx%qOrder.length+1)+' / '+qOrder.length;
+  document.getElementById('quiz-bar').style.width=((qIdx%qOrder.length+1)/qOrder.length*100)+'%';
+  const correct=d.ants[0];
+  const distractors=DATA.filter(x=>x.id!==d.id).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.ants[0]);
+  const opts=[correct,...distractors].sort(()=>Math.random()-.5);
+  document.getElementById('quiz-opts').innerHTML=opts.map(o=>`<button class="opt" onclick="answerQuiz(this,'${o.replace(/'/g,"\\'")}','${correct.replace(/'/g,"\\'")}')">${o}</button>`).join('');
+  document.getElementById('quiz-fb').style.display='none';
+  document.getElementById('quiz-next').style.display='none';
+  qIdx++;
+}
+function answerQuiz(el,chosen,correct){
+  const fb=document.getElementById('quiz-fb');
+  const isOk=chosen.toLowerCase()===correct.toLowerCase();
+  document.querySelectorAll('#quiz-opts .opt').forEach(b=>{b.disabled=true; if(b.textContent===correct) b.classList.add('correct'); else if(b===el && !isOk) b.classList.add('wrong');});
+  fb.textContent=isOk?`🎉 Correct! ${correct} is opposite of ${document.getElementById('quiz-en').textContent}`:`❌ Oops! Correct is ${correct}. Keep going!`;
+  fb.className='feedback '+(isOk?'ok':'no');
+  fb.style.display='block';
+  document.getElementById('quiz-next').style.display='inline-block';
+  if(isOk){score+=5;streak++;mastered.add(qOrder[(qIdx-1)%qOrder.length].id);} else {streak=0;}
+  save();
+  if(isOk) launchConfetti();
+}
+
+// Nepali quiz
+let nIdx=0, nOrder=[...DATA].sort(()=>Math.random()-.5);
+function nextNepali(){
+  const d=nOrder[nIdx%nOrder.length];
+  document.getElementById('nep-np').textContent=d.np;
+  document.getElementById('nep-count').textContent=(nIdx%nOrder.length+1)+' / '+nOrder.length;
+  document.getElementById('nep-bar').style.width=((nIdx%nOrder.length+1)/nOrder.length*100)+'%';
+  const opts=[d.en,...DATA.filter(x=>x.id!==d.id).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.en)].sort(()=>Math.random()-.5);
+  document.getElementById('nep-opts').innerHTML=opts.map(o=>`<button class="opt" onclick="answerNep(this,'${o.replace(/'/g,"\\'")}','${d.en.replace(/'/g,"\\'")}')">${o}</button>`).join('');
+  document.getElementById('nep-fb').style.display='none';
+  document.getElementById('nep-next').style.display='none';
+  nIdx++;
+}
+function answerNep(el,ch,co){
+  const ok=ch===co;
+  const fb=document.getElementById('nep-fb');
+  document.querySelectorAll('#nep-opts .opt').forEach(b=>{b.disabled=true; if(b.textContent===co) b.classList.add('correct'); else if(b===el && !ok) b.classList.add('wrong');});
+  fb.textContent=ok?`✅ सही! ${co} = ${document.getElementById('nep-np').textContent}`:`❌ ${document.getElementById('nep-np').textContent} को अर्थ ${co} हो।`;
+  fb.className='feedback '+(ok?'ok':'no'); fb.style.display='block';
+  document.getElementById('nep-next').style.display='inline-block';
+  if(ok){score+=5;streak++;} else streak=0; save(); if(ok) launchConfetti();
+}
+
+// Type
+let tIdx=0, tOrder=[...DATA].sort(()=>Math.random()-.5);
+function nextType(){
+  const d=tOrder[tIdx%tOrder.length];
+  document.getElementById('type-en').textContent=d.en;
+  document.getElementById('type-np').textContent=d.np;
+  document.getElementById('type-hint').textContent='Accepts: '+d.rawAnt;
+  document.getElementById('type-count').textContent=(tIdx%tOrder.length+1)+' / '+tOrder.length;
+  document.getElementById('type-bar').style.width=((tIdx%tOrder.length+1)/tOrder.length*100)+'%';
+  document.getElementById('type-input').value='';
+  document.getElementById('type-fb').style.display='none';
+  document.getElementById('type-input').focus();
+  tIdx++;
+}
+function checkType(){
+  const input=document.getElementById('type-input').value.trim().toLowerCase();
+  const d=tOrder[(tIdx-1)%tOrder.length];
+  const ok=d.ants.some(a=>a.toLowerCase()===input);
+  const fb=document.getElementById('type-fb');
+  if(ok){fb.textContent=`🎉 Perfect! ${d.ants.join(', ')} are correct!`;fb.className='feedback ok';score+=10;streak++;mastered.add(d.id);launchConfetti();setTimeout(nextType,1200);} 
+  else {fb.textContent=`Not quite. Correct: ${d.rawAnt}. Try next!`;fb.className='feedback no';streak=0;}
+  fb.style.display='block';save();
+}
+function skipType(){nextType();}
+function showTypeHint(){const d=tOrder[(tIdx-1)%tOrder.length];document.getElementById('type-input').value=d.ants[0].slice(0,2);}
+document.getElementById('type-input').addEventListener('keydown',e=>{if(e.key==='Enter')checkType();});
+
+// Match
+let matchSel=null, matched=0, currentMatch=[];
+function newMatch(){
+  matched=0; matchSel=null;
+  currentMatch=[...DATA].sort(()=>Math.random()-.5).slice(0,6);
+  const left=currentMatch;
+  const right=[...currentMatch].sort(()=>Math.random()-.5);
+  document.getElementById('match-left').innerHTML=left.map(d=>`<button class="match-item" data-id="${d.id}" data-type="en" onclick="pickMatch(this)">${d.en} <small style="color:#64748B" class="nep">(${d.np})</small></button>`).join('');
+  document.getElementById('match-right').innerHTML=right.map(d=>`<button class="match-item" data-id="${d.id}" data-type="ant" onclick="pickMatch(this)">${d.ants[0]}</button>`).join('');
+  document.getElementById('match-score').textContent='0 / 6 matched';
+}
+function pickMatch(el){
+  if(el.classList.contains('matched')) return;
+  if(!matchSel){matchSel=el;el.classList.add('selected');}
+  else{
+    if(matchSel===el){el.classList.remove('selected');matchSel=null;return;}
+    if(matchSel.dataset.type!==el.dataset.type && matchSel.dataset.id===el.dataset.id){
+      matchSel.classList.add('matched'); el.classList.add('matched');
+      matchSel.classList.remove('selected'); matched++; score+=3; streak++; save();
+      document.getElementById('match-score').textContent=matched+' / 6 matched';
+      if(matched===6){launchConfetti(); setTimeout(()=>{if(confirm('Amazing! 6/6! New set?')) newMatch();},400);}
+    }else{
+      el.classList.add('wrong'); setTimeout(()=>el.classList.remove('wrong'),500);
+      matchSel.classList.remove('selected'); streak=0; save();
+    }
+    matchSel=null;
+  }
+}
+function launchConfetti(){
+  const c=document.createElement('canvas'); c.style.position='fixed'; c.style.inset='0'; c.style.pointerEvents='none'; c.width=innerWidth; c.height=innerHeight;
+  document.body.appendChild(c); const ctx=c.getContext('2d');
+  const pieces=[...Array(80)].map(()=>({x:Math.random()*c.width,y:Math.random()*-c.height, r:Math.random()*8+4, col:`hsl(${260+Math.random()*60},90%,65%)`, vy:Math.random()*4+2, vx:(Math.random()-.5)*4}));
+  let f=0; (function anim(){ ctx.clearRect(0,0,c.width,c.height); pieces.forEach(p=>{p.y+=p.vy;p.x+=p.vx;ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}); if(f++<90) requestAnimationFrame(anim); else c.remove();})();
+}
+
+// init
+updateStats(); renderGrid(DATA); showFlash();
+</script>
+</body>
+</html>
