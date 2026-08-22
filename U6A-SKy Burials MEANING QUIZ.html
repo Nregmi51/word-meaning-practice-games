@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Word Match Challenge - Unit 6</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f0f4f8;
+            --card: #ffffff;
+            --primary: #2563eb; /* Blue */
+            --success: #10b981; /* Green */
+            --error: #ef4444; /* Red */
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-dark);
+            overflow: hidden; /* Prevent scroll bounce on mobile */
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .game-container {
+            max-width: 600px;
+            margin: 0 auto;
+            height: 100vh; /* Use full viewport height */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Bar */
+        .header-bar {
+            background: white;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .score-box {
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Word Display Area */
+        .word-display {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .current-word {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            text-transform: capitalize;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .instruction {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Options Grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            padding: 1rem;
+            padding-bottom: 2rem;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 1.5rem 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 100px; /* Large touch target */
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+
+        .option-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Feedback States */
+        .option-btn.correct {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+            animation: pulse 0.5s;
+        }
+
+        .option-btn.wrong {
+            background: var(--error);
+            border-color: var(--error);
+            color: white;
+            animation: shake 0.5s;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Feedback Overlay */
+        .feedback-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            z-index: 100;
+            width: 80%;
+            max-width: 300px;
+            display: none;
+        }
+
+        .nepali-meaning {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 1.5rem;
+            margin-top: 0.5rem;
+            color: #fbbf24; /* Yellow text for contrast */
+        }
+
+        /* Start/End Screens */
+        .overlay-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.25rem;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+            margin-top: 2rem;
+        }
+
+        .hidden { display: none !important; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Game Container -->
+    <div class="game-container">
+        
+        <!-- Header -->
+        <div class="header-bar">
+            <div>
+                <p class="text-xs text-gray-400 uppercase tracking-wide">Unit 6</p>
+                <h1 class="text-lg font-bold text-gray-800">Word Match</h1>
+            </div>
+            <div class="score-box">
+                <span id="scoreDisplay">0</span> / <span id="totalDisplay">17</span>
+            </div>
+        </div>
+
+        <!-- Word Area -->
+        <div class="word-display">
+            <p class="instruction">Tap the correct meaning:</p>
+            <div id="currentWord" class="current-word">Loading...</div>
+        </div>
+
+        <!-- Options Area -->
+        <div id="optionsGrid" class="options-grid">
+            <!-- Buttons generated by JS -->
+        </div>
+
+    </div>
+
+    <!-- Feedback Popup (appears after correct answer) -->
+    <div id="feedbackPopup" class="feedback-popup">
+        <div class="text-4xl mb-2">&#10003;</div>
+        <p id="feedbackEn" class="text-lg font-semibold">Meaning</p>
+        <p id="feedbackNe" class="nepali-meaning">Nepali</p>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="startScreen" class="overlay-screen">
+        <h2 class="text-3xl font-bold text-blue-600 mb-4">Vocabulary Challenge</h2>
+        <p class="text-gray-500 mb-8">Match the words from "Sky Burials" with their correct meanings.</p>
+        <button onclick="startGame()" class="btn-primary">Start Game</button>
+    </div>
+
+    <!-- End Screen -->
+    <div id="endScreen" class="overlay-screen hidden">
+        <h2 class="text-2xl font-bold text-gray-800 mb-2">Great Job!</h2>
+        <p class="text-gray-500 mb-2">Your final score:</p>
+        <div id="finalScore" class="text-6xl font-bold text-blue-600 mb-4">0</div>
+        <p class="text-gray-400 text-sm mb-6">You reviewed 17 difficult words.</p>
+        <button onclick="restartGame()" class="btn-primary">Play Again</button>
+    </div>
+
+    <script>
+        // Word Data from Unit 6
+        const words = [
+            { word: "Traditional", en: "Following or belonging to the customs", ne: "परम्परागत" },
+            { word: "Forbidden", en: "Not allowed", ne: "निषेध गरिएको" },
+            { word: "Fascination", en: "Very strong attraction", ne: "धेरै आकर्षण" },
+            { word: "Bluntly", en: "In a direct or rude way", ne: "सिधै वा स्पष्ट रूपमा" },
+            { word: "Isolated", en: "Far away from other places", ne: "दुर्गम वा एक्लिएको" },
+            { word: "Monastery", en: "A building where monks live", ne: "गुम्बा वा विहार" },
+            { word: "Foreigners", en: "People from another country", ne: "विदेशीहरू" },
+            { word: "Slab", en: "A thick, flat piece of stone", ne: "ढुङ्गाको समतल टुक्रा" },
+            { word: "Profound", en: "Very great", ne: "गहिरो वा ठूलो" },
+            { word: "Frenzy", en: "Great activity and strong emotion", ne: "उन्माद वा हतार" },
+            { word: "Gruesome", en: "Very unpleasant and filling with horror", ne: "बीभत्स वा भयानक" },
+            { word: "Vessel", en: "A container", ne: "शरीर वा भाँडो" },
+            { word: "Transmigrated", en: "Passed into a different body after death", ne: "पुनर्जन्म भएको" },
+            { word: "Pulverised", en: "Made into a fine powder", ne: "धुलो बनाउनु" },
+            { word: "Omen", en: "A sign of what will happen in future", ne: "शकुन वा भविष्यको संकेत" },
+            { word: "Engrossed", en: "Involved with whole attention", ne: "तल्लीन वा मग्न" },
+            { word: "Maturity", en: "State of being fully developed", ne: "परिपरिष्कृत वा परिपक्वता" }
+        ];
+
+        let score = 0;
+        let currentQuestionIndex = 0;
+        let shuffledQuestions = [];
+        let acceptingInput = false;
+
+        const wordDisplay = document.getElementById('currentWord');
+        const optionsGrid = document.getElementById('optionsGrid');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const totalDisplay = document.getElementById('totalDisplay');
+        const startScreen = document.getElementById('startScreen');
+        const endScreen = document.getElementById('endScreen');
+        const feedbackPopup = document.getElementById('feedbackPopup');
+        const feedbackEn = document.getElementById('feedbackEn');
+        const feedbackNe = document.getElementById('feedbackNe');
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function startGame() {
+            startScreen.classList.add('hidden');
+            endScreen.classList.add('hidden');
+            score = 0;
+            currentQuestionIndex = 0;
+            shuffledQuestions = shuffle([...words]); // Create a shuffled copy
+            totalDisplay.innerText = shuffledQuestions.length;
+            scoreDisplay.innerText = score;
+            loadQuestion();
+        }
+
+        function restartGame() {
+            startGame();
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= shuffledQuestions.length) {
+                showEndScreen();
+                return;
+            }
+
+            const currentData = shuffledQuestions[currentQuestionIndex];
+            wordDisplay.innerText = currentData.word;
+            wordDisplay.style.animation = 'none';
+            wordDisplay.offsetHeight; /* trigger reflow */
+            wordDisplay.style.animation = 'popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+
+            // Generate Options
+            // Get 3 random distractors + 1 correct answer
+            let options = [currentData];
+            const distractors = words.filter(w => w.word !== currentData.word);
+            shuffle(distractors);
+            
+            // Take first 3 distractors
+            for(let i=0; i<3; i++) {
+                if(distractors[i]) options.push(distractors[i]);
+            }
+            
+            options = shuffle(options);
+
+            // Render Buttons
+            optionsGrid.innerHTML = '';
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt.en;
+                btn.onclick = () => checkAnswer(btn, opt, currentData);
+                optionsGrid.appendChild(btn);
+            });
+
+            acceptingInput = true;
+        }
+
+        function checkAnswer(btn, selectedOption, correctData) {
+            if (!acceptingInput) return;
+            acceptingInput = false;
+
+            const isCorrect = selectedOption.word === correctData.word;
+
+            if (isCorrect) {
+                score++;
+                scoreDisplay.innerText = score;
+                btn.classList.add('correct');
+                
+                // Show Feedback
+                feedbackEn.innerText = correctData.en;
+                feedbackNe.innerText = correctData.ne;
+                feedbackPopup.style.display = 'block';
+                feedbackPopup.style.background = 'rgba(16, 185, 129, 0.95)'; // Green background
+
+                // Next question after delay
+                setTimeout(() => {
+                    feedbackPopup.style.display = 'none';
+                    currentQuestionIndex++;
+                    loadQuestion();
+                }, 1500);
+
+            } else {
+                btn.classList.add('wrong');
+                // Optional: Highlight correct answer
+                const buttons = document.querySelectorAll('.option-btn');
+                buttons.forEach(b => {
+                    if (b.innerText === correctData.en) {
+                        b.classList.add('correct'); // Show right answer
+                    }
+                });
+
+                // Next question after delay
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    loadQuestion();
+                }, 1500);
+            }
+        }
+
+        function showEndScreen() {
+            document.getElementById('finalScore').innerText = score;
+            endScreen.classList.remove('hidden');
+        }
+
+        // Initialize display count
+        totalDisplay.innerText = words.length;
+
+    </script>
+</body>
+</html>

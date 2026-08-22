@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline MCQ Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .timer {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 4px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: #4CAF50;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .content {
+            padding: 25px;
+        }
+        
+        .set-selection {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .set-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .set-btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .quiz-screen {
+            display: none;
+        }
+        
+        .question-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .question {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .options {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+        
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #5a67d8;
+        }
+        
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .result-screen {
+            display: none;
+            text-align: center;
+        }
+        
+        .result-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+        
+        .score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 15px 0;
+        }
+        
+        .final-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .back-btn {
+            margin-top: 20px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Vocabulary Quiz</h1>
+            <div class="timer" id="timer">Time: 00:00</div>
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Set Selection Screen -->
+            <div id="setSelection" class="set-selection">
+                <button class="set-btn" onclick="startSet(1)">Set 1</button>
+                <button class="set-btn" onclick="startSet(2)">Set 2</button>
+                <button class="set-btn" onclick="startSet(3)">Set 3</button>
+            </div>
+            
+            <!-- Quiz Screen -->
+            <div id="quizScreen" class="quiz-screen">
+                <div class="question-card">
+                    <div class="question" id="questionText"></div>
+                    <div class="options" id="optionsContainer"></div>
+                    <div class="feedback" id="feedback"></div>
+                </div>
+                
+                <div class="controls">
+                    <button class="btn btn-secondary" onclick="showPreview()">Preview</button>
+                    <button class="btn" id="nextBtn" onclick="nextQuestion()" style="display:none;">Next</button>
+                    <button class="btn btn-secondary" onclick="resetSet()">Reset</button>
+                </div>
+            </div>
+            
+            <!-- Result Screen -->
+            <div id="resultScreen" class="result-screen">
+                <div class="result-card">
+                    <h2 id="resultTitle">Set Complete!</h2>
+                    <div class="score" id="scoreDisplay">0/10</div>
+                    <div class="final-stats">
+                        <div class="stat-card">
+                            <div class="stat-label">Correct Answers</div>
+                            <div class="stat-value" id="correctCount">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Incorrect Answers</div>
+                            <div class="stat-value" id="incorrectCount">0</div>
+                        </div>
+                    </div>
+                    <button class="btn back-btn" onclick="backToSetSelection()">Back to Sets</button>
+                </div>
+            </div>
+            
+            <!-- Final Result Screen -->
+            <div id="finalScreen" class="result-screen">
+                <div class="result-card">
+                    <h2>Quiz Complete!</h2>
+                    <div class="score" id="finalScore">0/30</div>
+                    <div class="final-stats">
+                        <div class="stat-card">
+                            <div class="stat-label">Total Correct</div>
+                            <div class="stat-value" id="totalCorrect">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Total Incorrect</div>
+                            <div class="stat-value" id="totalIncorrect">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Sets Completed</div>
+                            <div class="stat-value" id="setsCompleted">0/3</div>
+                        </div>
+                    </div>
+                    <button class="btn back-btn" onclick="resetAll()">Restart Quiz</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data
+        const questions = [
+            // Set 1
+            { q: "What is the meaning of 'fiction'?", options: ["A boundary or a limit", "A thing that is imagined or a creation of the mind", "To go on board a ship", "Responsibility for a fault"], correct: 1 },
+            { q: "In the text, 'dimension' refers to:", options: ["Small bubbles on waves", "A particular way of looking at something", "Reacting with sudden annoyance", "A confident statement of belief"], correct: 1 },
+            { q: "Which word means 'to force or knock something out of its position'?", options: ["Solace", "Authoritatively", "Dislodges", "Attribute"], correct: 2 },
+            { q: "When you are 'confronted' with a moment, you are:", options: ["Accustomed to something unpleasant", "Lacking knowledge or awareness", "Proved to be true", "Faced with it so that you cannot avoid it"], correct: 3 },
+            { q: "'Solace' is best defined as:", options: ["Comfort or consolation in time of distress", "Connected with the meaning of words", "A very slight difference in meaning", "Never-ending or infinite"], correct: 0 },
+            { q: "To speak 'authoritatively' means to speak in a way that is:", options: ["Poetic and rhythmic", "Trusted as being accurate or true", "Lacking knowledge", "Emotional and unrestrained"], correct: 1 },
+            { q: "'Uncorrupted' things are:", options: ["Proved to be true", "Certain to happen", "Not changed from their original or pure form", "Complaining or making low sounds"], correct: 2 },
+            { q: "In the poem 'Crossing the Bar', 'moaning' refers to:", options: ["Starting a journey", "A Divine Guide", "A long mass of sand", "Complaining or making a low sound"], correct: 3 },
+            { q: "Which word means 'never-ending or infinite'?", options: ["Boundless", "Ignorant", "Crost", "Culpability"], correct: 0 },
+            { q: "'Twilight' is the period of:", options: ["Early morning sunrise", "Dusk", "Midnight", "Bright noon"], correct: 1 },
+            
+            // Set 2
+            { q: "To 'embark' means:", options: ["To be responsible for a wrong", "To face someone unavoidable", "To go on board a ship or start a journey", "To regard something as caused by another"], correct: 2 },
+            { q: "A 'bourne' is defined as:", options: ["A state of not being conscious", "Small bubbles on waves", "Poetic version of 'crossed'", "A boundary or a limit"], correct: 3 },
+            { q: "What does the poetic word 'crost' mean?", options: ["Crossed", "Imagined", "Twisted", "Blamed"], correct: 0 },
+            { q: "In symbolic terms, the 'Pilot' represents:", options: ["A boundary between life and death", "God or a Divine Guide", "A very slight difference in sound", "A confident statement of fact"], correct: 1 },
+            { q: "If people 'trip over' a concept, they:", options: ["Speak with accuracy", "Are not changed from a pure form", "Have difficulty or encounter obstacles with it", "Go on board a ship"], correct: 2 },
+            { q: "An 'effusive' apology is one that is:", options: ["Lacking awareness", "Proved to be true", "Poetic and short", "Showing emotion in an unrestrained manner"], correct: 3 },
+            { q: "If a country 'bristled' at an action, they:", options: ["Reacted with sudden annoyance or anger", "Became accustomed to something unpleasant", "Proved it was a fiction", "Steered a ship"], correct: 0 },
+            { q: "Being 'inured' to apologies means you are:", options: ["Responsible for a fault", "Accustomed to them so they no longer seem surprising", "Making a low sound", "Certain to happen"], correct: 1 },
+            { q: "'Culpability' refers to:", options: ["A measurable extent", "Comfort in distress", "Responsibility for a fault or blame", "A confident statement"], correct: 2 },
+            { q: "What is an 'assertion'?", options: ["A way of looking at things", "Small bubbles on waves", "Reacting with anger", "A confident and forceful statement of belief"], correct: 3 },
+            
+            // Set 3
+            { q: "To 'attribute' an event to someone means:", options: ["To regard the event as being caused by that person", "To be faced with someone unavoidable", "To be never-ending", "To be not changed from a pure form"], correct: 0 },
+            { q: "'Semantic' disconnects are related to:", options: ["A boundary or limit", "The meaning of words and sentences", "The period of dusk", "Forced removal from position"], correct: 1 },
+            { q: "A 'nuance' is:", options: ["Proved to be true", "Lacking knowledge", "A very slight or subtle difference in meaning", "Certain to happen"], correct: 2 },
+            { q: "A 'transgression' is:", options: ["A Divine Guide", "A creation of the mind", "An imagined thing", "An act that goes against a law or rule"], correct: 3 },
+            { q: "'Ignorant' people are those who are:", options: ["Lacking knowledge or awareness", "Accustomed to unpleasant things", "Trusted as accurate", "Making low sounds"], correct: 0 },
+            { q: "'Unawareness' is a state of:", options: ["Being responsible for a fault", "Not being conscious of reality", "Going on board a ship", "Proving something is true"], correct: 1 },
+            { q: "If death is 'confirmed', it is:", options: ["A poetic version of a word", "Comfort in distress", "Proved to be true or definite", "A subtle difference in color"], correct: 2 },
+            { q: "A 'guaranteed' event is one that is:", options: ["Imaginative and fictional", "Emotional and unrestrained", "Twisted and corrupted", "Certain to happen"], correct: 3 },
+            { q: "What is 'foam'?", options: ["Small bubbles on the surface of waves", "A long mass of sand", "A boundary or limit", "The state of being to blame"], correct: 0 },
+            { q: "A 'sandbar' is:", options: ["God or a Divine Guide", "A long mass of sand formed by water movement", "Dusk", "Infinite"], correct: 1 }
+        ];
+
+        // Quiz state
+        let currentSet = null;
+        let currentQuestion = 0;
+        let answers = [];
+        let timerInterval = null;
+        let timeElapsed = 0;
+        let correctAnswers = 0;
+        let incorrectAnswers = 0;
+        let completedSets = new Set();
+        let totalCorrect = 0;
+        let totalIncorrect = 0;
+
+        // Start a set
+        function startSet(setNumber) {
+            currentSet = setNumber;
+            currentQuestion = (setNumber - 1) * 10;
+            answers = [];
+            correctAnswers = 0;
+            incorrectAnswers = 0;
+            timeElapsed = 0;
+            
+            document.getElementById('setSelection').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('finalScreen').style.display = 'none';
+            
+            startTimer();
+            showQuestion();
+        }
+
+        // Start timer
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeElapsed++;
+                const minutes = Math.floor(timeElapsed / 60);
+                const seconds = timeElapsed % 60;
+                document.getElementById('timer').textContent = 
+                    `Time: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Show current question
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('questionText').textContent = `${currentQuestion + 1}. ${question.q}`;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Update progress
+            const progress = ((currentQuestion % 10) + 1) * 10;
+            document.getElementById('progress').style.width = `${progress}%`;
+            
+            // Reset feedback and next button
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'none';
+        }
+
+        // Handle option selection
+        function selectOption(selectedIndex) {
+            const question = questions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            const feedback = document.getElementById('feedback');
+            
+            // Disable all options
+            options.forEach(option => option.style.pointerEvents = 'none');
+            
+            // Show correct/incorrect
+            if (selectedIndex === question.correct) {
+                options[selectedIndex].classList.add('correct');
+                feedback.textContent = 'Correct!';
+                feedback.className = 'feedback correct';
+                correctAnswers++;
+                totalCorrect++;
+            } else {
+                options[selectedIndex].classList.add('incorrect');
+                options[question.correct].classList.add('correct');
+                feedback.textContent = 'Incorrect!';
+                feedback.className = 'feedback incorrect';
+                incorrectAnswers++;
+                totalIncorrect++;
+            }
+            
+            feedback.style.display = 'block';
+            document.getElementById('nextBtn').style.display = 'block';
+            
+            // Record answer
+            answers.push({
+                question: currentQuestion,
+                selected: selectedIndex,
+                correct: selectedIndex === question.correct
+            });
+        }
+
+        // Next question
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion % 10 === 0) {
+                // End of set
+                clearInterval(timerInterval);
+                showSetResults();
+            } else {
+                showQuestion();
+            }
+        }
+
+        // Show set results
+        function showSetResults() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'block';
+            document.getElementById('resultTitle').textContent = `Set ${currentSet} Complete!`;
+            document.getElementById('scoreDisplay').textContent = `${correctAnswers}/${10}`;
+            document.getElementById('correctCount').textContent = correctAnswers;
+            document.getElementById('incorrectCount').textContent = incorrectAnswers;
+            
+            completedSets.add(currentSet);
+            
+            // Check if all sets are completed
+            if (completedSets.size === 3) {
+                setTimeout(() => showFinalResults(), 3000);
+            }
+        }
+
+        // Show final results
+        function showFinalResults() {
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('finalScreen').style.display = 'block';
+            document.getElementById('finalScore').textContent = `${totalCorrect}/30`;
+            document.getElementById('totalCorrect').textContent = totalCorrect;
+            document.getElementById('totalIncorrect').textContent = totalIncorrect;
+            document.getElementById('setsCompleted').textContent = `${completedSets.size}/3`;
+        }
+
+        // Back to set selection
+        function backToSetSelection() {
+            document.getElementById('setSelection').style.display = 'grid';
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('finalScreen').style.display = 'none';
+            clearInterval(timerInterval);
+        }
+
+        // Reset current set
+        function resetSet() {
+            if (confirm('Are you sure you want to reset this set?')) {
+                startSet(currentSet);
+            }
+        }
+
+        // Reset all
+        function resetAll() {
+            if (confirm('Are you sure you want to restart the entire quiz?')) {
+                currentSet = null;
+                currentQuestion = 0;
+                answers = [];
+                completedSets.clear();
+                totalCorrect = 0;
+                totalIncorrect = 0;
+                backToSetSelection();
+            }
+        }
+
+        // Show preview (placeholder)
+        function showPreview() {
+            alert('Preview feature: Shows the question again');
+        }
+    </script>
+</body>
+</html>

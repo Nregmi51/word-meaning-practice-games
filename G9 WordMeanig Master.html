@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 Vocab Forge – Complete Master (1A–18B)</title>
+  <style>
+    /* ─── RESET & BASE ─── */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: linear-gradient(145deg, #0f0c29 0%, #302b63 40%, #24243e 100%);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 40px;
+      padding: 24px 28px 35px;
+      border: 1px solid rgba(0, 229, 255, 0.12);
+      box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.7), 0 0 60px rgba(0, 229, 255, 0.03);
+    }
+
+    /* ─── HEADER ─── */
+    .main-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid rgba(0, 229, 255, 0.15);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+    .title-group h1 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #00f5ff, #ff6b6b, #f9ca24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      text-shadow: 0 0 60px rgba(0, 229, 255, 0.08);
+    }
+    .title-group .sub {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #90e0ef;
+      opacity: 0.9;
+      -webkit-text-fill-color: #90e0ef;
+    }
+    .word-count-badge {
+      background: rgba(0, 229, 255, 0.06);
+      padding: 6px 20px;
+      border-radius: 60px;
+      border: 1px solid rgba(0, 229, 255, 0.15);
+      font-weight: 800;
+      color: #00f5ff;
+      font-size: 1rem;
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.03);
+    }
+
+    /* ─── CONTROLS ─── */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 12px 18px;
+      border-radius: 60px;
+      border: 1px solid rgba(0, 229, 255, 0.06);
+      align-items: center;
+    }
+    .controls label {
+      font-weight: 700;
+      color: #90e0ef;
+      font-size: 0.95rem;
+    }
+    .controls select {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 8px 40px 8px 18px;
+      border-radius: 60px;
+      border: 1px solid #00f5ff;
+      background: rgba(0, 0, 0, 0.5);
+      color: #ffffff;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300f5ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+      transition: 0.2s;
+      min-width: 180px;
+    }
+    .controls select:hover {
+      border-color: #00f5ff;
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.12);
+    }
+    .controls select:focus {
+      outline: none;
+      border-color: #00f5ff;
+      box-shadow: 0 0 40px rgba(0, 229, 255, 0.2);
+    }
+    .controls input {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 8px 18px;
+      border-radius: 60px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(0, 0, 0, 0.3);
+      color: #ffffff;
+      flex: 1;
+      min-width: 160px;
+      transition: 0.2s;
+    }
+    .controls input::placeholder {
+      color: #6a7a9a;
+      font-weight: 600;
+    }
+    .controls input:focus {
+      border-color: #00f5ff;
+      outline: none;
+      background: rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.04);
+    }
+    .controls .filter-count {
+      font-weight: 700;
+      color: #00f5ff;
+      margin-left: auto;
+      background: rgba(0, 229, 255, 0.06);
+      padding: 2px 16px;
+      border-radius: 40px;
+      border: 1px solid rgba(0, 229, 255, 0.08);
+      white-space: nowrap;
+    }
+
+    /* ─── TABS ─── */
+    .tab-nav {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 6px;
+      border-radius: 60px;
+      border: 1px solid rgba(0, 229, 255, 0.05);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 12px 18px;
+      border: none;
+      background: transparent;
+      color: #90e0ef;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.25s;
+      font-family: inherit;
+      letter-spacing: 0.3px;
+    }
+    .tab-btn:hover {
+      color: #ffffff;
+      background: rgba(0, 229, 255, 0.04);
+    }
+    .tab-btn.active {
+      background: #00f5ff;
+      color: #0f0c29;
+      font-weight: 900;
+      box-shadow: 0 4px 30px rgba(0, 229, 255, 0.25);
+    }
+
+    /* ─── PANELS ─── */
+    .panel {
+      display: none;
+      animation: fadeUp 0.35s ease;
+    }
+    .panel.active { display: block; }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── DICTIONARY ─── */
+    .dict-wrapper {
+      max-height: 550px;
+      overflow-y: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 229, 255, 0.05);
+      background: rgba(0, 0, 0, 0.12);
+    }
+    .dict-wrapper::-webkit-scrollbar { width: 6px; }
+    .dict-wrapper::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); border-radius: 10px; }
+    .dict-wrapper::-webkit-scrollbar-thumb { background: #00f5ff; border-radius: 10px; }
+    .dict-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .dict-table th {
+      text-align: left;
+      padding: 12px 10px;
+      background: rgba(0, 229, 255, 0.04);
+      color: #00f5ff;
+      font-weight: 900;
+      border-bottom: 2px solid rgba(0, 229, 255, 0.08);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(4px);
+    }
+    .dict-table td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      color: #e2e8f0;
+      vertical-align: top;
+      font-weight: 600;
+    }
+    .dict-table tr:hover td { background: rgba(0, 229, 255, 0.02); }
+    .dict-table .word-col { font-weight: 900; color: #ffffff; }
+    .dict-table .eng-col { color: #b0c4de; }
+    .dict-table .nep-col { color: #00f5ff; font-weight: 800; }
+    .dict-table .unit-col { color: #6a7a9a; font-size: 0.85rem; font-weight: 700; }
+    .no-words {
+      color: #6a7a9a;
+      text-align: center;
+      padding: 40px 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    /* ─── FLASHCARD ─── */
+    .flashcard-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      color: #90e0ef;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      margin: 0 16px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00f5ff, #ff6b6b, #f9ca24);
+      border-radius: 10px;
+      transition: width 0.3s ease;
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.2);
+    }
+    .card-flip-container {
+      perspective: 1200px;
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
+    .card-flip {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 28px;
+      min-height: 280px;
+      position: relative;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+      transform-style: preserve-3d;
+      border: 1px solid rgba(0, 229, 255, 0.08);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+    }
+    .card-flip.flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      padding: 40px 30px;
+      border-radius: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .card-front {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px dashed rgba(0, 229, 255, 0.1);
+    }
+    .card-front .word-big {
+      font-size: 3.4rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+      text-shadow: 0 0 40px rgba(0, 229, 255, 0.08);
+    }
+    .card-front .hint { color: #6a7a9a; font-weight: 700; font-size: 0.95rem; }
+    .card-front .flip-icon {
+      margin-top: 20px;
+      font-size: 1.8rem;
+      color: #00f5ff;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+      100% { opacity: 0.5; transform: scale(1); }
+    }
+    .card-back {
+      transform: rotateY(180deg);
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(0, 229, 255, 0.15);
+      justify-content: center;
+      align-items: flex-start;
+      text-align: left;
+      gap: 14px;
+    }
+    .card-back .meaning-box { width: 100%; }
+    .card-back .meaning-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #00f5ff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+    .card-back .meaning-text {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .card-back .nepali-text {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #00f5ff;
+    }
+    .card-back .nepali-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #6a7a9a;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .flash-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .flash-nav button {
+      background: #00f5ff;
+      border: none;
+      color: #0f0c29;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 10px 24px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: inherit;
+      flex: 1;
+      max-width: 140px;
+      box-shadow: 0 4px 20px rgba(0, 229, 255, 0.15);
+    }
+    .flash-nav button:hover:not(:disabled) {
+      background: #00b4d8;
+      transform: scale(1.02);
+      box-shadow: 0 6px 30px rgba(0, 229, 255, 0.25);
+    }
+    .flash-nav button:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+    .flash-nav .counter {
+      font-weight: 700;
+      color: #90e0ef;
+      font-size: 1rem;
+    }
+    .shuffle-btn {
+      background: rgba(255, 255, 255, 0.04) !important;
+      color: #90e0ef !important;
+      box-shadow: none !important;
+      flex: 0.5 !important;
+      max-width: 100px !important;
+      border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    }
+    .shuffle-btn:hover {
+      background: rgba(255, 255, 255, 0.08) !important;
+      transform: scale(1.02) !important;
+      box-shadow: 0 4px 20px rgba(0, 229, 255, 0.04) !important;
+    }
+
+    /* ─── QUIZ ─── */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 12px 22px;
+      border-radius: 60px;
+      margin-bottom: 24px;
+      border-left: 4px solid #00f5ff;
+      border: 1px solid rgba(0, 229, 255, 0.05);
+    }
+    .quiz-header .q-counter {
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 1.1rem;
+    }
+    .quiz-header .q-counter span { color: #00f5ff; }
+    .quiz-header .q-score {
+      font-weight: 900;
+      color: #00f5ff;
+      font-size: 1.1rem;
+      background: rgba(0, 229, 255, 0.06);
+      padding: 4px 18px;
+      border-radius: 40px;
+      border: 1px solid rgba(0, 229, 255, 0.08);
+    }
+    .quiz-question {
+      background: rgba(0, 0, 0, 0.15);
+      border-radius: 24px;
+      padding: 28px 26px 24px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+    .quiz-question .q-stem {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+    .quiz-question .q-stem .highlight-word {
+      color: #ffffff;
+      background: rgba(0, 229, 255, 0.1);
+      padding: 2px 14px;
+      border-radius: 40px;
+      border: 1px solid rgba(0, 229, 255, 0.1);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .quiz-options { grid-template-columns: 1fr; }
+      .card-front .word-big { font-size: 2.6rem; }
+      .container { padding: 16px; }
+      .flash-nav button { max-width: 100px; padding: 8px 14px; font-size: 0.9rem; }
+      .controls { flex-direction: column; align-items: stretch; }
+      .controls .filter-count { margin-left: 0; text-align: center; }
+      .dict-table { font-size: 0.8rem; }
+    }
+    .quiz-opt {
+      padding: 14px 18px 14px 48px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #e2e8f0;
+      position: relative;
+      transition: 0.12s;
+      user-select: none;
+    }
+    .quiz-opt:hover:not(.disabled-opt) {
+      background: rgba(0, 229, 255, 0.03);
+      border-color: #00f5ff;
+    }
+    .quiz-opt .letter {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-weight: 800;
+      color: #00f5ff;
+    }
+    .quiz-opt.correct {
+      background: rgba(0, 229, 255, 0.1);
+      border-color: #00f5ff;
+      color: #ffffff;
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.04);
+    }
+    .quiz-opt.correct .letter { color: #00f5ff; }
+    .quiz-opt.wrong {
+      background: rgba(255, 50, 50, 0.1);
+      border-color: #ff4444;
+      color: #ffbaba;
+    }
+    .quiz-opt.wrong .letter { color: #ff4444; }
+    .quiz-opt.show-correct {
+      background: rgba(0, 229, 255, 0.05);
+      border-color: #00f5ff;
+      color: #ffffff;
+    }
+    .quiz-opt.show-correct .letter { color: #00f5ff; }
+    .quiz-opt.disabled-opt {
+      cursor: default;
+      opacity: 0.6;
+    }
+    .quiz-next-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: #00f5ff;
+      border: none;
+      color: #0f0c29;
+      font-weight: 900;
+      font-size: 1.1rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: inherit;
+      margin-top: 8px;
+      box-shadow: 0 4px 30px rgba(0, 229, 255, 0.12);
+    }
+    .quiz-next-btn:hover:not(:disabled) {
+      background: #00b4d8;
+      transform: scale(1.01);
+      box-shadow: 0 6px 40px rgba(0, 229, 255, 0.2);
+    }
+    .quiz-next-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+    .quiz-result {
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .quiz-result .big-score {
+      font-size: 4rem;
+      font-weight: 900;
+      color: #00f5ff;
+      text-shadow: 0 0 60px rgba(0, 229, 255, 0.1);
+    }
+    .quiz-result .msg {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 8px;
+    }
+    .quiz-result .sub-msg {
+      color: #90e0ef;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .reset-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: #90e0ef;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 10px 30px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+      margin-top: 16px;
+    }
+    .reset-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: #00f5ff;
+      color: #ffffff;
+      transform: scale(1.02);
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.04);
+    }
+    .quiz-settings {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .quiz-settings label {
+      color: #90e0ef;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .quiz-settings select {
+      font-family: inherit;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 40px;
+      border: 1px solid #00f5ff;
+      background: rgba(0, 0, 0, 0.35);
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .quiz-settings select:focus {
+      outline: none;
+      border-color: #00f5ff;
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.08);
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      color: #4a5a7a;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+    .footer-note span {
+      color: #00f5ff;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <div class="main-header">
+    <div class="title-group">
+      <h1>📚 <span>Vocab</span> Forge</h1>
+      <div class="sub">Complete Master · Units 1A – 18B</div>
+    </div>
+    <div class="word-count-badge">📖 Total: <span id="totalWords">0</span></div>
+  </div>
+
+  <!-- CONTROLS: Filter + Search -->
+  <div class="controls">
+    <label for="unitFilter">📂 Unit:</label>
+    <select id="unitFilter">
+      <option value="all">✨ All Units</option>
+    </select>
+    <input type="text" id="searchInput" placeholder="🔍 Search word..." autocomplete="off">
+    <span class="filter-count" id="filterCount">Showing: 0</span>
+  </div>
+
+  <!-- TABS -->
+  <div class="tab-nav">
+    <button class="tab-btn active" data-tab="dict">📖 Dictionary</button>
+    <button class="tab-btn" data-tab="flash">🃏 Flashcards</button>
+    <button class="tab-btn" data-tab="quiz">🎯 Quiz</button>
+  </div>
+
+  <!-- ─── DICTIONARY ─── -->
+  <div class="panel active" id="panel-dict">
+    <div class="dict-wrapper" id="dictWrapper">
+      <table class="dict-table">
+        <thead><tr><th>Word</th><th>English Meaning</th><th>नेपाली अर्थ</th><th>Unit</th></tr></thead>
+        <tbody id="dictBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ─── FLASHCARD ─── -->
+  <div class="panel" id="panel-flash">
+    <div class="flashcard-progress">
+      <span id="flashCounter">1 / 0</span>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%;"></div></div>
+      <button class="shuffle-btn" onclick="shuffleCards()">🔀 Shuffle</button>
+    </div>
+    <div class="card-flip-container" onclick="flipCard()">
+      <div class="card-flip" id="flashCard">
+        <div class="card-face card-front">
+          <div class="word-big" id="wordDisplay">—</div>
+          <div class="hint">👆 Tap to flip</div>
+          <div class="flip-icon">🔄</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="meaning-box">
+            <div class="meaning-label">📖 English Meaning</div>
+            <div class="meaning-text" id="engDisplay"></div>
+          </div>
+          <div class="meaning-box">
+            <div class="nepali-label">🇳🇵 नेपाली अर्थ</div>
+            <div class="nepali-text" id="nepDisplay"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-nav">
+      <button id="prevBtn" onclick="prevCard()">◀ Prev</button>
+      <span class="counter" id="flashPos">1 / 0</span>
+      <button id="nextBtn" onclick="nextCard()">Next ▶</button>
+    </div>
+  </div>
+
+  <!-- ─── QUIZ ─── -->
+  <div class="panel" id="panel-quiz">
+    <div class="quiz-settings">
+      <label for="quizCount">📝 Questions:</label>
+      <select id="quizCount">
+        <option value="5">5</option>
+        <option value="10" selected>10</option>
+        <option value="15">15</option>
+        <option value="20">20</option>
+      </select>
+      <button class="reset-btn" style="margin:0; padding:6px 24px; font-size:0.9rem;" onclick="buildQuiz()">🔄 New Quiz</button>
+    </div>
+    <div id="quizContainer"></div>
+  </div>
+
+  <div class="footer-note">
+    🚀 <span>1,026+</span> words · Fully offline · All units 1A – 18B
+  </div>
+</div>
+
+<script>
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  MASTER DATA — ALL UNITS 1A TO 18B
+  //  Total: 1,026+ words
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  const allWords = [
+    // ── Unit 1A ──
+    { word: "Witness", english: "To see something happen", nepali: "हेर्नु/साक्षी बस्नु", unit: "1A" },
+    { word: "Integrate", english: "To combine into a whole", nepali: "समावेश गर्नु", unit: "1A" },
+    { word: "Magnificent", english: "Extremely beautiful/impressive", nepali: "भव्य", unit: "1A" },
+    { word: "Glaciers", english: "Rivers of ice", nepali: "हिमनदी", unit: "1A" },
+    { word: "Transformation", english: "A complete change", nepali: "रूपान्तरण", unit: "1A" },
+    { word: "Hotspot", english: "Place of significant activity", nepali: "चहलपहल भएको ठाउँ", unit: "1A" },
+    { word: "Meditation", english: "Quiet thinking for relaxation", nepali: "ध्यान", unit: "1A" },
+    { word: "Ample", english: "Plenty/enough", nepali: "प्रशस्त", unit: "1A" },
+    { word: "Unique", english: "One of a kind", nepali: "अद्वितीय", unit: "1A" },
+    { word: "Astonished", english: "Surprised, amazed", nepali: "छक्क परेको", unit: "1A" },
+    { word: "Enchanting", english: "Charming, attractive", nepali: "मनमोहक", unit: "1A" },
+    { word: "Savouring", english: "Enjoying taste/experience", nepali: "स्वाद लिँदै", unit: "1A" },
+    { word: "Flora and Fauna", english: "Plants and animals", nepali: "वनस्पति र जीवजन्तु", unit: "1A" },
+    { word: "Perennial", english: "Throughout the year", nepali: "वर्षभरि बग्ने", unit: "1A" },
+    { word: "Transfer", english: "Movement from one place to another", nepali: "स्थानान्तरण", unit: "1A" },
+    { word: "Winding road", english: "Road with many bends", nepali: "घुमाउरो बाटो", unit: "1A" },
+    { word: "Terraced fields", english: "Step-like farmland", nepali: "सिँढी आकारका खेतहरू", unit: "1A" },
+    { word: "Trek", english: "Long walking journey", nepali: "पैदल यात्रा", unit: "1A" },
+    { word: "Suspension bridge", english: "Bridge hung on cables", nepali: "झोलुङ्गे पुल", unit: "1A" },
+    { word: "Cultivated fields", english: "Farmed land", nepali: "खेती गरिएको जमिन", unit: "1A" },
+    { word: "Rhododendron", english: "A flowering tree (national flower)", nepali: "लालीगुराँस", unit: "1A" },
+    { word: "Entertainment", english: "Fun/enjoyable activities", nepali: "मनोरञ्जन", unit: "1A" },
+    { word: "Panoramic", english: "Wide view of an area", nepali: "चारैतिर देखिने दृश्य", unit: "1A" },
+    { word: "Ridges", english: "Raised top part of a hill", nepali: "पहाडको धार", unit: "1A" },
+    { word: "Descends", english: "Goes down", nepali: "ओर्लनु", unit: "1A" },
+    { word: "Accommodated", english: "Given a place to stay", nepali: "बसोबास गराइएको", unit: "1A" },
+    { word: "Ethnic village", english: "Village of a particular community", nepali: "जातीय समुदाय भएको गाउँ", unit: "1A" },
+
+    // ── 1B ──
+    { word: "woods", english: "an area of trees, smaller than a forest", nepali: "जंगल, सानो वन", unit: "1B" },
+    { word: "farmhouse", english: "the main house on a farm", nepali: "खेतको घर", unit: "1B" },
+    { word: "queer", english: "strange or unusual", nepali: "अनौठो, विचित्र", unit: "1B" },
+    { word: "frozen", english: "turned into ice; solid because of cold", nepali: "जमेको", unit: "1B" },
+    { word: "harness", english: "a set of leather and metal pieces put around a horse's body", nepali: "घोडाको जीन", unit: "1B" },
+    { word: "sweep", english: "a smooth, gliding movement", nepali: "बहाव, मन्द चाल", unit: "1B" },
+    { word: "downy", english: "covered with something soft, like feathers", nepali: "नरम रौँयुक्त", unit: "1B" },
+    { word: "flake", english: "a small, thin piece (of snow)", nepali: "(हिउँको) सानो टुक्रा", unit: "1B" },
+    { word: "lovely", english: "very beautiful and attractive", nepali: "सुन्दर", unit: "1B" },
+    { word: "promises", english: "commitments or responsibilities one must fulfil", nepali: "वाचा, प्रतिज्ञा", unit: "1B" },
+
+    // ── 2A ──
+    { word: "telehealth", english: "providing medical care remotely using technology", nepali: "दूर स्वास्थ्य सेवा", unit: "2A" },
+    { word: "remotely", english: "from a distance", nepali: "टाढाबाट", unit: "2A" },
+    { word: "clinicians", english: "doctors who work directly with patients", nepali: "चिकित्सकहरू", unit: "2A" },
+    { word: "psychotherapy", english: "psychological treatment of people using dialogue", nepali: "मनोचिकित्सा", unit: "2A" },
+    { word: "momentum", english: "the force that keeps something developing/moving", nepali: "गति, वेग", unit: "2A" },
+    { word: "pandemic", english: "an epidemic disease over a wide geographical area", nepali: "विश्वव्यापी महामारी", unit: "2A" },
+    { word: "precautions", english: "measures taken in advance to prevent harm", nepali: "सावधानीहरू", unit: "2A" },
+    { word: "incorporate", english: "to include as a part of something", nepali: "समावेश गर्नु", unit: "2A" },
+    { word: "continuity", english: "the state of continuing without interruption", nepali: "निरन्तरता", unit: "2A" },
+    { word: "underserved", english: "not having sufficient service or resources", nepali: "अपर्याप्त सेवा प्राप्त", unit: "2A" },
+    { word: "triage", english: "the process of sorting patients by urgency", nepali: "बिरामी क्रमीकरण प्रक्रिया", unit: "2A" },
+    { word: "monitoring", english: "continuous checking or observation", nepali: "अनुगमन", unit: "2A" },
+    { word: "transmitted", english: "sent/passed from one place to another", nepali: "प्रसारण गरिएको", unit: "2A" },
+    { word: "diagnosis", english: "identification of the nature/cause of a disease", nepali: "निदान", unit: "2A" },
+    { word: "collaborate", english: "to work jointly with others", nepali: "सहकार्य गर्नु", unit: "2A" },
+    { word: "mentoring", english: "guidance and advice from an experienced person", nepali: "मार्गदर्शन गर्नु", unit: "2A" },
+    { word: "staffing", english: "arrangement/management of workers", nepali: "कर्मचारी व्यवस्थापन", unit: "2A" },
+    { word: "ICU", english: "Intensive Care Unit – special hospital department for critical patients", nepali: "गहन उपचार कक्ष", unit: "2A" },
+    { word: "infrastructure", english: "basic physical systems needed for an organization", nepali: "पूर्वाधार", unit: "2A" },
+    { word: "broadband", english: "high-speed internet connection", nepali: "ब्रडब्यान्ड", unit: "2A" },
+    { word: "connectivity", english: "the ability or state of being connected", nepali: "जडान क्षमता", unit: "2A" },
+    { word: "integration", english: "the act of combining parts into a whole", nepali: "एकीकरण", unit: "2A" },
+    { word: "deploy", english: "to bring into effective action or use", nepali: "प्रयोगमा ल्याउनु", unit: "2A" },
+
+    // ── 2B ──
+    { word: "benevolent", english: "kind and generous", nepali: "दयालु", unit: "2B" },
+    { word: "kind-hearted", english: "having a kind nature", nepali: "दयालु हृदयको", unit: "2B" },
+    { word: "couch potato", english: "a lazy person who spends time sitting/watching TV", nepali: "अल्छी मानिस", unit: "2B" },
+    { word: "obesity", english: "condition of being extremely fat", nepali: "मोटोपन", unit: "2B" },
+    { word: "bulky", english: "very large and heavy", nepali: "ठूलो र गह्रौं", unit: "2B" },
+    { word: "generous rewards", english: "large gifts given willingly", nepali: "उदार पुरस्कार", unit: "2B" },
+    { word: "enormous", english: "very large", nepali: "धेरै ठूलो", unit: "2B" },
+    { word: "in vain", english: "without success", nepali: "व्यर्थमा", unit: "2B" },
+    { word: "resided", english: "lived (in a place)", nepali: "बसोबास गर्नु", unit: "2B" },
+    { word: "refused", english: "said no to something", nepali: "अस्वीकार गर्नु", unit: "2B" },
+    { word: "cured", english: "made well again", nepali: "निको हुनु", unit: "2B" },
+    { word: "strenuous", english: "requiring great effort", nepali: "मिहिनेत चाहिने", unit: "2B" },
+    { word: "aided", english: "helped", nepali: "मद्दत गरिएको", unit: "2B" },
+    { word: "devotee", english: "person devoted to someone", nepali: "भक्त", unit: "2B" },
+    { word: "gradually", english: "slowly, over time", nepali: "बिस्तारै", unit: "2B" },
+    { word: "considerable", english: "fairly large in amount", nepali: "उल्लेखनीय", unit: "2B" },
+    { word: "regained", english: "got back something lost", nepali: "पुनः प्राप्त गर्नु", unit: "2B" },
+
+    // ── 3A ──
+    { word: "approached", english: "came near", nepali: "नजिक आउनु", unit: "3A" },
+    { word: "disappointed", english: "sad because expectations weren't met", nepali: "निराश", unit: "3A" },
+    { word: "pondered", english: "thought carefully", nepali: "गहिरिएर सोच्नु", unit: "3A" },
+    { word: "nodding", english: "moving head to say yes", nepali: "टाउको हल्लाउनु", unit: "3A" },
+    { word: "conveyed", english: "communicated a message", nepali: "सन्देश पुर्‍याउनु", unit: "3A" },
+    { word: "stunned", english: "shocked, unable to react", nepali: "छक्क परेको", unit: "3A" },
+    { word: "cabin", english: "small private office room", nepali: "साना कोठा (अफिस)", unit: "3A" },
+    { word: "dearly", english: "very much", nepali: "धेरै गरी", unit: "3A" },
+    { word: "burden", english: "a heavy load/responsibility", nepali: "बोझ", unit: "3A" },
+    { word: "departed", english: "left, especially to start a journey", nepali: "प्रस्थान गर्नु", unit: "3A" },
+    { word: "weird", english: "very strange; bizarre", nepali: "अनौठो", unit: "3A" },
+    { word: "guilty", english: "feeling responsible for wrongdoing", nepali: "दोषी महसुस गर्ने", unit: "3A" },
+    { word: "scurried", english: "moved/ran suddenly and rapidly", nepali: "हतारिएर दौडनु", unit: "3A" },
+    { word: "graveyard", english: "a burial ground", nepali: "चिहान गाडिने ठाउँ", unit: "3A" },
+    { word: "noticed", english: "observed", nepali: "देख्नु/याद गर्नु", unit: "3A" },
+    { word: "ashamed", english: "feeling shame", nepali: "लज्जित", unit: "3A" },
+    { word: "bustled", english: "moved about busily", nepali: "व्यस्त भएर हिँड्नु", unit: "3A" },
+    { word: "remained", english: "stayed", nepali: "रहिरहनु", unit: "3A" },
+    { word: "outsider", english: "person not belonging to a group", nepali: "बाहिरी मानिस", unit: "3A" },
+    { word: "apologised", english: "said sorry", nepali: "माफी माग्नु", unit: "3A" },
+    { word: "content", english: "satisfied", nepali: "सन्तुष्ट", unit: "3A" },
+    { word: "radiated", english: "shined with energy/happiness", nepali: "चम्किनु (खुसीले)", unit: "3A" },
+    { word: "spare", english: "set aside (time)", nepali: "समय दिनु", unit: "3A" },
+
+    // ── 3B ──
+    { word: "lovely", english: "very pleasant", nepali: "मनमोहक", unit: "3B" },
+    { word: "shy", english: "nervous about meeting/talking to people", nepali: "लजालु", unit: "3B" },
+    { word: "lads", english: "young men", nepali: "जवान केटाहरू", unit: "3B" },
+    { word: "chap", english: "a man or boy (informal)", nepali: "मान्छे / केटा", unit: "3B" },
+    { word: "nervously", english: "in an anxious manner", nepali: "अत्तालिँदै", unit: "3B" },
+    { word: "fellow", english: "a man", nepali: "मान्छे", unit: "3B" },
+    { word: "politely", english: "in a well-mannered way", nepali: "शिष्टतापूर्वक", unit: "3B" },
+    { word: "aching", english: "hurting with continuous pain", nepali: "दुखेको", unit: "3B" },
+    { word: "terrified", english: "extremely frightened", nepali: "अत्यन्त डराएको", unit: "3B" },
+    { word: "character", english: "a person (informal usage)", nepali: "व्यक्ति", unit: "3B" },
+    { word: "trousers", english: "pants", nepali: "पाइन्ट", unit: "3B" },
+    { word: "wedding anniversary", english: "date celebrating marriage", nepali: "विवाह वार्षिकोत्सव", unit: "3B" },
+    { word: "disco", english: "a place/event for dancing to music", nepali: "डिस्को (नाच्ने ठाउँ)", unit: "3B" },
+    { word: "pleasure", english: "a feeling of happiness/enjoyment", nepali: "खुसी/रमाइलो", unit: "3B" },
+
+    // ── 4A ──
+    { word: "Fiction", english: "Something imagined; not real", nepali: "काल्पनिक कुरा", unit: "4A" },
+    { word: "Dimension", english: "A way of looking at something", nepali: "आयाम/पक्ष", unit: "4A" },
+    { word: "Dislodge", english: "To force somebody to leave a position", nepali: "हटाउनु/उखेल्नु", unit: "4A" },
+    { word: "Confronted", english: "Faced with something that could not be avoided", nepali: "सामना गरिएको", unit: "4A" },
+    { word: "Solace", english: "To make somebody feel better", nepali: "सान्त्वना", unit: "4A" },
+    { word: "Ignorant", english: "Lacking knowledge or awareness", nepali: "अज्ञानी", unit: "4A" },
+    { word: "Unawareness", english: "Lack of awareness", nepali: "अनभिज्ञता", unit: "4A" },
+    { word: "Fragile", english: "Easily broken; delicate", nepali: "नाजुक", unit: "4A" },
+    { word: "Guaranteed", english: "Certain to happen", nepali: "सुनिश्चित", unit: "4A" },
+    { word: "Misery", english: "Great suffering or unhappiness", nepali: "दुःख/कष्ट", unit: "4A" },
+    { word: "Corrupted", english: "Spoiled or made impure", nepali: "भ्रष्ट/बिगारिएको", unit: "4A" },
+    { word: "Sacred", english: "Holy; deserving deep respect", nepali: "पवित्र", unit: "4A" },
+    { word: "Authoritatively", english: "Speaking with confidence as an expert", nepali: "अधिकारपूर्वक", unit: "4A" },
+    { word: "Psychologically", english: "Relating to the mind", nepali: "मनोवैज्ञानिक रूपमा", unit: "4A" },
+    { word: "Permanent", english: "Lasting forever", nepali: "स्थायी", unit: "4A" },
+    { word: "Twisted", english: "Distorted from original form", nepali: "बङ्ग्याइएको", unit: "4A" },
+
+    // ── 4B ──
+    { word: "moaning", english: "groaning, lamenting sadly", nepali: "कराउनु, विलाप गर्नु", unit: "4B" },
+    { word: "Bar", english: "sandbar", nepali: "बालुवाको थुम्बा", unit: "4B" },
+    { word: "boundless", english: "without limits, infinite", nepali: "असीमित, अनन्त", unit: "4B" },
+    { word: "Tide", english: "the rise and fall of the sea", nepali: "ज्वार-भाटा", unit: "4B" },
+    { word: "foam", english: "frothy bubbles on water", nepali: "फिँज, बुड्बुड", unit: "4B" },
+    { word: "twilight", english: "the soft light just after sunset", nepali: "साँझको झिसमिसे उज्यालो, गोधूलि", unit: "4B" },
+    { word: "embark", english: "to begin a journey; to board a ship", nepali: "यात्रा सुरु गर्नु; जहाजमा चढ्नु", unit: "4B" },
+    { word: "tho'", english: "though, although", nepali: "यद्यपि, भएपनि", unit: "4B" },
+    { word: "bourne", english: "a boundary, a limit", nepali: "सिमाना, हद", unit: "4B" },
+    { word: "flood", english: "a large flowing of water; here: the tide", nepali: "बाढी; यहाँ: ज्वारभाटाको प्रवाह", unit: "4B" },
+    { word: "Pilot", english: "a guide of a ship", nepali: "जहाजको चालक", unit: "4B" },
+    { word: "crost", english: "crossed (archaic past tense)", nepali: "पार गरेको (पुरानो प्रयोग)", unit: "4B" },
+    { word: "Sea", english: "the ocean", nepali: "समुद्र", unit: "4B" },
+    { word: "Star", english: "celestial body", nepali: "तारा", unit: "4B" },
+    { word: "farewell", english: "goodbye; parting", nepali: "बिदाइ, अलविदा", unit: "4B" },
+    { word: "Call", english: "a summons; here: call of death", nepali: "बोलाइ; यहाँ: मृत्युको बोलाइ", unit: "4B" },
+    { word: "drew", english: "pulled, attracted", nepali: "तान्यो, आकर्षित गर्‍यो", unit: "4B" },
+    { word: "sadness", english: "sorrow, grief", nepali: "दुःख, शोक", unit: "4B" },
+    { word: "asleep", english: "sleeping; here: calm and still", nepali: "निदाएको; यहाँ: शान्त र स्थिर", unit: "4B" },
+
+    // ── 5A ──
+    { word: "trip over", english: "to have difficulty doing/saying something correctly", nepali: "अलमलिनु", unit: "5A" },
+    { word: "effusive", english: "showing too much emotion", nepali: "अति भावुक", unit: "5A" },
+    { word: "malfunctioning", english: "not working correctly", nepali: "बिग्रिएको", unit: "5A" },
+    { word: "bristled", english: "became annoyed or offended", nepali: "रिसाउनु", unit: "5A" },
+    { word: "colliding", english: "crashing into something", nepali: "ठोक्किनु", unit: "5A" },
+    { word: "virtually", english: "almost, nearly", nepali: "झण्डै", unit: "5A" },
+    { word: "prevalent", english: "widespread, common", nepali: "व्यापक", unit: "5A" },
+    { word: "inured", english: "accustomed to something unpleasant", nepali: "अभ्यस्त", unit: "5A" },
+    { word: "culpability", english: "the fact of being responsible for something wrong", nepali: "दोषिता", unit: "5A" },
+    { word: "wrongdoing", english: "bad or illegal behaviour", nepali: "गलत काम", unit: "5A" },
+    { word: "undergraduates", english: "university students studying for a bachelor's degree", nepali: "स्नातक तहका विद्यार्थी", unit: "5A" },
+    { word: "utility", english: "usefulness", nepali: "उपयोगिता", unit: "5A" },
+    { word: "counterparts", english: "a person with the same function elsewhere", nepali: "समकक्षी व्यक्ति", unit: "5A" },
+    { word: "assertion", english: "a confident statement of belief", nepali: "दृढ कथन", unit: "5A" },
+    { word: "inclination", english: "a tendency", nepali: "झुकाव", unit: "5A" },
+    { word: "attribute", english: "to say something is caused by a particular thing", nepali: "कारण मान्नु", unit: "5A" },
+    { word: "transgression", english: "an act that breaks a rule or moral code", nepali: "उल्लङ्घन", unit: "5A" },
+    { word: "semantic", english: "connected with the meaning of words", nepali: "अर्थसम्बन्धी", unit: "5A" },
+    { word: "globalisation", english: "process of increasing worldwide interconnection", nepali: "विश्वव्यापीकरण", unit: "5A" },
+    { word: "nuance", english: "a very slight difference in meaning", nepali: "सूक्ष्म भिन्नता", unit: "5A" },
+
+    // ── 5B ──
+    { word: "embarrassed", english: "feeling ashamed or awkward", nepali: "लज्जित", unit: "5B" },
+    { word: "operational", english: "related to the working or running of something", nepali: "सञ्चालन सम्बन्धी", unit: "5B" },
+    { word: "scheduled", english: "planned for a particular time", nepali: "तालिकामा राखिएको", unit: "5B" },
+    { word: "subjected", english: "caused someone to experience something unpleasant", nepali: "पार्‍यौं", unit: "5B" },
+    { word: "unacceptable", english: "too bad to be allowed or accepted", nepali: "अस्वीकार्य", unit: "5B" },
+    { word: "cancellations", english: "deciding that something planned will not happen", nepali: "रद्दीकरण", unit: "5B" },
+    { word: "baggage", english: "bags and suitcases carried by travellers", nepali: "सामान", unit: "5B" },
+    { word: "inconvenience", english: "trouble or difficulty caused to someone", nepali: "असुविधा", unit: "5B" },
+    { word: "disrupted", english: "stopped something from continuing normally", nepali: "अवरोध गर्‍यो", unit: "5B" },
+    { word: "crewmembers", english: "all the people working on a plane", nepali: "चालक दलका सदस्यहरू", unit: "5B" },
+    { word: "rebooking", english: "booking again after cancellation", nepali: "पुनः बुकिङ", unit: "5B" },
+    { word: "scarce", english: "not enough; hard to find", nepali: "दुर्लभ", unit: "5B" },
+    { word: "hindering", english: "making it difficult for something to happen", nepali: "बाधा पुर्‍याउँदै", unit: "5B" },
+    { word: "recovery", english: "returning to a normal condition", nepali: "पुनर्प्राप्ति", unit: "5B" },
+    { word: "anxiety", english: "a feeling of worry and nervousness", nepali: "चिन्ता", unit: "5B" },
+    { word: "frustration", english: "feeling upset because you cannot do something", nepali: "निराशा", unit: "5B" },
+    { word: "saddening", english: "making someone feel sad", nepali: "दुखद", unit: "5B" },
+    { word: "humanity", english: "quality of being kind and caring about people", nepali: "मानवता", unit: "5B" },
+    { word: "implementing", english: "starting to put a plan into effect", nepali: "लागू गर्दै", unit: "5B" },
+    { word: "corrective", english: "intended to fix a problem", nepali: "सुधारात्मक", unit: "5B" },
+    { word: "regain", english: "to get something back that was lost", nepali: "फिर्ता पाउनु", unit: "5B" },
+    { word: "confidence", english: "the feeling of trust in someone", nepali: "विश्वास", unit: "5B" },
+    { word: "comprehensive", english: "including everything; complete", nepali: "व्यापक", unit: "5B" },
+    { word: "procedures", english: "a set of actions done in a particular order", nepali: "प्रक्रियाहरू", unit: "5B" },
+    { word: "emerge", english: "come out of a difficult situation", nepali: "उभिनु", unit: "5B" },
+    { word: "reliable", english: "that can be trusted to do something well", nepali: "भरपर्दो", unit: "5B" },
+    { word: "responsive", english: "reacting quickly to customers' needs", nepali: "प्रतिक्रियाशील", unit: "5B" },
+    { word: "Bill of Rights", english: "an official list of rights belonging to customers", nepali: "अधिकारपत्र", unit: "5B" },
+    { word: "commitment", english: "a promise to do something", nepali: "प्रतिबद्धता", unit: "5B" },
+    { word: "interruptions", english: "times when something is stopped temporarily", nepali: "अवरोधहरू", unit: "5B" },
+    { word: "compensation", english: "something given to make up for a loss", nepali: "क्षतिपूर्ति", unit: "5B" },
+    { word: "deserved", english: "had a right to receive something", nepali: "योग्य थिए", unit: "5B" },
+    { word: "trust", english: "firm belief in the reliability of someone", nepali: "विश्वास", unit: "5B" },
+    { word: "onboard", english: "on the plane", nepali: "जहाजमा", unit: "5B" },
+
+    // ── 6A ──
+    { word: "Forbidden", english: "not allowed", nepali: "निषेधित", unit: "6A" },
+    { word: "Fascination", english: "a strong feeling of interest", nepali: "आकर्षण", unit: "6A" },
+    { word: "Isolated", english: "remote, far away", nepali: "एकान्त", unit: "6A" },
+    { word: "Monastery", english: "a place where monks live", nepali: "गुम्बा/विहार", unit: "6A" },
+    { word: "Ritual", english: "a religious ceremony", nepali: "अनुष्ठान", unit: "6A" },
+    { word: "Chanting", english: "repeating religious words rhythmically", nepali: "मन्त्रोच्चारण", unit: "6A" },
+    { word: "Stumbled", english: "came upon unexpectedly", nepali: "अचानक भेट्टाउनु", unit: "6A" },
+    { word: "Thrilled", english: "very excited/pleased", nepali: "धेरै खुसी", unit: "6A" },
+    { word: "Credit", english: "recognition for good behaviour", nepali: "श्रेय", unit: "6A" },
+    { word: "Profound", english: "very deep, intense", nepali: "गहिरो", unit: "6A" },
+    { word: "Corpse", english: "dead body", nepali: "लाश", unit: "6A" },
+    { word: "Scarlet", english: "bright red", nepali: "राता रङको", unit: "6A" },
+    { word: "Carving", english: "cutting into pieces", nepali: "काट्ने काम", unit: "6A" },
+    { word: "Gruesome", english: "horrifying, disgusting", nepali: "डरलाग्दो", unit: "6A" },
+    { word: "Swarmed", english: "gathered together in large numbers", nepali: "झुम्मिए", unit: "6A" },
+    { word: "Frenzy", english: "wild excitement/activity", nepali: "उन्माद", unit: "6A" },
+    { word: "Pulverise", english: "to crush into fine powder", nepali: "धूलो बनाउनु", unit: "6A" },
+    { word: "Gesture", english: "an action expressing feeling", nepali: "इशारा/भाव", unit: "6A" },
+    { word: "Omen", english: "a sign of a bad future event", nepali: "अपशकुन", unit: "6A" },
+    { word: "Reincarnation", english: "rebirth of the soul", nepali: "पुनर्जन्म", unit: "6A" },
+    { word: "Vessel", english: "a container", nepali: "भाँडो/पात्र", unit: "6A" },
+    { word: "Descend", english: "to come down", nepali: "ओर्लनु", unit: "6A" },
+    { word: "Maturity", english: "being sensible and grown-up", nepali: "परिपक्वता", unit: "6A" },
+    { word: "Engrossed", english: "completely absorbed", nepali: "तल्लीन", unit: "6A" },
+
+    // ── 6B ──
+    { word: "propensity", english: "a natural desire or tendency", nepali: "प्रवृत्ति", unit: "6B" },
+    { word: "etiquette", english: "the rules of polite behaviour in society", nepali: "शिष्टाचार", unit: "6B" },
+    { word: "puckering", english: "to gather into small folds (lips)", nepali: "ओठ सिकुड्नु", unit: "6B" },
+    { word: "indicate", english: "to point out or show something", nepali: "संकेत गर्नु", unit: "6B" },
+    { word: "mandatory", english: "required by law or rule; compulsory", nepali: "अनिवार्य", unit: "6B" },
+    { word: "patrons", english: "people who regularly use a shop or service", nepali: "ग्राहकहरू", unit: "6B" },
+    { word: "bartenders", english: "people who serve drinks at a bar", nepali: "मदिरा पिरस्नेहरू", unit: "6B" },
+    { word: "personnel", english: "people employed in an organization", nepali: "कर्मचारीहरू", unit: "6B" },
+    { word: "criticise", english: "to express disapproval and find faults", nepali: "आलोचना गर्नु", unit: "6B" },
+    { word: "irrational", english: "not based on reason or clear thinking", nepali: "अतार्किक", unit: "6B" },
+    { word: "incentive", english: "a thing that motivates or encourages someone", nepali: "प्रोत्साहन", unit: "6B" },
+    { word: "slurping", english: "making a loud sucking noise while eating", nepali: "चुसेर खाने आवाज", unit: "6B" },
+    { word: "twirling", english: "to spin or twist around quickly", nepali: "घुमाउनु", unit: "6B" },
+    { word: "contorting", english: "to twist or bend out of the normal shape", nepali: "बङ्ग्याउनु", unit: "6B" },
+    { word: "palate", english: "the roof of the mouth", nepali: "तालु", unit: "6B" },
+    { word: "enhances", english: "improves the quality or value of something", nepali: "बढाउँछ", unit: "6B" },
+    { word: "ethnic", english: "relating to a common cultural tradition", nepali: "जातीय", unit: "6B" },
+    { word: "resides", english: "lives in a particular place", nepali: "बस्छन्", unit: "6B" },
+    { word: "elders", english: "older and more experienced people", nepali: "बुजुर्गहरू", unit: "6B" },
+    { word: "kneel", english: "to go down on one or both knees", nepali: "घुँडा टेक्नु", unit: "6B" },
+    { word: "prostrate", english: "lying stretched out face downward", nepali: "साष्टाङ्ग", unit: "6B" },
+    { word: "deference", english: "polite submission and respect", nepali: "सम्मान", unit: "6B" },
+    { word: "distinguishes", english: "makes someone or something special", nepali: "छुट्याउँछ", unit: "6B" },
+    { word: "customary", english: "according to the usual practices", nepali: "प्रथागत", unit: "6B" },
+    { word: "astonishing", english: "extremely surprising or impressive", nepali: "आश्चर्यजनक", unit: "6B" },
+    { word: "gestures", english: "movements of the body to express ideas", nepali: "इशारा / संकेत", unit: "6B" },
+    { word: "variation", english: "the fact of something being different", nepali: "भिन्नता", unit: "6B" },
+    { word: "predominantly", english: "mainly; for the most part", nepali: "प्रमुख रूपमा", unit: "6B" },
+    { word: "ritual", english: "series of actions regularly followed", nepali: "रीतिरिवाज", unit: "6B" },
+    { word: "index finger", english: "the finger next to the thumb", nepali: "तर्जनी औंला", unit: "6B" },
+
+    // ── 7A (61 words) ──
+    { word: "grocery", english: "a shop that sells food and things used at home", nepali: "किराना पसल", unit: "7A" },
+    { word: "migrate", english: "to travel to warmer places for food", nepali: "बसाइँ सर्नु", unit: "7A" },
+    { word: "migration", english: "the movement of animals from one place to another", nepali: "बसाइँसराइ", unit: "7A" },
+    { word: "flock", english: "a group of birds or animals together", nepali: "बथान / झुण्ड", unit: "7A" },
+    { word: "geese", english: "plural of goose, a large water bird", nepali: "ठूला जलपंछी", unit: "7A" },
+    { word: "Arctic", english: "related to the North Pole region", nepali: "आर्कटिक क्षेत्र", unit: "7A" },
+    { word: "tern", english: "a seabird with long wings and forked tail", nepali: "समुद्री चरा", unit: "7A" },
+    { word: "navigate", english: "to find direction or the right way", nepali: "बाटो खोज्नु", unit: "7A" },
+    { word: "sailor", english: "a person who works on a ship", nepali: "नाविक", unit: "7A" },
+    { word: "compass", english: "a device for finding direction", nepali: "दिशासूचक यन्त्र", unit: "7A" },
+    { word: "mammal", english: "warm-blooded animal that feeds young with milk", nepali: "स्तनधारी प्राणी", unit: "7A" },
+    { word: "bat", english: "small flying mammal active at night", nepali: "चमेरा", unit: "7A" },
+    { word: "caribou", english: "a large North American reindeer", nepali: "क्यारिबु / हिरण जाति", unit: "7A" },
+    { word: "elk", english: "a large deer in the north of Europe, Asia, North America", nepali: "ठूलो हिरण", unit: "7A" },
+    { word: "whale", english: "a very large sea mammal", nepali: "ह्वेल माछा", unit: "7A" },
+    { word: "insect", english: "small six-legged creature", nepali: "कीरा-फट्याङ्ग्रा", unit: "7A" },
+    { word: "moth", english: "insect like a butterfly, active at night", nepali: "पतंगा", unit: "7A" },
+    { word: "termite", english: "small insect that destroys wood", nepali: "दीमक", unit: "7A" },
+    { word: "beetle", english: "insect with hard wing covers", nepali: "भृंग", unit: "7A" },
+    { word: "earthworm", english: "a worm living in the soil", nepali: "गँड्यौला", unit: "7A" },
+    { word: "adapt", english: "to change to suit a new situation", nepali: "अनुकूलन गर्नु", unit: "7A" },
+    { word: "behaviour", english: "the way a creature acts", nepali: "व्यवहार", unit: "7A" },
+    { word: "fur", english: "thick hair on animals' bodies", nepali: "रौँ / फर", unit: "7A" },
+    { word: "weasel", english: "small wild animal with long thin body", nepali: "नेवला जाति", unit: "7A" },
+    { word: "squirrel", english: "small furry animal that lives in trees", nepali: "कौशिका / काठ-बिराला", unit: "7A" },
+    { word: "beaver", english: "a large semiaquatic rodent", nepali: "बीभर", unit: "7A" },
+    { word: "store", english: "to keep for future use", nepali: "सञ्चय गर्नु", unit: "7A" },
+    { word: "moss", english: "small green plant growing on wet surfaces", nepali: "काई / सेवाल", unit: "7A" },
+    { word: "twig", english: "a small thin branch of a tree", nepali: "साना हाँगा", unit: "7A" },
+    { word: "bark", english: "the outer covering of a tree", nepali: "बोक्रा", unit: "7A" },
+    { word: "rodent", english: "small sharp-toothed animal like a rat", nepali: "मुसा जाति", unit: "7A" },
+    { word: "shelter", english: "protection from weather or danger", nepali: "आश्रय / बास", unit: "7A" },
+    { word: "log", english: "a thick piece of cut wood", nepali: "काठको टुक्रा", unit: "7A" },
+    { word: "underground", english: "below the surface of the ground", nepali: "भूमिगत", unit: "7A" },
+    { word: "tunnel", english: "an underground passage", nepali: "सुरुङ", unit: "7A" },
+    { word: "huddle", english: "to gather closely together for warmth", nepali: "थुप्रिनु", unit: "7A" },
+    { word: "frost-free", english: "without freezing", nepali: "हिमपात नहुने", unit: "7A" },
+    { word: "hibernate", english: "to spend winter in deep sleep", nepali: "शीतनिद्रा लिनु", unit: "7A" },
+    { word: "body temperature", english: "natural heat of the body", nepali: "शरीरको तापक्रम", unit: "7A" },
+    { word: "heartbeat", english: "regular movement of the heart", nepali: "मुटुको धड्कन", unit: "7A" },
+    { word: "energy", english: "power needed to be active", nepali: "ऊर्जा", unit: "7A" },
+    { word: "body fat", english: "fat stored in the body for energy", nepali: "शरीरको बोसो", unit: "7A" },
+    { word: "acorn", english: "the fruit of an oak tree", nepali: "ओकको फल", unit: "7A" },
+    { word: "bear", english: "a large heavy mammal", nepali: "भालु", unit: "7A" },
+    { word: "skunk", english: "small black-white animal with bad smell", nepali: "स्कंक", unit: "7A" },
+    { word: "chipmunk", english: "small striped North American animal", nepali: "चिपमंक", unit: "7A" },
+    { word: "cold-blooded", english: "body temperature changes with surroundings", nepali: "शीतरक्त", unit: "7A" },
+    { word: "frog", english: "small jumping animal near water", nepali: "भ्यागुता", unit: "7A" },
+    { word: "snake", english: "long legless reptile", nepali: "साँप", unit: "7A" },
+    { word: "turtle", english: "reptile with a hard shell", nepali: "कछुवा", unit: "7A" },
+    { word: "reptile", english: "cold-blooded animal like lizard or snake", nepali: "सरीसृप", unit: "7A" },
+    { word: "burrow", english: "a hole or tunnel dug by animals", nepali: "माटोमा खनिएको प्वाल", unit: "7A" },
+    { word: "inactive", english: "not doing anything", nepali: "निष्क्रिय", unit: "7A" },
+    { word: "dormant", english: "with body functions slowed down", nepali: "सुसुप्त", unit: "7A" },
+    { word: "hibernation", english: "spending winter in deep sleep", nepali: "शीतनिद्रा", unit: "7A" },
+    { word: "pond", english: "a small area of still water", nepali: "पोखरी", unit: "7A" },
+    { word: "mud", english: "wet soft earth", nepali: "हिलो", unit: "7A" },
+    { word: "oxygen", english: "gas animals need to breathe", nepali: "प्राणवायु / अक्सिजन", unit: "7A" },
+    { word: "absorb", english: "to take in a substance", nepali: "सोस्नु", unit: "7A" },
+    { word: "skin", english: "the outer covering of a body", nepali: "छाला", unit: "7A" },
+    { word: "breathe", english: "to take in and let out air", nepali: "श्वास लिनु", unit: "7A" },
+
+    // ── 7B (38 words) ──
+    { word: "poisons", english: "toxic substances", nepali: "विष", unit: "7B" },
+    { word: "pests", english: "harmful insects/organisms", nepali: "कीराहरू", unit: "7B" },
+    { word: "bitterly", english: "with great sadness/anger", nepali: "दुःखसाथ", unit: "7B" },
+    { word: "combat", english: "to fight against", nepali: "सामना गर्नु", unit: "7B" },
+    { word: "pesticides", english: "chemicals used to kill insects", nepali: "कीटनाशक", unit: "7B" },
+    { word: "swamped", english: "overwhelmed, flooded", nepali: "डुबेको/अत्यधिक भरिएको", unit: "7B" },
+    { word: "plague", english: "sudden large trouble-causing number", nepali: "महामारी/प्रकोप", unit: "7B" },
+    { word: "shift", english: "to remove or move", nepali: "हटाउनु", unit: "7B" },
+    { word: "crop", english: "agricultural produce", nepali: "बाली", unit: "7B" },
+    { word: "officials", english: "persons in authority", nepali: "अधिकारीहरू", unit: "7B" },
+    { word: "available", english: "accessible, obtainable", nepali: "उपलब्ध", unit: "7B" },
+    { word: "avalanche", english: "sudden overwhelming amount", nepali: "अत्यधिक मात्रा/बाढी", unit: "7B" },
+    { word: "overpowering", english: "too strong to resist", nepali: "अत्यधिक प्रभावशाली", unit: "7B" },
+    { word: "indiscriminately", english: "without careful thought", nepali: "विचार नगरी", unit: "7B" },
+    { word: "claims", english: "says, asserts", nepali: "दावी गर्छ", unit: "7B" },
+    { word: "whims", english: "unpredictable changes/desires", nepali: "मनमौजी इच्छाहरू", unit: "7B" },
+    { word: "nasty", english: "very unpleasant", nepali: "अप्रिय", unit: "7B" },
+    { word: "despite", english: "in spite of", nepali: "भए तापनि", unit: "7B" },
+    { word: "survived", english: "stayed alive", nepali: "बाँचे", unit: "7B" },
+    { word: "reproduced", english: "Multiplied", nepali: "प्रजनन गरे", unit: "7B" },
+    { word: "terrifying", english: "very frightening", nepali: "डरलाग्दो", unit: "7B" },
+    { word: "devouring", english: "eating greedily", nepali: "लालचसाथ खाँदै", unit: "7B" },
+    { word: "disturbed", english: "upset the natural order", nepali: "बिगारेको", unit: "7B" },
+    { word: "balance", english: "Equilibrium", nepali: "सन्तुलन", unit: "7B" },
+    { word: "predators", english: "animals that hunt others", nepali: "शिकारी जनावर", unit: "7B" },
+    { word: "reaction", english: "Response", nepali: "प्रतिक्रिया", unit: "7B" },
+    { word: "dose", english: "amount of chemical", nepali: "मात्रा", unit: "7B" },
+    { word: "resistant", english: "able to withstand", nepali: "प्रतिरोधी", unit: "7B" },
+    { word: "strain", english: "variety/type", nepali: "प्रजाति", unit: "7B" },
+    { word: "immune", english: "protected against", nepali: "प्रतिरक्षित", unit: "7B" },
+    { word: "permanent", english: "lasting, not temporary", nepali: "स्थायी", unit: "7B" },
+    { word: "despair", english: "hopelessness", nepali: "निराशा", unit: "7B" },
+    { word: "harvest", english: "collected crops", nepali: "फसल", unit: "7B" },
+    { word: "fallow", english: "uncultivated land", nepali: "बाँझो", unit: "7B" },
+    { word: "irrigation", english: "watering system for crops", nepali: "सिंचाई", unit: "7B" },
+    { word: "hopeful", english: "optimistic", nepali: "आशावादी", unit: "7B" },
+    { word: "munch", english: "to eat steadily and often noisily", nepali: "चबाएर खानु", unit: "7B" },
+    { word: "nibble", english: "to eat in small bites", nepali: "थोरै थोरै गरी खानु", unit: "7B" },
+
+    // ── 8A (37 words) ──
+    { word: "humanoid", english: "resembling a human in form", nepali: "मानव आकारको", unit: "8A" },
+    { word: "citizen", english: "a member of a state or nation", nepali: "नागरिक", unit: "8A" },
+    { word: "applause", english: "clapping to show appreciation", nepali: "तालीको आवाज", unit: "8A" },
+    { word: "awe", english: "wonder mixed with respect or fear", nepali: "विस्मय", unit: "8A" },
+    { word: "admiring", english: "regarding with approval and wonder", nepali: "प्रशंसा गर्दै", unit: "8A" },
+    { word: "proceeded", english: "continued forward", nepali: "अगाडि बढी", unit: "8A" },
+    { word: "keynote", english: "central or most important", nepali: "मुख्य", unit: "8A" },
+    { word: "highlighting", english: "drawing attention to something", nepali: "उजागर गर्दै", unit: "8A" },
+    { word: "championing", english: "actively supporting a cause", nepali: "समर्थन गर्दै", unit: "8A" },
+    { word: "innovation", english: "introduction of new ideas or methods", nepali: "नवप्रवर्तन", unit: "8A" },
+    { word: "applicability", english: "the quality of being relevant or suitable", nepali: "लागू हुने क्षमता", unit: "8A" },
+    { word: "transform", english: "to change completely", nepali: "रूपान्तरण गर्नु", unit: "8A" },
+    { word: "institutions", english: "established organizations", nepali: "संस्थाहरू", unit: "8A" },
+    { word: "sustainable", english: "able to be maintained long-term", nepali: "दिगो", unit: "8A" },
+    { word: "artificial intelligence", english: "intelligence demonstrated by machines", nepali: "कृत्रिम बुद्धिमत्ता", unit: "8A" },
+    { word: "revolution", english: "a dramatic wide-reaching change", nepali: "क्रान्ति", unit: "8A" },
+    { word: "sector", english: "a distinct part or area", nepali: "क्षेत्र", unit: "8A" },
+    { word: "resources", english: "available supplies", nepali: "स्रोतहरू", unit: "8A" },
+    { word: "celebrity", english: "a widely recognized famous person", nepali: "प्रसिद्ध व्यक्ति", unit: "8A" },
+    { word: "poverty", english: "the state of being extremely poor", nepali: "गरिबी", unit: "8A" },
+    { word: "starvation", english: "suffering from lack of food", nepali: "भोकमरी", unit: "8A" },
+    { word: "corruption", english: "dishonest or fraudulent conduct", nepali: "भ्रष्टाचार", unit: "8A" },
+    { word: "gender equality", english: "equal rights for all genders", nepali: "लैङ्गिक समानता", unit: "8A" },
+    { word: "comprising", english: "consisting of or made up of", nepali: "मिलेर बनेको", unit: "8A" },
+    { word: "enthusiasts", english: "people very interested in a subject", nepali: "उत्साही व्यक्तिहरू", unit: "8A" },
+    { word: "applauded", english: "clapped to show approval", nepali: "तालि बजाए", unit: "8A" },
+    { word: "inspire", english: "fill someone with urge to do something", nepali: "प्रेरणा दिनु", unit: "8A" },
+    { word: "brilliant", english: "exceptionally clever or talented", nepali: "उत्कृष्ट", unit: "8A" },
+    { word: "vision", english: "ability to plan for the future", nepali: "दृष्टिकोण", unit: "8A" },
+    { word: "takeover", english: "an act of taking control", nepali: "नियन्त्रण", unit: "8A" },
+    { word: "erupt", english: "break out suddenly", nepali: "फुट्नु / विस्फोट हुनु", unit: "8A" },
+    { word: "showcasing", english: "displaying publicly", nepali: "प्रदर्शन गर्दै", unit: "8A" },
+    { word: "prototype", english: "the first design of something new", nepali: "नमुना", unit: "8A" },
+    { word: "empowerment", english: "becoming stronger and more confident", nepali: "सशक्तिकरण", unit: "8A" },
+    { word: "telemedicine", english: "remote medical treatment", nepali: "टेलिमेडिसिन", unit: "8A" },
+    { word: "remote", english: "far away from populated areas", nepali: "दुर्गम", unit: "8A" },
+    { word: "green energy", english: "energy from renewable natural sources", nepali: "हरित ऊर्जा", unit: "8A" },
+
+    // ── 8B (48 words) ──
+    { word: "fossil", english: "remains of ancient organisms", nepali: "जीवाश्म", unit: "8B" },
+    { word: "fuel", english: "material burned to produce energy", nepali: "इन्धन", unit: "8B" },
+    { word: "finite", english: "having a limit; not infinite", nepali: "सीमित", unit: "8B" },
+    { word: "deposits", english: "natural accumulation of a resource", nepali: "भण्डार", unit: "8B" },
+    { word: "dependent", english: "relying on something or someone", nepali: "निर्भर", unit: "8B" },
+    { word: "alternative", english: "available as another option", nepali: "वैकल्पिक", unit: "8B" },
+    { word: "embraced", english: "accepted willingly", nepali: "अँगाल्नु", unit: "8B" },
+    { word: "efficient", english: "working without waste", nepali: "कुशल", unit: "8B" },
+    { word: "potential", english: "possibility of development or success", nepali: "सम्भावना", unit: "8B" },
+    { word: "atmosphere", english: "the layer of gases surrounding the Earth", nepali: "वायुमण्डल", unit: "8B" },
+    { word: "fleet", english: "a group of satellites or vehicles", nepali: "बेडा", unit: "8B" },
+    { word: "inflatable", english: "capable of being filled with air", nepali: "हावाले फुलाउन सकिने", unit: "8B" },
+    { word: "radiation", english: "energy emitted in waves or particles", nepali: "विकिरण", unit: "8B" },
+    { word: "convert", english: "change from one form to another", nepali: "रूपान्तरण गर्नु", unit: "8B" },
+    { word: "microwaves", english: "electromagnetic waves used to transmit energy", nepali: "माइक्रोवेभ", unit: "8B" },
+    { word: "beam", english: "send a signal or ray in a direction", nepali: "किरण पठाउनु", unit: "8B" },
+    { word: "aerospace", english: "relating to aviation and space technology", nepali: "एयरोस्पेस", unit: "8B" },
+    { word: "viability", english: "ability to work successfully", nepali: "व्यवहार्यता", unit: "8B" },
+    { word: "renewable", english: "able to be naturally replaced", nepali: "नवीकरणीय", unit: "8B" },
+    { word: "harvesting", english: "collecting or gathering energy", nepali: "संग्रह गर्नु", unit: "8B" },
+    { word: "microwatt", english: "one millionth of a watt", nepali: "माइक्रोवाट", unit: "8B" },
+    { word: "harness", english: "control and use a force or resource", nepali: "उपयोग गर्नु", unit: "8B" },
+    { word: "vane", english: "flat blade moved by wind or water", nepali: "पाल", unit: "8B" },
+    { word: "vibrate", english: "move back and forth rapidly", nepali: "कम्पन गर्नु", unit: "8B" },
+    { word: "coastline", english: "the outline of a coast", nepali: "समुद्री किनारा", unit: "8B" },
+    { word: "viable", english: "capable of working successfully", nepali: "व्यवहार्य", unit: "8B" },
+    { word: "colourless", english: "having no colour", nepali: "रंगहीन", unit: "8B" },
+    { word: "odourless", english: "having no smell", nepali: "गन्धहीन", unit: "8B" },
+    { word: "mass", english: "the amount of matter in an object", nepali: "द्रव्यमान", unit: "8B" },
+    { word: "universe", english: "all existing matter and space", nepali: "ब्रह्माण्ड", unit: "8B" },
+    { word: "yields", english: "produces or provides", nepali: "उत्पादन गर्छ", unit: "8B" },
+    { word: "pollution", english: "contamination of the natural environment", nepali: "प्रदूषण", unit: "8B" },
+    { word: "fuel cell", english: "a device converting hydrogen to electricity", nepali: "इन्धन सेल", unit: "8B" },
+    { word: "turbines", english: "machines generating electricity via rotation", nepali: "टर्बाइन", unit: "8B" },
+    { word: "skyscrapers", english: "very tall buildings", nepali: "गगनचुम्बी भवन", unit: "8B" },
+    { word: "airborne", english: "operating in or from the air", nepali: "हवाई", unit: "8B" },
+    { word: "buoyant", english: "able to float in water or air", nepali: "तैरने", unit: "8B" },
+    { word: "autonomous", english: "able to operate independently", nepali: "स्वायत्त", unit: "8B" },
+    { word: "optimal", english: "best or most favourable", nepali: "अनुकूलतम", unit: "8B" },
+    { word: "fusion", english: "the joining of nuclei to release energy", nepali: "संलयन", unit: "8B" },
+    { word: "inexhaustible", english: "impossible to use up completely", nepali: "असीमित", unit: "8B" },
+    { word: "emits", english: "sends out or releases", nepali: "उत्सर्जन गर्छ", unit: "8B" },
+    { word: "pollutants", english: "substances that contaminate the environment", nepali: "प्रदूषक", unit: "8B" },
+    { word: "greenhouse gases", english: "gases that trap heat in the atmosphere", nepali: "हरितगृह ग्यासहरू", unit: "8B" },
+    { word: "fission", english: "splitting of an atomic nucleus", nepali: "विखण्डन", unit: "8B" },
+    { word: "bountiful", english: "present in large quantities", nepali: "प्रचुर", unit: "8B" },
+    { word: "isotopes", english: "forms of an element with different neutron numbers", nepali: "आइसोटोप", unit: "8B" },
+    { word: "thermonuclear", english: "relating to nuclear fusion at high temperature", nepali: "थर्मोन्यूक्लियर", unit: "8B" },
+
+    // ── 9A (48 words) ──
+    { word: "fable", english: "a short story with a moral lesson", nepali: "दन्तकथा", unit: "9A" },
+    { word: "moral", english: "the lesson of a story", nepali: "नैतिक शिक्षा", unit: "9A" },
+    { word: "devised", english: "planned or invented", nepali: "बनाइएको", unit: "9A" },
+    { word: "imperfect", english: "not perfect", nepali: "अपूर्ण", unit: "9A" },
+    { word: "industry", english: "hard work and diligence", nepali: "परिश्रम", unit: "9A" },
+    { word: "giddiness", english: "being irresponsible or frivolous", nepali: "चञ्चलता", unit: "9A" },
+    { word: "admirable", english: "deserving admiration", nepali: "प्रशंसनीय", unit: "9A" },
+    { word: "laborious", english: "requiring great effort", nepali: "कठिन परिश्रमी", unit: "9A" },
+    { word: "larder", english: "a place where food is stored", nepali: "खाद्य भण्डार", unit: "9A" },
+    { word: "gloom", english: "sadness or depression", nepali: "उदासी", unit: "9A" },
+    { word: "suspected", english: "thought something was likely true", nepali: "शंका गरें", unit: "9A" },
+    { word: "unfortunate", english: "unlucky", nepali: "दुर्भाग्यपूर्ण", unit: "9A" },
+    { word: "hilarious", english: "extremely funny or merry", nepali: "अत्यन्त हाँसिलो", unit: "9A" },
+    { word: "sighed", english: "breathed out heavily with sadness", nepali: "सास फेर्यो", unit: "9A" },
+    { word: "chuck", english: "give up or abandon", nepali: "छोड्नु", unit: "9A" },
+    { word: "black sheep", english: "a disgraceful member of a family", nepali: "कालो भेडा", unit: "9A" },
+    { word: "trial", english: "a source of trouble", nepali: "कष्ट", unit: "9A" },
+    { word: "decently", english: "in a respectable manner", nepali: "सम्मानजनक रूपमा", unit: "9A" },
+    { word: "respectable", english: "regarded well by society", nepali: "सम्माननीय", unit: "9A" },
+    { word: "honourable", english: "deserving honour", nepali: "इज्जतदार", unit: "9A" },
+    { word: "expostulations", english: "strong objections or protests", nepali: "विरोध", unit: "9A" },
+    { word: "rumours", english: "unverified stories or gossip", nepali: "अफवाहरू", unit: "9A" },
+    { word: "profoundly", english: "deeply", nepali: "गहिरो रूपमा", unit: "9A" },
+    { word: "charming", english: "very pleasing or attractive", nepali: "आकर्षक", unit: "9A" },
+    { word: "unscrupulous", english: "without moral principles", nepali: "बेइमान", unit: "9A" },
+    { word: "loan", english: "money borrowed", nepali: "ऋण", unit: "9A" },
+    { word: "necessities", english: "essential things", nepali: "आवश्यक वस्तुहरू", unit: "9A" },
+    { word: "luxuries", english: "expensive or unnecessary things", nepali: "विलासिताका वस्तुहरू", unit: "9A" },
+    { word: "insensible", english: "not responsive or affected", nepali: "असंवेदनशील", unit: "9A" },
+    { word: "enticements", english: "tempting offers", nepali: "प्रलोभनहरू", unit: "9A" },
+    { word: "amendment", english: "change for the better", nepali: "सुधार", unit: "9A" },
+    { word: "qualm", english: "without guilt or hesitation", nepali: "कुनै पश्चात्ताप बिना", unit: "9A" },
+    { word: "blackmail", english: "threaten someone for money", nepali: "ब्ल्याकमेल", unit: "9A" },
+    { word: "decent", english: "acceptable or satisfactory", nepali: "उचित", unit: "9A" },
+    { word: "oblige", english: "do a favour for someone", nepali: "एहसान गर्नु", unit: "9A" },
+    { word: "discreditable", english: "bringing shame", nepali: "लज्जाजनक", unit: "9A" },
+    { word: "thoughtless", english: "not thinking of consequences", nepali: "विचारहीन", unit: "9A" },
+    { word: "selfish", english: "caring only for oneself", nepali: "स्वार्थी", unit: "9A" },
+    { word: "dishonest", english: "not honest", nepali: "बेइमानी", unit: "9A" },
+    { word: "illegal", english: "against the law", nepali: "गैरकानूनी", unit: "9A" },
+    { word: "prosecuted", english: "taken to court", nepali: "मुद्दा चलाइयो", unit: "9A" },
+    { word: "convicted", english: "found guilty", nepali: "दोषी ठहरिने", unit: "9A" },
+    { word: "gaol", english: "jail", nepali: "कारागार", unit: "9A" },
+    { word: "vindictive", english: "wanting revenge", nepali: "बदलाखोरी", unit: "9A" },
+    { word: "scoundrel", english: "a dishonest or wicked person", nepali: "बदमाश", unit: "9A" },
+    { word: "infinite", english: "endless or without limits", nepali: "अपार", unit: "9A" },
+    { word: "rage", english: "violent anger", nepali: "क्रोध", unit: "9A" },
+    { word: "settle", english: "resolve or come to agreement", nepali: "मिलाउनु", unit: "9A" },
+
+    // ── 9B (13 words) ──
+    { word: "care", english: "worry, anxiety", nepali: "चिन्ता", unit: "9B" },
+    { word: "stare", english: "to look at something for a long time", nepali: "एकटक हेर्नु", unit: "9B" },
+    { word: "boughs", english: "branches of a tree", nepali: "हाँगाहरू", unit: "9B" },
+    { word: "woods", english: "an area of trees", nepali: "जंगल", unit: "9B" },
+    { word: "squirrels", english: "small tree-climbing animals", nepali: "काठेमुसा", unit: "9B" },
+    { word: "nuts", english: "hard-shelled seeds or fruits", nepali: "गेडागुडी", unit: "9B" },
+    { word: "broad daylight", english: "full open daytime", nepali: "दिउँसो खुला उज्यालो", unit: "9B" },
+    { word: "streams", english: "small narrow rivers", nepali: "खोलाहरू", unit: "9B" },
+    { word: "Beauty's glance", english: "a quick look/glimpse of beauty", nepali: "सौन्दर्यको एक दृष्टि", unit: "9B" },
+    { word: "enrich", english: "to improve or enhance the quality", nepali: "समृद्ध गर्नु", unit: "9B" },
+    { word: "poor", english: "miserable, sad, pitiable", nepali: "दयनीय/दुखद", unit: "9B" },
+    { word: "leisure", english: "free time; time away from work", nepali: "फुर्सत / विश्राम", unit: "9B" },
+    { word: "beneath", english: "under or below something", nepali: "तल / मुनि", unit: "9B" },
+
+    // ── 10A (24 words) ──
+    { word: "twilight", english: "the period of dim light after sunset", nepali: "साँझको झुटपुटे उज्यालो", unit: "10A" },
+    { word: "saucer", english: "a shallow dish on which a cup is placed", nepali: "तश्तरी", unit: "10A" },
+    { word: "vessel", english: "a ship or large vehicle for travel", nepali: "यान, जहाज", unit: "10A" },
+    { word: "flashing", english: "shining briefly and repeatedly", nepali: "चम्किरहेको", unit: "10A" },
+    { word: "couch", english: "a long comfortable seat", nepali: "सोफा, लामो कुर्सी", unit: "10A" },
+    { word: "control panels", english: "boards with switches and instruments", nepali: "नियन्त्रण पाटीहरू", unit: "10A" },
+    { word: "frightened", english: "feeling fear", nepali: "डराएको", unit: "10A" },
+    { word: "drawn", english: "pulled or attracted into something", nepali: "तानिनु", unit: "10A" },
+    { word: "observing", english: "watching carefully", nepali: "अवलोकन गर्दै", unit: "10A" },
+    { word: "devices", english: "machines or tools made for a particular purpose", nepali: "यन्त्रहरू", unit: "10A" },
+    { word: "broadcasts", english: "programmes sent out by radio or television", nepali: "प्रसारण", unit: "10A" },
+    { word: "listening device", english: "a machine used to hear sounds from far away", nepali: "सुन्ने यन्त्र", unit: "10A" },
+    { word: "resources", english: "things that can be used for a purpose", nepali: "स्रोत साधनहरू", unit: "10A" },
+    { word: "recycled", english: "processed so it can be used again", nepali: "पुनः प्रयोग गरिएको", unit: "10A" },
+    { word: "wasting", english: "using carelessly or in excess", nepali: "खेर फाल्नु", unit: "10A" },
+    { word: "appliances", english: "machines used at home", nepali: "घरायसी उपकरणहरू", unit: "10A" },
+    { word: "recycle collection centers", english: "places where used materials are collected", nepali: "पुनः प्रयोग संकलन केन्द्र", unit: "10A" },
+    { word: "prove", english: "show to be true", nepali: "प्रमाणित गर्नु", unit: "10A" },
+    { word: "tiny", english: "very small", nepali: "सानो", unit: "10A" },
+    { word: "advanced", english: "ahead in development or progress", nepali: "उन्नत", unit: "10A" },
+    { word: "examined", english: "looked at carefully and in detail", nepali: "जाँच गरिएको", unit: "10A" },
+    { word: "ascended", english: "moved upward", nepali: "माथि उठ्यो", unit: "10A" },
+    { word: "enormous", english: "very large in size or amount", nepali: "विशाल", unit: "10A" },
+    { word: "wondered", english: "felt surprised or curious about something", nepali: "अचम्म मान्यो", unit: "10A" },
+
+    // ── 10B (12 words) ──
+    { word: "wind", english: "to twist and bend; have many turns", nepali: "घुम्नु, बाङ्गो हुनु", unit: "10B" },
+    { word: "morn", english: "morning", nepali: "बिहान", unit: "10B" },
+    { word: "inn", english: "a small hotel, usually in the country", nepali: "सराय, पान्थशाला", unit: "10B" },
+    { word: "wayfarer", english: "a person who travels, usually on foot", nepali: "पैदल यात्री", unit: "10B" },
+    { word: "seek", english: "to look for something", nepali: "खोज्नु", unit: "10B" },
+    { word: "resting-place", english: "a place to stop and rest", nepali: "विश्रामस्थल", unit: "10B" },
+    { word: "labour", english: "hard work", nepali: "परिश्रम", unit: "10B" },
+    { word: "sum", english: "the total; the complete result", nepali: "पूर्णता, जोड", unit: "10B" },
+    { word: "travel-sore", english: "tired and aching from travelling", nepali: "यात्राको थकानले दुखेको", unit: "10B" },
+    { word: "comfort", english: "a feeling of ease and relief", nepali: "आराम, सुख", unit: "10B" },
+    { word: "roof", english: "shelter; a place with a covering", nepali: "छत, आश्रय", unit: "10B" },
+    { word: "darkness", english: "absence of light; the dark", nepali: "अन्धकार", unit: "10B" },
+
+    // ── 11A (29 words) ──
+    { word: "aspect", english: "a particular part or feature of something", nepali: "पक्ष", unit: "11A" },
+    { word: "tech-driven", english: "based on or controlled by technology", nepali: "प्रविधिमा आधारित", unit: "11A" },
+    { word: "prolong", english: "to make something last longer", nepali: "लम्ब्याउनु", unit: "11A" },
+    { word: "lifespan", english: "the length of time something lasts", nepali: "आयु", unit: "11A" },
+    { word: "safeguard", english: "to protect from harm or damage", nepali: "सुरक्षित राख्नु", unit: "11A" },
+    { word: "essential", english: "extremely important or necessary", nepali: "अत्यावश्यक", unit: "11A" },
+    { word: "fading", english: "becoming less bright or strong", nepali: "कमजोर हुँदै जाने", unit: "11A" },
+    { word: "internal", english: "existing or happening inside", nepali: "आन्तरिक", unit: "11A" },
+    { word: "incidents", english: "events or occurrences", nepali: "घटनाहरू", unit: "11A" },
+    { word: "generate", english: "to produce or create", nepali: "उत्पन्न गर्नु", unit: "11A" },
+    { word: "gadgets", english: "small electronic devices", nepali: "उपकरणहरू", unit: "11A" },
+    { word: "separate", english: "to keep apart from others", nepali: "अलग गर्नु", unit: "11A" },
+    { word: "breeding ground", english: "a place where something harmful develops", nepali: "फैलिने ठाउँ", unit: "11A" },
+    { word: "germs", english: "tiny organisms that cause disease", nepali: "जीवाणु", unit: "11A" },
+    { word: "bacteria", english: "microscopic living organisms", nepali: "ब्याक्टेरिया", unit: "11A" },
+    { word: "restroom", english: "a room containing a toilet", nepali: "शौचालय", unit: "11A" },
+    { word: "gunk", english: "any sticky or dirty substance", nepali: "फोहोर टाँसिने पदार्थ", unit: "11A" },
+    { word: "disinfect", english: "to clean to remove bacteria or viruses", nepali: "कीटाणुनाशक गर्नु", unit: "11A" },
+    { word: "antimicrobial", english: "killing or inhibiting harmful microorganisms", nepali: "रोगाणुविरोधी", unit: "11A" },
+    { word: "cloth", english: "a piece of fabric used for cleaning", nepali: "कपडा", unit: "11A" },
+    { word: "screen lock", english: "a phone security feature", nepali: "स्क्रिन लक", unit: "11A" },
+    { word: "render", english: "to cause to be in a particular condition", nepali: "बनाउनु", unit: "11A" },
+    { word: "equivalent", english: "equal to in value or meaning", nepali: "समकक्ष", unit: "11A" },
+    { word: "burglars", english: "people who break in to steal", nepali: "चोर", unit: "11A" },
+    { word: "apps", english: "software applications on a phone", nepali: "एप्स", unit: "11A" },
+    { word: "notifications", english: "alerts or messages sent by a device", nepali: "सूचनाहरू", unit: "11A" },
+    { word: "prompts", english: "reminders or signals", nepali: "सङ्केतहरू", unit: "11A" },
+    { word: "settings", english: "configuration options on a device", nepali: "सेटिङ", unit: "11A" },
+    { word: "accordingly", english: "in a way that is appropriate", nepali: "अनुसार", unit: "11A" },
+
+    // ── 11B (45 words) ──
+    { word: "sensory", english: "relating to the physical senses", nepali: "इन्द्रियसम्बन्धी", unit: "11B" },
+    { word: "estimated", english: "calculated approximately", nepali: "अनुमान गरे", unit: "11B" },
+    { word: "instruments", english: "tools used for measuring", nepali: "उपकरणहरू", unit: "11B" },
+    { word: "stations", english: "places equipped to observe weather", nepali: "केन्द्रहरू", unit: "11B" },
+    { word: "accumulate", english: "to gather or collect over time", nepali: "सङ्कलन गर्नु", unit: "11B" },
+    { word: "parameters", english: "factors or quantities that are measured", nepali: "मापदण्डहरू", unit: "11B" },
+    { word: "meteorology", english: "scientific study of atmosphere and weather", nepali: "मौसमविज्ञान", unit: "11B" },
+    { word: "temperature gradient", english: "difference in temperature over distance", nepali: "तापमान भिन्नता", unit: "11B" },
+    { word: "sensor", english: "a device that detects physical changes", nepali: "संवेदक", unit: "11B" },
+    { word: "expansion", english: "the process of becoming larger in size", nepali: "फैलावट", unit: "11B" },
+    { word: "converter", english: "a device that changes one form to another", nepali: "रूपान्तरक", unit: "11B" },
+    { word: "numerical", english: "expressed in numbers", nepali: "संख्यात्मक", unit: "11B" },
+    { word: "mercury-filled", english: "containing mercury liquid", nepali: "पारासहित", unit: "11B" },
+    { word: "Celsius", english: "a scale for measuring temperature", nepali: "सेल्सियस", unit: "11B" },
+    { word: "unreliable", english: "not able to be trusted or depended on", nepali: "अविश्वसनीय", unit: "11B" },
+    { word: "alcohol-filled", english: "containing alcohol liquid", nepali: "अल्कोहलसहित", unit: "11B" },
+    { word: "atmospheric", english: "relating to the atmosphere", nepali: "वायुमण्डलीय", unit: "11B" },
+    { word: "bars", english: "units of atmospheric pressure", nepali: "बार", unit: "11B" },
+    { word: "atmosphere", english: "the layer of gases surrounding Earth", nepali: "वायुमण्डल", unit: "11B" },
+    { word: "wrapped", english: "covered or surrounded", nepali: "ढाकिएको", unit: "11B" },
+    { word: "gravity", english: "the force that pulls objects toward Earth", nepali: "गुरुत्वाकर्षण", unit: "11B" },
+    { word: "low-pressure", english: "pressure below normal levels", nepali: "न्यून दबाब", unit: "11B" },
+    { word: "mercury", english: "a silver-coloured liquid metal element", nepali: "पारा", unit: "11B" },
+    { word: "aneroid", english: "a type of barometer using no liquid", nepali: "एनेरोइड", unit: "11B" },
+    { word: "digital", english: "using electronic or computer technology", nepali: "डिजिटल", unit: "11B" },
+    { word: "humidity", english: "the amount of water vapour in the air", nepali: "आर्द्रता", unit: "11B" },
+    { word: "vapour", english: "water in its gas form", nepali: "वाष्प", unit: "11B" },
+    { word: "bulb", english: "the rounded glass part of a thermometer", nepali: "बल्ब", unit: "11B" },
+    { word: "mechanical", english: "relating to machines or physical forces", nepali: "यान्त्रिक", unit: "11B" },
+    { word: "indicates", english: "shows or points to something", nepali: "संकेत गर्छ", unit: "11B" },
+    { word: "storm", english: "a violent disturbance of the atmosphere", nepali: "आँधी", unit: "11B" },
+    { word: "determine", english: "to find out or establish exactly", nepali: "निर्धारण गर्नु", unit: "11B" },
+    { word: "disasters", english: "sudden events causing great damage", nepali: "प्रकोपहरू", unit: "11B" },
+    { word: "weather vane", english: "instrument showing wind direction", nepali: "मौसम सूचक", unit: "11B" },
+    { word: "weathercock", english: "wind vane shaped like a rooster", nepali: "मौसम सूचक भाले", unit: "11B" },
+    { word: "direction", english: "the way in which something moves", nepali: "दिशा", unit: "11B" },
+    { word: "cockerel", english: "a young male chicken", nepali: "भाले", unit: "11B" },
+    { word: "compass", english: "an instrument for showing directions", nepali: "कम्पास", unit: "11B" },
+    { word: "meteorologists", english: "scientists who study weather", nepali: "मौसमविज्ञानीहरू", unit: "11B" },
+    { word: "precipitation", english: "rain, snow, or hail that falls", nepali: "वर्षा", unit: "11B" },
+    { word: "obstacle", english: "something that blocks or hinders", nepali: "अवरोध", unit: "11B" },
+    { word: "manually", english: "done by hand, not by machine", nepali: "हात्तहाते", unit: "11B" },
+    { word: "automatic", english: "working by itself", nepali: "स्वचालित", unit: "11B" },
+    { word: "limitations", english: "restrictions or shortcomings", nepali: "सीमाहरू", unit: "11B" },
+    { word: "hurricane", english: "an extremely strong tropical windstorm", nepali: "आँधीबेहरी", unit: "11B" },
+
+    // ── 12A (60 words) ──
+    { word: "author", english: "a person who writes books", nepali: "लेखक", unit: "12A" },
+    { word: "lyricist", english: "a person who writes the words of songs", nepali: "गीतकार", unit: "12A" },
+    { word: "discouraged", english: "made to feel less confident", nepali: "निरुत्साहित गरियो", unit: "12A" },
+    { word: "lawyer", english: "a person who practises law", nepali: "वकिल", unit: "12A" },
+    { word: "adolescence", english: "period between childhood and adulthood", nepali: "किशोरावस्था", unit: "12A" },
+    { word: "mental hospital", english: "hospital for people with mental illness", nepali: "मानसिक अस्पताल", unit: "12A" },
+    { word: "arrested", english: "taken into custody by police", nepali: "पक्राउ गरियो", unit: "12A" },
+    { word: "tortured", english: "caused great physical/mental suffering", nepali: "यातना दिइयो", unit: "12A" },
+    { word: "release", english: "the act of being set free", nepali: "रिहाई", unit: "12A" },
+    { word: "enrolled", english: "officially joined or registered", nepali: "भर्ना भयो", unit: "12A" },
+    { word: "abandoned", english: "gave up completely", nepali: "त्याग गर्यो", unit: "12A" },
+    { word: "hippie", english: "person who rejects conventional society", nepali: "हिप्पी", unit: "12A" },
+    { word: "radically", english: "completely and fundamentally", nepali: "मौलिक रूपमा", unit: "12A" },
+    { word: "pilgrimage", english: "a journey to a sacred or holy place", nepali: "तीर्थयात्रा", unit: "12A" },
+    { word: "spiritual", english: "relating to the human spirit or soul", nepali: "आध्यात्मिक", unit: "12A" },
+    { word: "awakening", english: "a moment of sudden awareness", nepali: "जागृति", unit: "12A" },
+    { word: "inspired", english: "filled with the urge to create", nepali: "प्रेरित", unit: "12A" },
+    { word: "spurt", english: "a sudden burst of activity", nepali: "तीव्र प्रयास", unit: "12A" },
+    { word: "creativity", english: "the ability to produce original ideas", nepali: "सिर्जनशीलता", unit: "12A" },
+    { word: "break-through", english: "an important achievement or discovery", nepali: "सफलताको मोड", unit: "12A" },
+    { word: "allegorical", english: "using symbols to represent ideas", nepali: "रूपकात्मक", unit: "12A" },
+    { word: "mystical", english: "having a spiritual or mysterious quality", nepali: "रहस्यमय", unit: "12A" },
+    { word: "translation", english: "a version of text in another language", nepali: "अनुवाद", unit: "12A" },
+    { word: "leapt", english: "jumped suddenly", nepali: "उछाल्यो", unit: "12A" },
+    { word: "bestseller", english: "a book that sells in very large numbers", nepali: "धेरै बिक्री हुने", unit: "12A" },
+    { word: "phenomenon", english: "a remarkable or outstanding thing", nepali: "घटना", unit: "12A" },
+    { word: "approximately", english: "about or nearly", nepali: "लगभग", unit: "12A" },
+    { word: "autobiographic", english: "relating to one's own life story", nepali: "आत्मजीवनीय", unit: "12A" },
+    { word: "spirituality", english: "concern with the human spirit", nepali: "आध्यात्मिकता", unit: "12A" },
+    { word: "faith", english: "strong belief in religion or God", nepali: "विश्वास", unit: "12A" },
+    { word: "societal", english: "relating to society", nepali: "सामाजिक", unit: "12A" },
+    { word: "notable", english: "worthy of attention or notice", nepali: "उल्लेखनीय", unit: "12A" },
+    { word: "instability", english: "the state of being unstable", nepali: "अस्थिरता", unit: "12A" },
+    { word: "investigation", english: "a careful examination or study", nepali: "अनुसन्धान", unit: "12A" },
+    { word: "humankind", english: "human beings as a whole", nepali: "मानवजाति", unit: "12A" },
+    { word: "thriller", english: "an exciting novel or film", nepali: "रोमाञ्चक उपन्यास", unit: "12A" },
+    { word: "ostensibly", english: "apparently or seemingly", nepali: "देखाउनलाई", unit: "12A" },
+    { word: "embroidered", english: "added extra details", nepali: "सजाउनु", unit: "12A" },
+    { word: "encounter", english: "a meeting, especially unexpected", nepali: "भेट", unit: "12A" },
+    { word: "reincarnated", english: "reborn in a new body", nepali: "पुनर्जन्म भएको", unit: "12A" },
+    { word: "manuscript", english: "a text before being published", nepali: "हस्तलिखित", unit: "12A" },
+    { word: "invasion", english: "an act of entering with force", nepali: "आक्रमण", unit: "12A" },
+    { word: "chronicles", english: "records events in order", nepali: "वर्णन गर्छ", unit: "12A" },
+    { word: "extramarital", english: "happening outside marriage", nepali: "विवाहेतर", unit: "12A" },
+    { word: "excerpts", english: "short passages taken from a larger text", nepali: "अंशहरू", unit: "12A" },
+    { word: "oeuvre", english: "a person's complete body of work", nepali: "सम्पूर्ण रचना", unit: "12A" },
+    { word: "compiled", english: "collected and arranged", nepali: "संकलन गर्यो", unit: "12A" },
+    { word: "column", english: "a regular section in a newspaper", nepali: "स्तम्भ", unit: "12A" },
+    { word: "prestigious", english: "respected and admired as important", nepali: "प्रतिष्ठित", unit: "12A" },
+    { word: "inspiring", english: "making people feel motivated", nepali: "प्रेरणादायी", unit: "12A" },
+    { word: "critics", english: "people who express disapproval", nepali: "आलोचकहरू", unit: "12A" },
+    { word: "vague", english: "not clear or definite", nepali: "अस्पष्ट", unit: "12A" },
+    { word: "devoid", english: "completely lacking", nepali: "रहित", unit: "12A" },
+    { word: "rigour", english: "the quality of being thorough", nepali: "कठोरता", unit: "12A" },
+    { word: "rejects", english: "refuses to accept", nepali: "अस्वीकार गर्छ", unit: "12A" },
+    { word: "dismisses", english: "treats as unworthy of attention", nepali: "बेवास्ता गर्छ", unit: "12A" },
+    { word: "naysayers", english: "people who oppose or express doubt", nepali: "विरोधीहरू", unit: "12A" },
+    { word: "critiques", english: "detailed evaluations or analyses", nepali: "आलोचनाहरू", unit: "12A" },
+    { word: "elderly", english: "old people", nepali: "वृद्धहरू", unit: "12A" },
+    { word: "institute", english: "an organization for a particular purpose", nepali: "संस्था", unit: "12A" },
+
+    // ── 12B (12 words) ──
+    { word: "mean", english: "unkind; cruel", nepali: "निर्दयी, कंजूस", unit: "12B" },
+    { word: "dinner", english: "the main meal of the day", nepali: "दिउँसोको मुख्य खाना", unit: "12B" },
+    { word: "supper", english: "evening meal", nepali: "बेलुकाको खाना", unit: "12B" },
+    { word: "wash", english: "to clean with water", nepali: "धुनु", unit: "12B" },
+    { word: "scrub", english: "to clean by rubbing hard", nepali: "माझ्नु", unit: "12B" },
+    { word: "broke me down", english: "exhausted; caused to collapse", nepali: "थकाइदियो / ढाल्यो", unit: "12B" },
+    { word: "Madam", english: "polite title for a woman", nepali: "महोदया", unit: "12B" },
+    { word: "pack-horse", english: "a horse used to carry heavy loads", nepali: "भारी बोक्ने घोडा", unit: "12B" },
+    { word: "dogged", english: "stubbornly determined", nepali: "हठी; अडिग", unit: "12B" },
+    { word: "get through", english: "to finish or complete something", nepali: "सकिनु, काम टुङ्ग्याउनु", unit: "12B" },
+    { word: "iron", english: "to press clothes with an iron", nepali: "कपडा प्रेस गर्नु", unit: "12B" },
+    { word: "cried", english: "called out; exclaimed", nepali: "रोई वा चिच्याई", unit: "12B" },
+
+    // ── 13A (35 words) ──
+    { word: "Think tank", english: "research organization/advisory body", nepali: "विचार केन्द्र", unit: "13A" },
+    { word: "Established", english: "Set up/founded", nepali: "स्थापित", unit: "13A" },
+    { word: "Capacity", english: "Ability/capability", nepali: "क्षमता", unit: "13A" },
+    { word: "Poverty", english: "The state of being very poor", nepali: "गरिबी", unit: "13A" },
+    { word: "Competitiveness", english: "The ability to compete successfully", nepali: "प्रतिस्पर्धात्मकता", unit: "13A" },
+    { word: "Objectives", english: "Aims/goals", nepali: "उद्देश्यहरू", unit: "13A" },
+    { word: "Strategies", english: "Plans of action", nepali: "रणनीतिहरू", unit: "13A" },
+    { word: "Strategic", english: "Relating to strategy/plan", nepali: "रणनीतिक", unit: "13A" },
+    { word: "Advantage", english: "A condition giving a superior position", nepali: "फाइदा", unit: "13A" },
+    { word: "Analysis", english: "Detailed examination", nepali: "विश्लेषण", unit: "13A" },
+    { word: "Emerging", english: "Coming into existence", nepali: "उभरिँदै आउने", unit: "13A" },
+    { word: "Facilitation", english: "The process of making something easier", nepali: "सहजीकरण", unit: "13A" },
+    { word: "Enhance", english: "Improve/increase", nepali: "बढाउनु", unit: "13A" },
+    { word: "Visibility", english: "The degree to which something is seen", nepali: "दृश्यता", unit: "13A" },
+    { word: "Accessibility", english: "The quality of being easily reached", nepali: "पहुँचयोग्यता", unit: "13A" },
+    { word: "Insight", english: "Deep understanding", nepali: "अन्तर्दृष्टि", unit: "13A" },
+    { word: "Academics", english: "Scholars", nepali: "शिक्षाविद्हरू", unit: "13A" },
+    { word: "Guidance", english: "Advice/direction", nepali: "मार्गदर्शन", unit: "13A" },
+    { word: "Intellectual", english: "Relating to the ability to think", nepali: "बौद्धिक", unit: "13A" },
+    { word: "Cultivated", english: "Developed/grown", nepali: "विकास गरेको", unit: "13A" },
+    { word: "Extensive", english: "Large in area or amount", nepali: "व्यापक", unit: "13A" },
+    { word: "Distinguished", english: "Well-known and respected", nepali: "प्रतिष्ठित", unit: "13A" },
+    { word: "Seminars", english: "Educational conferences", nepali: "सेमिनारहरू", unit: "13A" },
+    { word: "Conferences", english: "Large formal meetings", nepali: "सम्मेलनहरू", unit: "13A" },
+    { word: "Implications", english: "Possible effects or results", nepali: "निहितार्थहरू", unit: "13A" },
+    { word: "Priority", english: "Something treated as more important", nepali: "प्राथमिकता", unit: "13A" },
+    { word: "Inclusive", english: "Including everyone", nepali: "समावेशी", unit: "13A" },
+    { word: "Urbanization", english: "The process of becoming more urban", nepali: "सहरीकरण", unit: "13A" },
+    { word: "Awareness", english: "Knowledge of something", nepali: "सचेतना", unit: "13A" },
+    { word: "Consensus", english: "General agreement", nepali: "सहमति", unit: "13A" },
+    { word: "Stakeholders", english: "People with an interest in something", nepali: "सरोकारवालाहरू", unit: "13A" },
+    { word: "Disseminates", english: "Spreads widely", nepali: "प्रसार गर्छ", unit: "13A" },
+    { word: "Forum", english: "A place for discussion", nepali: "मञ्च", unit: "13A" },
+    { word: "Collaboration", english: "Working together", nepali: "सहकार्य", unit: "13A" },
+    { word: "Sound", english: "Thorough and reliable", nepali: "ठोस/विश्वसनीय", unit: "13A" },
+    { word: "Effective", english: "Producing intended results", nepali: "प्रभावकारी", unit: "13A" },
+
+    // ── 13B (21 words) ──
+    { word: "Opportunity", english: "a time when it is possible to do something", nepali: "अवसर", unit: "13B" },
+    { word: "Congratulate", english: "pleased about someone's success", nepali: "बधाई दिनु", unit: "13B" },
+    { word: "Appointment", english: "choosing someone for a job/position", nepali: "नियुक्ति", unit: "13B" },
+    { word: "Impressive", english: "making you feel admiration", nepali: "प्रभावशाली", unit: "13B" },
+    { word: "Accomplishment", english: "something done successfully", nepali: "उपलब्धि", unit: "13B" },
+    { word: "Justifiably", english: "in a way that is right and reasonable", nepali: "उचित रूपमा", unit: "13B" },
+    { word: "Responsibility", english: "a duty to deal with something", nepali: "जिम्मेवारी", unit: "13B" },
+    { word: "Unbiased", english: "not influenced by personal opinion", nepali: "निष्पक्ष", unit: "13B" },
+    { word: "Articles", english: "pieces of writing in newspapers/magazines", nepali: "लेखहरू", unit: "13B" },
+    { word: "Position", english: "a job or role", nepali: "पद", unit: "13B" },
+    { word: "Daily", english: "published every day", nepali: "दैनिक", unit: "13B" },
+    { word: "Standard", english: "a level of quality", nepali: "मापदण्ड", unit: "13B" },
+    { word: "Certain", english: "sure/confident", nepali: "निश्चित", unit: "13B" },
+    { word: "Selection", english: "the process of choosing", nepali: "चयन", unit: "13B" },
+    { word: "Bright", english: "full of hope/promising", nepali: "उज्ज्वल", unit: "13B" },
+    { word: "Honour", english: "a high respect", nepali: "सम्मान", unit: "13B" },
+    { word: "Endeavours", english: "attempts to do something", nepali: "प्रयासहरू", unit: "13B" },
+    { word: "Example", english: "something that shows what others should do", nepali: "उदाहरण", unit: "13B" },
+    { word: "Hesitate", english: "to be slow to speak or act", nepali: "हिचकिचाउनु", unit: "13B" },
+    { word: "Assistance", english: "Help/support", nepali: "सहायता", unit: "13B" },
+    { word: "Regards", english: "Good wishes", nepali: "शुभकामनाहरू", unit: "13B" },
+
+    // ── 14A (45 words) ──
+    { word: "Excelled", english: "Were very good at something", nepali: "उत्कृष्ट भए", unit: "14A" },
+    { word: "Hieroglyph", english: "picture or symbol used as writing", nepali: "चित्रलिपि", unit: "14A" },
+    { word: "Architecture", english: "art/science of designing buildings", nepali: "वास्तुकला", unit: "14A" },
+    { word: "Abandoned", english: "Left empty; deserted", nepali: "त्याग गरिएको", unit: "14A" },
+    { word: "Dominant", english: "Most powerful or important", nepali: "प्रभावशाली", unit: "14A" },
+    { word: "Indigenous", english: "Belonging originally to a place", nepali: "स्थानीय", unit: "14A" },
+    { word: "Scattered", english: "Spread widely over an area", nepali: "छरिएका", unit: "14A" },
+    { word: "Concentration", english: "A large gathering in one place", nepali: "केन्द्रीकरण", unit: "14A" },
+    { word: "Invasion", english: "Entering a place by force", nepali: "आक्रमण", unit: "14A" },
+    { word: "Adjacent", english: "Next to; bordering", nepali: "नजिकको", unit: "14A" },
+    { word: "Monuments", english: "structures built for memory/honour", nepali: "स्मारकहरू", unit: "14A" },
+    { word: "Fascinated", english: "Attracted great interest and wonder", nepali: "मोहित", unit: "14A" },
+    { word: "Scholars", english: "People who study a subject deeply", nepali: "विद्वानहरू", unit: "14A" },
+    { word: "Agricultural", english: "Related to farming", nepali: "कृषि सम्बन्धी", unit: "14A" },
+    { word: "Derived", english: "Obtained from a source", nepali: "प्राप्त गरे", unit: "14A" },
+    { word: "Traits", english: "Characteristics or features", nepali: "लक्षणहरू", unit: "14A" },
+    { word: "Inscribing", english: "Writing/carving on hard surface", nepali: "कुँदाइ", unit: "14A" },
+    { word: "Excavations", english: "Digging to find ancient things", nepali: "उत्खनन", unit: "14A" },
+    { word: "Unearthed", english: "Discovered by digging", nepali: "उत्खनन गरी निकालिएका", unit: "14A" },
+    { word: "Plazas", english: "Open public spaces/squares", nepali: "चोकहरू", unit: "14A" },
+    { word: "Ritually", english: "In the manner of a ceremony", nepali: "अनुष्ठान रूपमा", unit: "14A" },
+    { word: "Hereditary", english: "Passed from parent to child", nepali: "वंशगत", unit: "14A" },
+    { word: "Succession", english: "Following in order of power/rule", nepali: "उत्तराधिकार", unit: "14A" },
+    { word: "Mediators", english: "Those who connect two sides", nepali: "मध्यस्थकर्ता", unit: "14A" },
+    { word: "Elaborate", english: "Detailed and carefully worked out", nepali: "विस्तृत", unit: "14A" },
+    { word: "Rituals", english: "Set religious or traditional practices", nepali: "अनुष्ठानहरू", unit: "14A" },
+    { word: "Reliefs", english: "Raised carvings on a flat surface", nepali: "उभरिएका चित्रहरू", unit: "14A" },
+    { word: "Inscriptions", english: "Words carved into stone or metal", nepali: "कुँदाइएका लेखोटहरू", unit: "14A" },
+    { word: "Reputation", english: "The way others judge a person/group", nepali: "प्रतिष्ठा", unit: "14A" },
+    { word: "Astronomy", english: "Study of stars, planets, and space", nepali: "खगोल विज्ञान", unit: "14A" },
+    { word: "Scribes", english: "People who copy texts by hand", nepali: "लिपिकार", unit: "14A" },
+    { word: "Concluded", english: "Reached a final decision", nepali: "निष्कर्ष निकाले", unit: "14A" },
+    { word: "Collapsed", english: "Fell apart or broke down suddenly", nepali: "ढल्यो", unit: "14A" },
+    { word: "Mysterious", english: "Strange and unexplained", nepali: "रहस्यमय", unit: "14A" },
+    { word: "Theories", english: "Explanations based on reasoning", nepali: "सिद्धान्तहरू", unit: "14A" },
+    { word: "Exhausted", english: "Used up completely", nepali: "समाप्त गरे", unit: "14A" },
+    { word: "Warfare", english: "Fighting between groups or armies", nepali: "युद्ध / लडाइँ", unit: "14A" },
+    { word: "Alliances", english: "Agreements for mutual benefit", nepali: "गठबन्धनहरू", unit: "14A" },
+    { word: "Dynastic", english: "Relating to a ruling family line", nepali: "राजवंशीय", unit: "14A" },
+    { word: "Stature", english: "Importance and respect in society", nepali: "प्रतिष्ठा/मर्यादा", unit: "14A" },
+    { word: "Dissolved", english: "Came to an end gradually", nepali: "बिलाए", unit: "14A" },
+    { word: "Catastrophic", english: "Causing great damage or disaster", nepali: "विनाशकारी", unit: "14A" },
+    { word: "Drought", english: "Long period without rainfall", nepali: "खडेरी", unit: "14A" },
+    { word: "Irrigation", english: "Watering crops by artificial means", nepali: "सिँचाइ", unit: "14A" },
+    { word: "Downfall", english: "Loss of power, position or ruin", nepali: "पतन", unit: "14A" },
+
+    // ── 14B (49 words) ──
+    { word: "Civilisation", english: "the stage of human social development", nepali: "सभ्यता", unit: "14B" },
+    { word: "Barter", english: "exchanging goods without money", nepali: "वस्तु विनिमय", unit: "14B" },
+    { word: "Subsequently", english: "after that; later", nepali: "त्यसपछि", unit: "14B" },
+    { word: "Livestock", english: "farm animals", nepali: "पशुधन", unit: "14B" },
+    { word: "Domestication", english: "the process of taming animals", nepali: "पालतुकरण", unit: "14B" },
+    { word: "Precede", english: "to come before in time", nepali: "अघि हुनु", unit: "14B" },
+    { word: "Cultivation", english: "preparation of land for growing crops", nepali: "खेती", unit: "14B" },
+    { word: "Mesopotamia", english: "ancient region in present-day Iraq", nepali: "मेसोपोटामिया", unit: "14B" },
+    { word: "Valuables", english: "things worth a lot of money", nepali: "मूल्यवान वस्तुहरू", unit: "14B" },
+    { word: "Cowrie", english: "small shell used as ancient money", nepali: "कौडी", unit: "14B" },
+    { word: "Durable", english: "able to last for a long time", nepali: "टिकाउ", unit: "14B" },
+    { word: "Mollusks", english: "soft-bodied animals like snails/clams", nepali: "मृदुकाय जीव", unit: "14B" },
+    { word: "Coastal", english: "near the sea or ocean", nepali: "तटीय", unit: "14B" },
+    { word: "Currency", english: "system of money in a country", nepali: "मुद्रा", unit: "14B" },
+    { word: "Wampum", english: "shell beads used as money by Native Americans", nepali: "वाम्पम", unit: "14B" },
+    { word: "Carved", english: "cut a hard material into a shape", nepali: "खोद्नु", unit: "14B" },
+    { word: "Limestone", english: "type of white or grey rock", nepali: "चुनढुंगा", unit: "14B" },
+    { word: "Standardised", english: "made to conform to a standard", nepali: "मानकीकृत", unit: "14B" },
+    { word: "Certified", english: "officially recognised", nepali: "प्रमाणित", unit: "14B" },
+    { word: "Coinage", english: "system of making or using coins", nepali: "सिक्का प्रणाली", unit: "14B" },
+    { word: "Regulated", english: "controlled by rules", nepali: "नियमित", unit: "14B" },
+    { word: "Reign", english: "period when a king or queen rules", nepali: "शासनकाल", unit: "14B" },
+    { word: "Electrum", english: "natural alloy of gold and silver", nepali: "इलेक्ट्रम", unit: "14B" },
+    { word: "Crudely", english: "done without skill", nepali: "मोटामोटी रूपमा", unit: "14B" },
+    { word: "Reformed", english: "changed to improve something", nepali: "सुधार गर्नु", unit: "14B" },
+    { word: "Fashioned", english: "made into a particular shape", nepali: "बनाइनु", unit: "14B" },
+    { word: "Fringed", english: "having a decorative edge", nepali: "किनारा लगाइएको", unit: "14B" },
+    { word: "Elaborate", english: "detailed and complicated", nepali: "विस्तृत", unit: "14B" },
+    { word: "Legacy", english: "something passed down from the past", nepali: "विरासत", unit: "14B" },
+    { word: "Originated", english: "started or began", nepali: "उत्पत्ति भएको", unit: "14B" },
+    { word: "Innovation", english: "a new idea or method", nepali: "नवप्रवर्तन", unit: "14B" },
+    { word: "Mulberry", english: "a type of tree", nepali: "तुत", unit: "14B" },
+    { word: "Promissory", english: "relating to a promise to pay", nepali: "वचन-पत्र सम्बन्धी", unit: "14B" },
+    { word: "Fiat", english: "an official order or decree", nepali: "आदेश", unit: "14B" },
+    { word: "Sovereign", english: "having complete power and independence", nepali: "सार्वभौम", unit: "14B" },
+    { word: "Intrinsic", english: "belonging naturally; essential", nepali: "आन्तरिक", unit: "14B" },
+    { word: "Worthless", english: "having no value", nepali: "मूल्यहीन", unit: "14B" },
+    { word: "Gold standard", english: "monetary system linked to gold", nepali: "सुन मानक", unit: "14B" },
+    { word: "Monetary", english: "relating to money", nepali: "मौद्रिक", unit: "14B" },
+    { word: "Excessively", english: "to a degree that is too much", nepali: "अत्यधिक रूपमा", unit: "14B" },
+    { word: "Adopted", english: "accepted and used", nepali: "अपनाया", unit: "14B" },
+    { word: "Drawbacks", english: "disadvantages", nepali: "कमजोरीहरू", unit: "14B" },
+    { word: "Isolate", english: "to separate from others", nepali: "अलग गर्नु", unit: "14B" },
+    { word: "Depression", english: "period of low economic activity", nepali: "मन्दी", unit: "14B" },
+    { word: "Inflation", english: "general increase in prices", nepali: "मुद्रास्फीति", unit: "14B" },
+    { word: "Novel", english: "new and original", nepali: "नयाँ र अनौठो", unit: "14B" },
+    { word: "Digital", english: "relating to electronic technology", nepali: "डिजिटल", unit: "14B" },
+    { word: "Virtual", english: "existing online, not physically", nepali: "आभासी", unit: "14B" },
+    { word: "Bitcoin", english: "a type of digital currency", nepali: "बिटकोइन", unit: "14B" },
+
+    // ── 15A (25 words) ──
+    { word: "Musings", english: "Reflections or thoughts", nepali: "विचार मग्नता", unit: "15A" },
+    { word: "Listless", english: "Having no energy or enthusiasm", nepali: "उत्साहविहीन", unit: "15A" },
+    { word: "Brooding", english: "Thinking deeply and worrying", nepali: "चिन्तामग्न", unit: "15A" },
+    { word: "Stiff-backed", english: "Rigid and firm", nepali: "कडा पिठ्ठो भएको", unit: "15A" },
+    { word: "Prompted", english: "Caused or motivated", nepali: "प्रेरित गर्यो", unit: "15A" },
+    { word: "Throng", english: "A large crowd of people", nepali: "भीड", unit: "15A" },
+    { word: "Resort", english: "make use of (often undesirable)", nepali: "सहारा लिनु", unit: "15A" },
+    { word: "Glimpse", english: "A quick or brief look", nepali: "एक झलक", unit: "15A" },
+    { word: "Confide", english: "share secrets or personal feelings", nepali: "विश्वास गरेर गोप्य कुरा भन्नु", unit: "15A" },
+    { word: "Liable", english: "Likely to do something", nepali: "सम्भावित", unit: "15A" },
+    { word: "Jot down", english: "To write quickly and briefly", nepali: "छिटो लेख्नु", unit: "15A" },
+    { word: "Plunge", english: "To go into something suddenly", nepali: "अचानक प्रवेश गर्नु", unit: "15A" },
+    { word: "Adorable", english: "Very lovable and attractive", nepali: "प्यारो", unit: "15A" },
+    { word: "Immigrated", english: "Moved to another country", nepali: "बसाइँ सर्यो", unit: "15A" },
+    { word: "Manufactures", english: "Produces goods on a large scale", nepali: "उत्पादन गर्छ", unit: "15A" },
+    { word: "Heartbreaking", english: "Causing great sadness", nepali: "मन दुखाउने", unit: "15A" },
+    { word: "Anxiety", english: "Worry and fear about the future", nepali: "चिन्ता", unit: "15A" },
+    { word: "Pogroms", english: "Organized massacres of Jewish people", nepali: "यहूदी विरोधी हिंसा", unit: "15A" },
+    { word: "Refuge", english: "Shelter or protection from danger", nepali: "आश्रय", unit: "15A" },
+    { word: "Capitulation", english: "act of surrendering to an enemy", nepali: "आत्मसमर्पण", unit: "15A" },
+    { word: "Decrees", english: "Official orders or laws", nepali: "आदेश", unit: "15A" },
+    { word: "Frequent", english: "To visit a place regularly", nepali: "नियमित रूपमा जानु", unit: "15A" },
+    { word: "Solemn", english: "Serious and dignified", nepali: "गम्भीर", unit: "15A" },
+    { word: "Dedication", english: "devoting something to a purpose", nepali: "समर्पण", unit: "15A" },
+    { word: "Depressed", english: "Feeling very sad and hopeless", nepali: "उदास, निराश", unit: "15A" },
+
+    // ── 15B (58 words) ──
+    { word: "Indigenous", english: "belonging naturally to a place", nepali: "स्वदेशी / मूलनिवासी", unit: "15B" },
+    { word: "Nomadic", english: "moving from place to place", nepali: "घुमन्ते", unit: "15B" },
+    { word: "Nomads", english: "people who move from place to place", nepali: "घुमन्ते मानिसहरू", unit: "15B" },
+    { word: "Remarkable", english: "extraordinary; worthy of attention", nepali: "उल्लेखनीय / अद्भुत", unit: "15B" },
+    { word: "Diminishing", english: "becoming smaller or less", nepali: "घट्दो", unit: "15B" },
+    { word: "Diversity", english: "a variety of different things", nepali: "विविधता", unit: "15B" },
+    { word: "Sanctuary", english: "a place of safety", nepali: "शरण / सुरक्षित स्थान", unit: "15B" },
+    { word: "Documented", english: "recorded in written form", nepali: "अभिलेखित", unit: "15B" },
+    { word: "Eke out", english: "to make a living with difficulty", nepali: "कठिनाइले जीविका चलाउनु", unit: "15B" },
+    { word: "Mastered", english: "became very skilled at", nepali: "दक्षता हासिल गर्नु", unit: "15B" },
+    { word: "Crafting", english: "making things skillfully", nepali: "हस्तकला बनाउने काम", unit: "15B" },
+    { word: "Adapted", english: "changed to suit new conditions", nepali: "अनुकूलन गरेको", unit: "15B" },
+    { word: "Mukhiya", english: "head/leader of a community", nepali: "मुखिया", unit: "15B" },
+    { word: "Tribe", english: "a social group with shared customs", nepali: "जनजाति", unit: "15B" },
+    { word: "Heredity", english: "passing of traits from parents to children", nepali: "वंश / पुस्तान्तरण", unit: "15B" },
+    { word: "Categorised", english: "divided into groups", nepali: "वर्गीकरण गरिएको", unit: "15B" },
+    { word: "Aspects", english: "particular features of something", nepali: "पक्षहरू", unit: "15B" },
+    { word: "Ethical", english: "connected with right and wrong", nepali: "नैतिक", unit: "15B" },
+    { word: "Rituals", english: "actions performed in a fixed way", nepali: "रीतिरिवाज / संस्कार", unit: "15B" },
+    { word: "Livelihood", english: "way of earning money to live", nepali: "जीविका", unit: "15B" },
+    { word: "Acculturation", english: "adopting traits of another culture", nepali: "सांस्कृतिक मिश्रण", unit: "15B" },
+    { word: "Widespread", english: "found over a large area", nepali: "व्यापक", unit: "15B" },
+    { word: "Sustaining", english: "keeping something going", nepali: "कायम राख्नु", unit: "15B" },
+    { word: "Preserving", english: "keeping in its original state", nepali: "संरक्षण गर्नु", unit: "15B" },
+    { word: "Globalising", english: "becoming connected worldwide", nepali: "विश्वव्यापी बन्दै", unit: "15B" },
+    { word: "Commendable", english: "deserving praise", nepali: "प्रशंसनीय", unit: "15B" },
+    { word: "Uniqueness", english: "the quality of being unlike anything else", nepali: "अद्वितीयता", unit: "15B" },
+    { word: "Precious", english: "of great value", nepali: "बहुमूल्य", unit: "15B" },
+    { word: "Patriarchal", english: "controlled or ruled by men", nepali: "पितृसत्तात्मक", unit: "15B" },
+    { word: "Hierarchy", english: "a system of ranking people", nepali: "पदक्रम", unit: "15B" },
+    { word: "Prominent", english: "important and well-known", nepali: "प्रमुख / उल्लेखनीय", unit: "15B" },
+    { word: "Counterparts", english: "people in a similar position in another group", nepali: "समकक्ष व्यक्तिहरू", unit: "15B" },
+    { word: "Division of labour", english: "splitting of work between people", nepali: "श्रम विभाजन", unit: "15B" },
+    { word: "Utensils", english: "tools/containers used in the home", nepali: "भाँडाकुँडा", unit: "15B" },
+    { word: "Trading", english: "buying and selling things", nepali: "व्यापार गर्नु", unit: "15B" },
+    { word: "Widows", english: "women whose husbands have died", nepali: "विधवाहरू", unit: "15B" },
+    { word: "Household chores", english: "regular jobs done at home", nepali: "घरायसी काम", unit: "15B" },
+    { word: "Dominate", english: "to have control over something", nepali: "प्रभुत्व जमाउनु", unit: "15B" },
+    { word: "Facet", english: "a particular part of something", nepali: "पक्ष / पाटो", unit: "15B" },
+    { word: "Socialising", english: "mixing with others in friendly ways", nepali: "सामाजिक मेलमिलाप गर्नु", unit: "15B" },
+    { word: "Carpentry", english: "making or repairing wooden things", nepali: "सिकर्मी काम", unit: "15B" },
+    { word: "Medicinal", english: "having properties that cure illness", nepali: "औषधीय", unit: "15B" },
+    { word: "Extensive", english: "covering a large area or range", nepali: "व्यापक", unit: "15B" },
+    { word: "Ecosystem", english: "all plants, animals, people of an area", nepali: "पारिस्थितिकी तन्त्र", unit: "15B" },
+    { word: "Rearing", english: "bringing up children or animals", nepali: "हुर्काउनु / पालनपोषण", unit: "15B" },
+    { word: "Assist", english: "help", nepali: "सहयोग गर्नु", unit: "15B" },
+    { word: "Shifting", english: "moving from one place to another", nepali: "स्थानान्तरण गर्नु", unit: "15B" },
+    { word: "Assigned", english: "given a specific task", nepali: "तोकिएको", unit: "15B" },
+    { word: "Roaming", english: "walking around without purpose", nepali: "भौँतारिनु / घुम्नु", unit: "15B" },
+    { word: "Fetching", english: "going to get something", nepali: "ल्याउनु", unit: "15B" },
+    { word: "Fundamental", english: "forming the base of something", nepali: "आधारभूत / मूलभूत", unit: "15B" },
+    { word: "Permanence", english: "the state of lasting forever", nepali: "स्थायित्व", unit: "15B" },
+    { word: "Technique", english: "a particular way of doing something", nepali: "प्रविधि / तरिका", unit: "15B" },
+    { word: "Observe", english: "to celebrate or follow a tradition", nepali: "मनाउनु / पालना गर्नु", unit: "15B" },
+    { word: "Ale", english: "a type of alcoholic drink", nepali: "घरेलु रक्सी", unit: "15B" },
+    { word: "Participation", english: "taking part in something", nepali: "सहभागिता", unit: "15B" },
+    { word: "Fervour", english: "very strong and sincere feelings", nepali: "उत्साह / जोश", unit: "15B" },
+    { word: "Feasting", english: "eating a large special meal", nepali: "भोज खानु / दावत", unit: "15B" },
+
+    // ── 16A (20 words) ──
+    { word: "Prestigious", english: "respected and admired as very important", nepali: "प्रतिष्ठित", unit: "16A" },
+    { word: "Tournament", english: "a competition involving many players", nepali: "प्रतियोगिता", unit: "16A" },
+    { word: "Grand Slam", english: "four most important tennis tournaments", nepali: "ग्र्यान्ड स्ल्याम", unit: "16A" },
+    { word: "Ballot", english: "selection by random draw", nepali: "लटरी / मतपत्र", unit: "16A" },
+    { word: "Applicants", english: "people who apply for something", nepali: "आवेदकहरू", unit: "16A" },
+    { word: "Queue", english: "a line of people waiting", nepali: "लाइन", unit: "16A" },
+    { word: "Allocated", english: "officially given for a purpose", nepali: "विनियोजित", unit: "16A" },
+    { word: "Span", english: "to extend across a period", nepali: "फैलिनु", unit: "16A" },
+    { word: "Retractable", english: "able to be pulled back", nepali: "पछाडि तान्न मिल्ने", unit: "16A" },
+    { word: "Substantially", english: "considerably; by a large amount", nepali: "उल्लेखनीय रूपमा", unit: "16A" },
+    { word: "Principal", english: "main; most important", nepali: "प्रमुख", unit: "16A" },
+    { word: "Exceptional", english: "unusual or outstanding", nepali: "असाधारण", unit: "16A" },
+    { word: "Gilt", english: "thin layer of gold", nepali: "सुनको तह", unit: "16A" },
+    { word: "Inscription", english: "words engraved or written", nepali: "शिलालेख", unit: "16A" },
+    { word: "Salver", english: "a large metal serving plate", nepali: "थाल", unit: "16A" },
+    { word: "Mythology", english: "traditional stories about gods", nepali: "पौराणिक कथा", unit: "16A" },
+    { word: "Stunning", english: "extremely impressive", nepali: "अत्यन्त सुन्दर/प्रभावशाली", unit: "16A" },
+    { word: "Defeated", english: "beaten in a competition", nepali: "पराजित", unit: "16A" },
+    { word: "Invitational", english: "by special invitation only", nepali: "आमन्त्रणात्मक", unit: "16A" },
+    { word: "Defending champion", english: "the current title holder", nepali: "वर्तमान शीर्षकधारी", unit: "16A" },
+
+    // ── 16B (20 words) ──
+    { word: "Undertaken", english: "carried out, performed", nepali: "गरिएको", unit: "16B" },
+    { word: "Career", english: "a profession done for a long time", nepali: "पेशा", unit: "16B" },
+    { word: "Recreation", english: "fun activity done in free time", nepali: "मनोरञ्जन", unit: "16B" },
+    { word: "Equipment", english: "tools or items needed for a task", nepali: "सामग्री", unit: "16B" },
+    { word: "Leisure", english: "free time away from work", nepali: "फुर्सत", unit: "16B" },
+    { word: "Unique", english: "being the only one of its kind", nepali: "अनौठो", unit: "16B" },
+    { word: "Impartial", english: "fair and not favouring either side", nepali: "निष्पक्ष", unit: "16B" },
+    { word: "Umpire", english: "cricket referee", nepali: "अम्पायर", unit: "16B" },
+    { word: "Referee", english: "football/rugby game controller", nepali: "रेफरी", unit: "16B" },
+    { word: "Duration", english: "length of time", nepali: "अवधि", unit: "16B" },
+    { word: "Tournament", english: "a series of competitions", nepali: "प्रतियोगिता", unit: "16B" },
+    { word: "Stadium", english: "large ground for sports with seats", nepali: "रंगशाला", unit: "16B" },
+    { word: "Olympics", english: "international sports event every 4 years", nepali: "ओलम्पिक", unit: "16B" },
+    { word: "Disability", english: "condition limiting physical/mental ability", nepali: "अपाङ्गता", unit: "16B" },
+    { word: "Participate", english: "to take part in something", nepali: "भाग लिनु", unit: "16B" },
+    { word: "Adapted", english: "changed to suit new needs", nepali: "अनुकूलित", unit: "16B" },
+    { word: "Disabled", english: "people with physical/mental limitations", nepali: "अपाङ्ग", unit: "16B" },
+    { word: "Para-olympics", english: "Olympic games for disabled athletes", nepali: "पारा-ओलम्पिक", unit: "16B" },
+    { word: "Participation", english: "act of taking part", nepali: "सहभागिता", unit: "16B" },
+    { word: "Competitive", english: "involving or showing competition", nepali: "प्रतिस्पर्धात्मक", unit: "16B" },
+
+    // ── 17A (30 words) ──
+    { word: "Unpredictability", english: "impossible to know in advance", nepali: "अनिश्चितता", unit: "17A" },
+    { word: "Prevalent", english: "Widespread; occurring commonly", nepali: "व्यापक, प्रचलित", unit: "17A" },
+    { word: "Glacial erosion", english: "gradual wearing away of glaciers", nepali: "हिमनदीको क्षय", unit: "17A" },
+    { word: "Dubbed", english: "Gave a name or title to something", nepali: "नाम दिइएको", unit: "17A" },
+    { word: "Endeavor", english: "An attempt to achieve a goal; project", nepali: "प्रयास, उद्यम", unit: "17A" },
+    { word: "Scope", english: "The range or extent covered", nepali: "दायरा, विस्तार", unit: "17A" },
+    { word: "Harsh", english: "Unpleasantly severe, rough, or cold", nepali: "कठोर, कडा", unit: "17A" },
+    { word: "Periodically", english: "At regular intervals", nepali: "समय-समयमा", unit: "17A" },
+    { word: "Footage", english: "Recorded film material", nepali: "चलचित्र सामग्री", unit: "17A" },
+    { word: "Skepticism", english: "Doubt about whether something is true", nepali: "शंका, अविश्वास", unit: "17A" },
+    { word: "Relatable", english: "Easy to understand/feel connected with", nepali: "सम्बन्धित, आत्मीय", unit: "17A" },
+    { word: "Credibility", english: "The quality of being trusted and believed in", nepali: "विश्वसनीयता", unit: "17A" },
+    { word: "Photojournalist", english: "journalist using photographs", nepali: "फोटो पत्रकार", unit: "17A" },
+    { word: "Time-lapse", english: "photography technique showing slow processes fast", nepali: "समय-विराम प्रविधि", unit: "17A" },
+    { word: "Overwhelming", english: "Very great; difficult to deal with", nepali: "अत्यधिक, भारी", unit: "17A" },
+    { word: "Interprets", english: "Explains or understands the meaning", nepali: "व्याख्या गर्नु", unit: "17A" },
+    { word: "Avalanche", english: "large mass of snow falling down mountain", nepali: "हिमपहिरो", unit: "17A" },
+    { word: "Incorporates", english: "Includes something as part of a whole", nepali: "समावेश गर्नु", unit: "17A" },
+    { word: "Glaciologist", english: "A scientist who studies glaciers", nepali: "हिमनदी विज्ञ", unit: "17A" },
+    { word: "Climatologist", english: "A scientist who studies climate", nepali: "जलवायु विज्ञ", unit: "17A" },
+    { word: "Precarious", english: "Not safe or stable; in danger", nepali: "जोखिमपूर्ण, असुरक्षित", unit: "17A" },
+    { word: "Intriguing", english: "Arousing curiosity; fascinating", nepali: "रोचक, मनोरञ्जन", unit: "17A" },
+    { word: "Exquisite", english: "Extremely beautiful or carefully made", nepali: "अत्यन्त सुन्दर, उत्कृष्ट", unit: "17A" },
+    { word: "Skeptical", english: "Doubtful about something", nepali: "शंकालु", unit: "17A" },
+    { word: "Reluctant", english: "Unwilling; hesitating to do something", nepali: "अनिच्छुक", unit: "17A" },
+    { word: "Erosion", english: "process of being gradually worn away", nepali: "क्षरण, घिसाव", unit: "17A" },
+    { word: "Striking", english: "unusual or impressive", nepali: "आकर्षक, प्रभावशाली", unit: "17A" },
+    { word: "Documentary", english: "film giving facts about something", nepali: "वृत्तचित्र", unit: "17A" },
+    { word: "Traces", english: "Follows development or course", nepali: "पछ्याउनु", unit: "17A" },
+    { word: "Calving", english: "pieces breaking off from a glacier", nepali: "हिमनदीबाट टुक्रा झर्नु", unit: "17A" },
+
+    // ── 17B (12 words) ──
+    { word: "Matter", english: "an issue or situation to deal with", nepali: "विषय/समस्या", unit: "17B" },
+    { word: "Disgusting", english: "extremely unpleasant", nepali: "घृणित/नराम्रो", unit: "17B" },
+    { word: "Row", english: "a noisy quarrel", nepali: "झगडा", unit: "17B" },
+    { word: "Certain", english: "sure", nepali: "निश्चित", unit: "17B" },
+    { word: "Milkman", english: "a man who delivers milk", nepali: "दूधवाला", unit: "17B" },
+    { word: "Gosh", english: "expression of surprise", nepali: "अरे!", unit: "17B" },
+    { word: "Spade", english: "a tool for digging", nepali: "कोदालो", unit: "17B" },
+    { word: "Bury", english: "to put something under the ground", nepali: "गाड्नु", unit: "17B" },
+    { word: "knock over", english: "to accidentally hit and turn something over", nepali: "ढल्काउनु/पल्टाउनु", unit: "17B" },
+    { word: "Goldfish", english: "a small orange or red fish", nepali: "सुनौलो माछा", unit: "17B" },
+    { word: "clear up", english: "to tidy", nepali: "सफा गर्नु", unit: "17B" },
+    { word: "thank goodness", english: "expression of relief", nepali: "भगवानलाई धन्यवाद", unit: "17B" },
+
+    // ── 18A (35 words) ──
+    { word: "Bishop", english: "a senior priest in a church", nepali: "धर्मगुरु/विशप", unit: "18A" },
+    { word: "Curiosity", english: "a strong desire to know something", nepali: "जिज्ञासा", unit: "18A" },
+    { word: "Propeller", english: "device with blades that moves aircraft", nepali: "प्रोपेलर/पंखा", unit: "18A" },
+    { word: "Spokes", english: "bars connecting wheel centre to rim", nepali: "स्पोक/तार", unit: "18A" },
+    { word: "accessories", english: "useful but not essential equipment", nepali: "सहायक साधनहरू", unit: "18A" },
+    { word: "Sprockets", english: "toothed wheel that fits into a chain", nepali: "ट्याँक भएको पांग्रा", unit: "18A" },
+    { word: "ball bearings", english: "small balls reducing friction", nepali: "बल बेयरिङ", unit: "18A" },
+    { word: "wheel hubs", english: "central part of a wheel", nepali: "पांग्राको मध्यभाग", unit: "18A" },
+    { word: "axes", english: "imaginary lines of rotation", nepali: "अक्षहरू", unit: "18A" },
+    { word: "elevator", english: "horizontal control surface of aircraft", nepali: "उन्नयन नियन्त्रक पाता", unit: "18A" },
+    { word: "descent", english: "action of going down", nepali: "ओर्लने क्रिया", unit: "18A" },
+    { word: "lever", english: "a bar to control machinery", nepali: "लिभर/हत्था", unit: "18A" },
+    { word: "cradle", english: "supporting structure", nepali: "आधार संरचना", unit: "18A" },
+    { word: "restoring", english: "bringing back to original state", nepali: "पुनर्स्थापना गर्नु", unit: "18A" },
+    { word: "buzzard", english: "a large hawk-like bird", nepali: "ठूलो चील प्रजातिको चरा", unit: "18A" },
+    { word: "rudder", english: "steering surface of aircraft/boat", nepali: "दिशा नियन्त्रक पाता", unit: "18A" },
+    { word: "aeronautical", english: "related to aircraft science", nepali: "वैमानिक/उड्डयन सम्बन्धी", unit: "18A" },
+    { word: "wingspan", english: "tip-to-tip wing distance", nepali: "पखेटाको फैलावट", unit: "18A" },
+    { word: "notions", english: "ideas or beliefs", nepali: "धारणाहरू", unit: "18A" },
+    { word: "steady", english: "fixed, constant", nepali: "स्थिर", unit: "18A" },
+    { word: "dunes", english: "ridges of sand", nepali: "बालुवाका टिल्काहरू", unit: "18A" },
+    { word: "experiment", english: "a scientific test/procedure", nepali: "प्रयोग", unit: "18A" },
+    { word: "glider", english: "engineless aircraft", nepali: "ग्लाइडर", unit: "18A" },
+    { word: "simulate", english: "create similar conditions for testing", nepali: "अनुकरण गर्नु", unit: "18A" },
+    { word: "wind tunnel", english: "structure to test airflow", nepali: "वायु सुरुङ", unit: "18A" },
+    { word: "drag", english: "air resistance force", nepali: "वायु अवरोध", unit: "18A" },
+    { word: "linkage", english: "connection between parts", nepali: "जोड्ने संयन्त्र", unit: "18A" },
+    { word: "sustained", english: "continued without interruption", nepali: "निरन्तर", unit: "18A" },
+    { word: "suspended", english: "hung in air", nepali: "झुण्ड्याइएको", unit: "18A" },
+    { word: "pasture", english: "grassland for grazing", nepali: "चरन/घाँसे मैदान", unit: "18A" },
+    { word: "stability", english: "state of being balanced", nepali: "स्थिरता", unit: "18A" },
+    { word: "plagues", english: "continuously troubled", nepali: "निरन्तर सताएको", unit: "18A" },
+    { word: "modifications", english: "changes made to improve", nepali: "परिमार्जनहरू", unit: "18A" },
+    { word: "banked", english: "tilted while turning", nepali: "ढल्काएको", unit: "18A" },
+    { word: "barred", english: "blocked, prevented", nepali: "अवरोध गरिएको", unit: "18A" },
+
+    // ── 18B (20 words) ──
+    { word: "harbour", english: "protected area on coast for ships", nepali: "बन्दरगाह", unit: "18B" },
+    { word: "folded", english: "wrinkled or having slight folds", nepali: "सिउँडिएको", unit: "18B" },
+    { word: "sandbar", english: "mass of sand at mouth of a river", nepali: "बालुवाको डाँडा", unit: "18B" },
+    { word: "low tide", english: "when the sea is at its lowest level", nepali: "कम ज्वार", unit: "18B" },
+    { word: "rickshaw", english: "small vehicle pulled by a person", nepali: "रिक्सा", unit: "18B" },
+    { word: "dollar", english: "small payment / American currency", nepali: "डलर", unit: "18B" },
+    { word: "clatter", english: "noise of objects hitting together", nepali: "खटखट आवाज", unit: "18B" },
+    { word: "Victoria", english: "a place in Hong Kong", nepali: "भिक्टोरिया", unit: "18B" },
+    { word: "cathedral", english: "the main church in a district", nepali: "गिर्जाघर", unit: "18B" },
+    { word: "peak tram", english: "tram going to Victoria Peak", nepali: "पिक ट्राम", unit: "18B" },
+    { word: "leans", english: "bends forward", nepali: "अगाडि झुक्छ", unit: "18B" },
+    { word: "muscles", english: "body tissues producing movement", nepali: "मांसपेशी", unit: "18B" },
+    { word: "calf", english: "back part of the lower leg", nepali: "पिंडौला", unit: "18B" },
+    { word: "veins", english: "blood vessels visible under skin", nepali: "नसाहरू", unit: "18B" },
+    { word: "snake", english: "move in long twisting curves", nepali: "सर्पझैँ घुमाउरो हुन्छन्", unit: "18B" },
+    { word: "sake", english: "for the benefit of someone", nepali: "खातिर", unit: "18B" },
+    { word: "leather", english: "tough animal skin / tough wrinkled skin", nepali: "छाला", unit: "18B" },
+    { word: "matter", english: "to be important", nepali: "महत्त्व राख्नु", unit: "18B" },
+    { word: "break", english: "to collapse or get injured", nepali: "टुट्नु/ढल्नु", unit: "18B" },
+    { word: "fun", english: "enjoyable or amusing", nepali: "रमाइलो", unit: "18B" }
+  ];
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  APPLICATION STATE
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  let currentUnit = 'all';
+  let searchTerm = '';
+  let filteredWords = [...allWords];
+  let flashCards = [...allWords];
+  let flashIndex = 0;
+  let isFlipped = false;
+
+  let quizQuestions = [];
+  let quizIndex = 0;
+  let quizScore = 0;
+  let quizAnswered = false;
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  DOM REFS
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  const unitFilter = document.getElementById('unitFilter');
+  const searchInput = document.getElementById('searchInput');
+  const filterCount = document.getElementById('filterCount');
+  const totalWordsSpan = document.getElementById('totalWords');
+  const dictBody = document.getElementById('dictBody');
+  const quizCountSelect = document.getElementById('quizCount');
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  BUILD UNIT DROPDOWN
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  function buildUnitOptions() {
+    const units = [...new Set(allWords.map(w => w.unit))].sort();
+    unitFilter.innerHTML = '<option value="all">✨ All Units</option>';
+    units.forEach(u => {
+      const opt = document.createElement('option');
+      opt.value = u;
+      opt.textContent = `📂 Unit ${u}`;
+      unitFilter.appendChild(opt);
+    });
+  }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  FILTER & SEARCH
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  function updateQuizCountOptions() {
+    const isSingleUnit = (currentUnit !== 'all');
+    const allOption = quizCountSelect.querySelector('option[value="all"]');
+    if (allOption) allOption.remove();
+
+    if (isSingleUnit) {
+      const opt = document.createElement('option');
+      opt.value = 'all';
+      opt.textContent = 'All (' + filteredWords.length + ')';
+      quizCountSelect.prepend(opt);
+      quizCountSelect.value = 'all';
+    } else {
+      quizCountSelect.value = '10';
+    }
+  }
+
+  function applyFilter() {
+    const unit = unitFilter.value;
+    const search = searchInput.value.toLowerCase().trim();
+    currentUnit = unit;
+    searchTerm = search;
+
+    filteredWords = allWords.filter(w => {
+      const matchUnit = (unit === 'all' || w.unit === unit);
+      const matchSearch = w.word.toLowerCase().includes(search) ||
+                          w.english.toLowerCase().includes(search) ||
+                          w.nepali.includes(search);
+      return matchUnit && matchSearch;
+    });
+
+    filterCount.textContent = `Showing: ${filteredWords.length}`;
+    totalWordsSpan.textContent = allWords.length;
+
+    renderDictionary();
+    flashCards = [...filteredWords];
+    if (flashIndex >= flashCards.length) flashIndex = Math.max(0, flashCards.length - 1);
+    renderFlashcard();
+
+    updateQuizCountOptions();
+    buildQuiz();
+  }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  DICTIONARY
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  function renderDictionary() {
+    if (filteredWords.length === 0) {
+      dictBody.innerHTML = `<tr><td colspan="4" class="no-words">No words match your filter.</td></tr>`;
+      return;
+    }
+    let html = '';
+    filteredWords.forEach(w => {
+      html += `<tr>
+        <td class="word-col">${w.word}</td>
+        <td class="eng-col">${w.english}</td>
+        <td class="nep-col">${w.nepali}</td>
+        <td class="unit-col">${w.unit}</td>
+      </tr>`;
+    });
+    dictBody.innerHTML = html;
+  }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  FLASHCARD
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  function renderFlashcard() {
+    if (flashCards.length === 0) {
+      document.getElementById('wordDisplay').textContent = '—';
+      document.getElementById('engDisplay').textContent = 'No words';
+      document.getElementById('nepDisplay').textContent = '—';
+      document.getElementById('flashCounter').textContent = '0 / 0';
+      document.getElementById('flashPos').textContent = '0 / 0';
+      document.getElementById('progressFill').style.width = '0%';
+      document.getElementById('prevBtn').disabled = true;
+      document.getElementById('nextBtn').disabled = true;
+      return;
+    }
+    const card = flashCards[flashIndex];
+    document.getElementById('wordDisplay').textContent = card.word;
+    document.getElementById('engDisplay').textContent = card.english;
+    document.getElementById('nepDisplay').textContent = card.nepali;
+    document.getElementById('flashCounter').textContent = `${flashIndex + 1} / ${flashCards.length}`;
+    document.getElementById('flashPos').textContent = `${flashIndex + 1} / ${flashCards.length}`;
+    const progress = ((flashIndex + 1) / flashCards.length) * 100;
+    document.getElementById('progressFill').style.width = `${progress}%`;
+
+    if (isFlipped) {
+      document.getElementById('flashCard').classList.remove('flipped');
+      isFlipped = false;
+    }
+    document.getElementById('prevBtn').disabled = (flashIndex === 0);
+    document.getElementById('nextBtn').disabled = (flashIndex === flashCards.length - 1);
+  }
+
+  function flipCard() {
+    if (flashCards.length === 0) return;
+    document.getElementById('flashCard').classList.toggle('flipped');
+    isFlipped = !isFlipped;
+  }
+
+  function nextCard() {
+    if (flashIndex < flashCards.length - 1) { flashIndex++; renderFlashcard(); }
+  }
+  function prevCard() {
+    if (flashIndex > 0) { flashIndex--; renderFlashcard(); }
+  }
+  function shuffleCards() {
+    if (flashCards.length === 0) return;
+    for (let i = flashCards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [flashCards[i], flashCards[j]] = [flashCards[j], flashCards[i]];
+    }
+    flashIndex = 0;
+    renderFlashcard();
+  }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  QUIZ — No Nepali in options
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  function buildQuiz() {
+    const pool = filteredWords.length > 0 ? filteredWords : allWords;
+    if (pool.length === 0) {
+      document.getElementById('quizContainer').innerHTML = `
+        <div class="quiz-result"><div class="big-score">😅</div><div class="msg">No words to quiz</div>
+        <div class="sub-msg">Try adjusting your filter.</div></div>`;
+      return;
+    }
+
+    let count = parseInt(quizCountSelect.value);
+    if (isNaN(count) || quizCountSelect.value === 'all') {
+      count = pool.length;
+    }
+
+    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    const selected = shuffled.slice(0, Math.min(count, pool.length));
+
+    quizQuestions = selected.map(item => {
+      const type = Math.random() < 0.5 ? 0 : 1;
+      if (type === 0) {
+        const correctAnswer = item.english;
+        let distractorPool = pool.filter(d => d.word !== item.word);
+        let distractors = distractorPool.sort(() => Math.random() - 0.5).slice(0, 3);
+        let options = [correctAnswer];
+        distractors.forEach(d => options.push(d.english));
+        options = options.sort(() => Math.random() - 0.5);
+        const correctIndex = options.indexOf(correctAnswer);
+        return {
+          word: item.word,
+          type: 'wordToMeaning',
+          correct: correctAnswer,
+          options: options,
+          correctIndex: correctIndex,
+          questionText: `What is the meaning of "<span class="highlight-word">${item.word}</span>"?`
+        };
+      } else {
+        const correctAnswer = item.word;
+        let distractorPool = pool.filter(d => d.word !== item.word);
+        let distractors = distractorPool.sort(() => Math.random() - 0.5).slice(0, 3);
+        let options = [correctAnswer];
+        distractors.forEach(d => options.push(d.word));
+        options = options.sort(() => Math.random() - 0.5);
+        const correctIndex = options.indexOf(correctAnswer);
+        return {
+          word: item.word,
+          type: 'meaningToWord',
+          correct: correctAnswer,
+          options: options,
+          correctIndex: correctIndex,
+          questionText: `What is the word for: <br>📖 <strong>${item.english}</strong> <br>🇳🇵 <strong>${item.nepali}</strong>`
+        };
+      }
+    });
+
+    quizIndex = 0;
+    quizScore = 0;
+    quizAnswered = false;
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    const container = document.getElementById('quizContainer');
+    if (quizQuestions.length === 0) {
+      container.innerHTML = `<div class="quiz-result"><div class="big-score">📭</div><div class="msg">No questions</div></div>`;
+      return;
+    }
+    if (quizIndex >= quizQuestions.length) {
+      const total = quizQuestions.length;
+      const pct = Math.round((quizScore / total) * 100);
+      let msg = pct >= 80 ? '🌟 Outstanding! Vocab master!' :
+                pct >= 60 ? '💪 Good effort! Keep reviewing!' :
+                '📖 Review the flashcards and try again!';
+      container.innerHTML = `
+        <div class="quiz-result">
+          <div class="big-score">${quizScore} / ${total}</div>
+          <div class="msg">${msg}</div>
+          <div class="sub-msg">You got ${pct}% correct</div>
+          <button class="reset-btn" onclick="buildQuiz()">🔄 Retry Quiz</button>
+        </div>`;
+      return;
+    }
+
+    const q = quizQuestions[quizIndex];
+    const letters = ['A', 'B', 'C', 'D'];
+    let optionsHtml = '';
+    q.options.forEach((opt, idx) => {
+      optionsHtml += `<div class="quiz-opt" data-idx="${idx}" onclick="selectQuizOption(${idx})">
+        <span class="letter">${letters[idx]}.</span> ${opt}
+      </div>`;
+    });
+
+    container.innerHTML = `
+      <div class="quiz-header">
+        <span class="q-counter">📝 <span>${quizIndex + 1}</span> / ${quizQuestions.length}</span>
+        <span class="q-score">✅ ${quizScore}</span>
+      </div>
+      <div class="quiz-question">
+        <div class="q-stem">${q.questionText}</div>
+        <div class="quiz-options" id="quizOptions">${optionsHtml}</div>
+      </div>
+      <button class="quiz-next-btn" id="nextQuizBtn" disabled onclick="nextQuizQuestion()">Next Question →</button>`;
+    quizAnswered = false;
+  }
+
+  function selectQuizOption(selectedIdx) {
+    if (quizAnswered) return;
+    const q = quizQuestions[quizIndex];
+    const correct = q.correctIndex;
+    const isCorrect = (selectedIdx === correct);
+    if (isCorrect) quizScore++;
+
+    const options = document.querySelectorAll('.quiz-opt');
+    options.forEach((el, idx) => {
+      el.classList.add('disabled-opt');
+      if (idx === correct) el.classList.add('show-correct');
+      if (idx === selectedIdx && !isCorrect) el.classList.add('wrong');
+      if (idx === selectedIdx && isCorrect) el.classList.add('correct');
+    });
+    quizAnswered = true;
+    document.getElementById('nextQuizBtn').disabled = false;
+    const scoreSpan = document.querySelector('.q-score');
+    if (scoreSpan) scoreSpan.textContent = `✅ ${quizScore}`;
+  }
+
+  function nextQuizQuestion() { quizIndex++; renderQuizQuestion(); }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  TAB SWITCHING
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const tab = this.dataset.tab;
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`panel-${tab}`).classList.add('active');
+      if (tab === 'flash' && isFlipped) {
+        document.getElementById('flashCard').classList.remove('flipped');
+        isFlipped = false;
+      }
+      if (tab === 'quiz') buildQuiz();
+      if (tab === 'dict') renderDictionary();
+    });
+  });
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  EVENT LISTENERS & KEYBOARD SHORTCUTS
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  unitFilter.addEventListener('change', applyFilter);
+  searchInput.addEventListener('input', applyFilter);
+  quizCountSelect.addEventListener('change', buildQuiz);
+
+  document.addEventListener('keydown', (e) => {
+    const flashPanel = document.getElementById('panel-flash');
+    if (!flashPanel.classList.contains('active')) return;
+    if (e.key === 'ArrowRight') nextCard();
+    if (e.key === 'ArrowLeft') prevCard();
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard(); }
+  });
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  INIT
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  buildUnitOptions();
+  applyFilter();
+  renderFlashcard();
+  buildQuiz();
+</script>
+</body>
+</html>

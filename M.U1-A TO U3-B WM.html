@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 Vocab Forge – Units 1A to 3B</title>
+  <style>
+    /* ─── RESET & BASE ─── */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: #4a5d23;
+      background: linear-gradient(145deg, #4a5d23 0%, #3d4f1e 100%);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 40px;
+      padding: 24px 28px 35px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ─── HEADER ─── */
+    .main-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+    .title-group h1 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .title-group h1 span {
+      color: #f5e6b8;
+    }
+    .title-group .sub {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #f5e6b8;
+      opacity: 0.9;
+    }
+    .word-count-badge {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 6px 18px;
+      border-radius: 60px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-weight: 800;
+      color: #ffffff;
+      font-size: 0.95rem;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ─── OLIVE DROPDOWN FILTER ─── */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 12px 18px;
+      border-radius: 60px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      align-items: center;
+    }
+    .controls label {
+      font-weight: 700;
+      color: #f5e6b8;
+      font-size: 0.9rem;
+    }
+    .controls select {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 8px 40px 8px 18px;
+      border-radius: 60px;
+      border: 2px solid #2a4b7c;
+      background: #1a3a6a;
+      color: #f5e6b8;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5e6b8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+      transition: 0.2s;
+      min-width: 160px;
+    }
+    .controls select:hover {
+      border-color: #4a8bc2;
+      box-shadow: 0 0 30px rgba(42, 75, 124, 0.3);
+      transform: scale(1.02);
+    }
+    .controls select:focus {
+      outline: none;
+      border-color: #4a8bc2;
+      box-shadow: 0 0 40px rgba(42, 75, 124, 0.4);
+    }
+    .controls select option {
+      background: #1a3a6a;
+      color: #f5e6b8;
+    }
+    .controls input {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 8px 18px;
+      border-radius: 60px;
+      border: 2px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      flex: 1;
+      min-width: 160px;
+      transition: 0.2s;
+    }
+    .controls input::placeholder {
+      color: #b8c8a0;
+      font-weight: 600;
+    }
+    .controls input:focus {
+      border-color: #4a8bc2;
+      outline: none;
+      background: rgba(255, 255, 255, 0.10);
+      box-shadow: 0 0 30px rgba(42, 75, 124, 0.1);
+    }
+    .controls .filter-count {
+      font-weight: 700;
+      color: #f5e6b8;
+      margin-left: auto;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 16px;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+    }
+
+    /* ─── TABS ─── */
+    .tab-nav {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 6px;
+      border-radius: 60px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 12px 18px;
+      border: none;
+      background: transparent;
+      color: #b8c8a0;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.25s;
+      font-family: inherit;
+      letter-spacing: 0.3px;
+    }
+    .tab-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .tab-btn.active {
+      background: #2a4b7c;
+      color: #f5e6b8;
+      box-shadow: 0 4px 20px rgba(42, 75, 124, 0.35);
+    }
+
+    /* ─── PANELS ─── */
+    .panel {
+      display: none;
+      animation: fadeUp 0.35s ease;
+    }
+    .panel.active { display: block; }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── DICTIONARY ─── */
+    .dict-wrapper {
+      max-height: 550px;
+      overflow-y: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .dict-wrapper::-webkit-scrollbar { width: 6px; }
+    .dict-wrapper::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); }
+    .dict-wrapper::-webkit-scrollbar-thumb { background: #4a8bc2; border-radius: 10px; }
+    .dict-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .dict-table th {
+      text-align: left;
+      padding: 12px 10px;
+      background: rgba(42, 75, 124, 0.15);
+      color: #f5e6b8;
+      font-weight: 900;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(4px);
+    }
+    .dict-table td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      vertical-align: top;
+      font-weight: 600;
+    }
+    .dict-table tr:hover td { background: rgba(255, 255, 255, 0.04); }
+    .dict-table .word-col { font-weight: 800; color: #ffffff; }
+    .dict-table .eng-col { color: #e0e8d0; }
+    .dict-table .nep-col { color: #f5e6b8; font-weight: 700; }
+    .dict-table .unit-col { color: #b8c8a0; font-size: 0.85rem; font-weight: 600; }
+    .no-words {
+      color: #b8c8a0;
+      text-align: center;
+      padding: 40px 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    /* ─── FLASHCARD ─── */
+    .flashcard-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      color: #f5e6b8;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      margin: 0 16px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4a8bc2, #f5e6b8);
+      border-radius: 10px;
+      transition: width 0.3s ease;
+    }
+    .card-flip-container {
+      perspective: 1200px;
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
+    .card-flip {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 28px;
+      min-height: 280px;
+      position: relative;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+      transform-style: preserve-3d;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .card-flip.flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      padding: 40px 30px;
+      border-radius: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .card-front {
+      background: rgba(255, 255, 255, 0.04);
+      border: 2px dashed rgba(255, 255, 255, 0.08);
+    }
+    .card-front .word-big {
+      font-size: 3.4rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    }
+    .card-front .hint { color: #b8c8a0; font-weight: 600; font-size: 0.95rem; }
+    .card-front .flip-icon {
+      margin-top: 20px;
+      font-size: 1.8rem;
+      color: #4a8bc2;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+      100% { opacity: 0.5; transform: scale(1); }
+    }
+    .card-back {
+      transform: rotateY(180deg);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      justify-content: center;
+      align-items: flex-start;
+      text-align: left;
+      gap: 14px;
+    }
+    .card-back .meaning-box { width: 100%; }
+    .card-back .meaning-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #4a8bc2;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+    .card-back .meaning-text {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .card-back .nepali-text {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #f5e6b8;
+    }
+    .card-back .nepali-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #b8c8a0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .flash-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .flash-nav button {
+      background: #2a4b7c;
+      border: none;
+      color: #f5e6b8;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 10px 24px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: inherit;
+      flex: 1;
+      max-width: 140px;
+      box-shadow: 0 4px 15px rgba(42, 75, 124, 0.25);
+    }
+    .flash-nav button:hover:not(:disabled) {
+      background: #4a8bc2;
+      transform: scale(1.02);
+      box-shadow: 0 6px 25px rgba(42, 75, 124, 0.35);
+    }
+    .flash-nav button:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+    .flash-nav .counter {
+      font-weight: 700;
+      color: #f5e6b8;
+      font-size: 1rem;
+    }
+    .shuffle-btn {
+      background: rgba(255, 255, 255, 0.06) !important;
+      color: #f5e6b8 !important;
+      box-shadow: none !important;
+      flex: 0.5 !important;
+      max-width: 100px !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    .shuffle-btn:hover {
+      background: rgba(255, 255, 255, 0.12) !important;
+      transform: scale(1.02) !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    /* ─── QUIZ ─── */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 12px 22px;
+      border-radius: 60px;
+      margin-bottom: 24px;
+      border-left: 4px solid #4a8bc2;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .quiz-header .q-counter {
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 1.1rem;
+    }
+    .quiz-header .q-counter span { color: #f5e6b8; }
+    .quiz-header .q-score {
+      font-weight: 700;
+      color: #f5e6b8;
+      font-size: 1.1rem;
+      background: rgba(42, 75, 124, 0.2);
+      padding: 4px 18px;
+      border-radius: 40px;
+      border: 1px solid rgba(42, 75, 124, 0.15);
+    }
+    .quiz-question {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 24px;
+      padding: 28px 26px 24px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .quiz-question .q-stem {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .quiz-question .q-stem .highlight-word {
+      color: #f5e6b8;
+      background: rgba(42, 75, 124, 0.15);
+      padding: 2px 14px;
+      border-radius: 40px;
+      border: 1px solid rgba(42, 75, 124, 0.15);
+    }
+    .quiz-question .q-stem .meaning-display {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #b8c8a0;
+      margin-top: 6px;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 16px;
+    }
+    .quiz-question .q-stem .meaning-display .eng {
+      color: #4a8bc2;
+      font-weight: 700;
+    }
+    .quiz-question .q-stem .meaning-display .nep {
+      color: #f5e6b8;
+      font-weight: 700;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .quiz-options { grid-template-columns: 1fr; }
+      .card-front .word-big { font-size: 2.6rem; }
+      .container { padding: 16px; }
+      .flash-nav button { max-width: 100px; padding: 8px 14px; font-size: 0.9rem; }
+      .controls { flex-direction: column; align-items: stretch; }
+      .controls .filter-count { margin-left: 0; text-align: center; }
+      .dict-table { font-size: 0.8rem; }
+    }
+    .quiz-opt {
+      padding: 14px 18px 14px 48px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 2px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #ffffff;
+      position: relative;
+      transition: 0.12s;
+      user-select: none;
+    }
+    .quiz-opt:hover:not(.disabled-opt) {
+      background: rgba(42, 75, 124, 0.10);
+      border-color: #4a8bc2;
+    }
+    .quiz-opt .letter {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-weight: 800;
+      color: #4a8bc2;
+    }
+    .quiz-opt.correct {
+      background: rgba(46, 204, 113, 0.15);
+      border-color: #2ecc71;
+      color: #d5f5e3;
+    }
+    .quiz-opt.correct .letter { color: #2ecc71; }
+    .quiz-opt.wrong {
+      background: rgba(231, 76, 60, 0.15);
+      border-color: #e74c3c;
+      color: #fadbd8;
+    }
+    .quiz-opt.wrong .letter { color: #e74c3c; }
+    .quiz-opt.show-correct {
+      background: rgba(46, 204, 113, 0.10);
+      border-color: #2ecc71;
+      color: #d5f5e3;
+    }
+    .quiz-opt.show-correct .letter { color: #2ecc71; }
+    .quiz-opt.disabled-opt {
+      cursor: default;
+      opacity: 0.7;
+    }
+    .quiz-next-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: #2a4b7c;
+      border: none;
+      color: #f5e6b8;
+      font-weight: 800;
+      font-size: 1.1rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: inherit;
+      margin-top: 8px;
+      box-shadow: 0 4px 20px rgba(42, 75, 124, 0.25);
+    }
+    .quiz-next-btn:hover:not(:disabled) {
+      background: #4a8bc2;
+      transform: scale(1.01);
+      box-shadow: 0 6px 30px rgba(42, 75, 124, 0.35);
+    }
+    .quiz-next-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+    .quiz-result {
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .quiz-result .big-score {
+      font-size: 4rem;
+      font-weight: 900;
+      color: #f5e6b8;
+    }
+    .quiz-result .msg {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 8px;
+    }
+    .quiz-result .sub-msg {
+      color: #b8c8a0;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .reset-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f5e6b8;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 10px 30px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+      margin-top: 16px;
+    }
+    .reset-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #4a8bc2;
+      color: #ffffff;
+      transform: scale(1.02);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    .quiz-settings {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .quiz-settings label {
+      color: #f5e6b8;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .quiz-settings select {
+      font-family: inherit;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 40px;
+      border: 2px solid #2a4b7c;
+      background: #1a3a6a;
+      color: #f5e6b8;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .quiz-settings select:focus {
+      outline: none;
+      border-color: #4a8bc2;
+      box-shadow: 0 0 20px rgba(42, 75, 124, 0.2);
+    }
+    .quiz-settings select option {
+      background: #1a3a6a;
+      color: #f5e6b8;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <div class="main-header">
+    <div class="title-group">
+      <h1>📚 <span>Vocab</span> Forge</h1>
+      <div class="sub">Units 1A – 3B · 114 words</div>
+    </div>
+    <div class="word-count-badge">📖 Total: <span id="totalWords">114</span></div>
+  </div>
+
+  <!-- CONTROLS: Filter + Search -->
+  <div class="controls">
+    <label for="unitFilter">📂 Unit:</label>
+    <select id="unitFilter">
+      <option value="all">✨ All Units</option>
+      <option value="1A">📘 1A – Poon Hill Trek</option>
+      <option value="1B">📗 1B – Stopping by Woods</option>
+      <option value="2A">📕 2A – Telehealth</option>
+      <option value="2B">📙 2B – Health is Wealth</option>
+      <option value="3A">📒 3A – Thomas & Jerry</option>
+      <option value="3B">📓 3B – Dance</option>
+    </select>
+    <input type="text" id="searchInput" placeholder="🔍 Search word..." autocomplete="off">
+    <span class="filter-count" id="filterCount">Showing: 114</span>
+  </div>
+
+  <!-- TABS -->
+  <div class="tab-nav">
+    <button class="tab-btn active" data-tab="dict">📖 Dictionary</button>
+    <button class="tab-btn" data-tab="flash">🃏 Flashcards</button>
+    <button class="tab-btn" data-tab="quiz">🎯 Quiz</button>
+  </div>
+
+  <!-- ─── DICTIONARY ─── -->
+  <div class="panel active" id="panel-dict">
+    <div class="dict-wrapper" id="dictWrapper">
+      <table class="dict-table">
+        <thead><tr><th>Word</th><th>English Meaning</th><th>नेपाली अर्थ</th><th>Unit</th></tr></thead>
+        <tbody id="dictBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ─── FLASHCARD ─── -->
+  <div class="panel" id="panel-flash">
+    <div class="flashcard-progress">
+      <span id="flashCounter">1 / 0</span>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%;"></div></div>
+      <button class="shuffle-btn" onclick="shuffleCards()">🔀 Shuffle</button>
+    </div>
+    <div class="card-flip-container" onclick="flipCard()">
+      <div class="card-flip" id="flashCard">
+        <div class="card-face card-front">
+          <div class="word-big" id="wordDisplay">—</div>
+          <div class="hint">👆 Tap to flip</div>
+          <div class="flip-icon">🔄</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="meaning-box">
+            <div class="meaning-label">📖 English Meaning</div>
+            <div class="meaning-text" id="engDisplay"></div>
+          </div>
+          <div class="meaning-box">
+            <div class="nepali-label">🇳🇵 नेपाली अर्थ</div>
+            <div class="nepali-text" id="nepDisplay"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-nav">
+      <button id="prevBtn" onclick="prevCard()">◀ Prev</button>
+      <span class="counter" id="flashPos">1 / 0</span>
+      <button id="nextBtn" onclick="nextCard()">Next ▶</button>
+    </div>
+  </div>
+
+  <!-- ─── QUIZ ─── -->
+  <div class="panel" id="panel-quiz">
+    <div class="quiz-settings">
+      <label for="quizCount">📝 Questions:</label>
+      <select id="quizCount">
+        <option value="5">5</option>
+        <option value="10" selected>10</option>
+        <option value="15">15</option>
+        <option value="20">20</option>
+        <option value="all">✨ All</option>
+      </select>
+      <button class="reset-btn" style="margin:0; padding:6px 24px; font-size:0.9rem;" onclick="buildQuiz()">🔄 New Quiz</button>
+    </div>
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<script>
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  DATA — Units 1A to 3B (114 words)
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  const allWords = [
+    // ── 1A ──
+    { word: "Witness", english: "To see something happen", nepali: "हेर्नु/साक्षी बस्नु", unit: "1A" },
+    { word: "Integrate", english: "To combine into a whole", nepali: "समावेश गर्नु", unit: "1A" },
+    { word: "Magnificent", english: "Extremely beautiful/impressive", nepali: "भव्य", unit: "1A" },
+    { word: "Glaciers", english: "Rivers of ice", nepali: "हिमनदी", unit: "1A" },
+    { word: "Transformation", english: "A complete change", nepali: "रूपान्तरण", unit: "1A" },
+    { word: "Hotspot", english: "Place of significant activity", nepali: "चहलपहल भएको ठाउँ", unit: "1A" },
+    { word: "Meditation", english: "Quiet thinking for relaxation", nepali: "ध्यान", unit: "1A" },
+    { word: "Ample", english: "Plenty/enough", nepali: "प्रशस्त", unit: "1A" },
+    { word: "Unique", english: "One of a kind", nepali: "अद्वितीय", unit: "1A" },
+    { word: "Astonished", english: "Surprised, amazed", nepali: "छक्क परेको", unit: "1A" },
+    { word: "Enchanting", english: "Charming, attractive", nepali: "मनमोहक", unit: "1A" },
+    { word: "Savouring", english: "Enjoying taste/experience", nepali: "स्वाद लिँदै", unit: "1A" },
+    { word: "Flora and Fauna", english: "Plants and animals", nepali: "वनस्पति र जीवजन्तु", unit: "1A" },
+    { word: "Perennial", english: "Throughout the year", nepali: "वर्षभरि बग्ने", unit: "1A" },
+    { word: "Transfer", english: "Movement from one place to another", nepali: "स्थानान्तरण", unit: "1A" },
+    { word: "Winding road", english: "Road with many bends", nepali: "घुमाउरो बाटो", unit: "1A" },
+    { word: "Terraced fields", english: "Step-like farmland", nepali: "सिँढी आकारका खेतहरू", unit: "1A" },
+    { word: "Trek", english: "Long walking journey", nepali: "पैदल यात्रा", unit: "1A" },
+    { word: "Suspension bridge", english: "Bridge hung on cables", nepali: "झोलुङ्गे पुल", unit: "1A" },
+    { word: "Cultivated fields", english: "Farmed land", nepali: "खेती गरिएको जमिन", unit: "1A" },
+    { word: "Rhododendron", english: "A flowering tree (national flower)", nepali: "लालीगुराँस", unit: "1A" },
+    { word: "Entertainment", english: "Fun/enjoyable activities", nepali: "मनोरञ्जन", unit: "1A" },
+    { word: "Panoramic", english: "Wide view of an area", nepali: "चारैतिर देखिने दृश्य", unit: "1A" },
+    { word: "Ridges", english: "Raised top part of a hill", nepali: "पहाडको धार", unit: "1A" },
+    { word: "Descends", english: "Goes down", nepali: "ओर्लनु", unit: "1A" },
+    { word: "Accommodated", english: "Given a place to stay", nepali: "बसोबास गराइएको", unit: "1A" },
+    { word: "Ethnic village", english: "Village of a particular community", nepali: "जातीय समुदाय भएको गाउँ", unit: "1A" },
+
+    // ── 1B ──
+    { word: "woods", english: "an area of trees, smaller than a forest", nepali: "जंगल, सानो वन", unit: "1B" },
+    { word: "farmhouse", english: "the main house on a farm", nepali: "खेतको घर", unit: "1B" },
+    { word: "queer", english: "strange or unusual", nepali: "अनौठो, विचित्र", unit: "1B" },
+    { word: "frozen", english: "turned into ice; solid because of cold", nepali: "जमेको", unit: "1B" },
+    { word: "harness", english: "a set of leather and metal pieces put around a horse's body", nepali: "घोडाको जीन", unit: "1B" },
+    { word: "sweep", english: "a smooth, gliding movement", nepali: "बहाव, मन्द चाल", unit: "1B" },
+    { word: "downy", english: "covered with something soft, like feathers", nepali: "नरम रौँयुक्त", unit: "1B" },
+    { word: "flake", english: "a small, thin piece (of snow)", nepali: "(हिउँको) सानो टुक्रा", unit: "1B" },
+    { word: "lovely", english: "very beautiful and attractive", nepali: "सुन्दर", unit: "1B" },
+    { word: "promises", english: "commitments or responsibilities one must fulfil", nepali: "वाचा, प्रतिज्ञा", unit: "1B" },
+
+    // ── 2A ──
+    { word: "telehealth", english: "providing medical care remotely using technology", nepali: "दूर स्वास्थ्य सेवा", unit: "2A" },
+    { word: "remotely", english: "from a distance", nepali: "टाढाबाट", unit: "2A" },
+    { word: "clinicians", english: "doctors who work directly with patients", nepali: "चिकित्सकहरू", unit: "2A" },
+    { word: "psychotherapy", english: "psychological treatment of people using dialogue", nepali: "मनोचिकित्सा", unit: "2A" },
+    { word: "momentum", english: "the force that keeps something developing/moving", nepali: "गति, वेग", unit: "2A" },
+    { word: "pandemic", english: "an epidemic disease over a wide geographical area", nepali: "विश्वव्यापी महामारी", unit: "2A" },
+    { word: "precautions", english: "measures taken in advance to prevent harm", nepali: "सावधानीहरू", unit: "2A" },
+    { word: "incorporate", english: "to include as a part of something", nepali: "समावेश गर्नु", unit: "2A" },
+    { word: "continuity", english: "the state of continuing without interruption", nepali: "निरन्तरता", unit: "2A" },
+    { word: "underserved", english: "not having sufficient service or resources", nepali: "अपर्याप्त सेवा प्राप्त", unit: "2A" },
+    { word: "triage", english: "the process of sorting patients by urgency", nepali: "बिरामी क्रमीकरण प्रक्रिया", unit: "2A" },
+    { word: "monitoring", english: "continuous checking or observation", nepali: "अनुगमन", unit: "2A" },
+    { word: "transmitted", english: "sent/passed from one place to another", nepali: "प्रसारण गरिएको", unit: "2A" },
+    { word: "diagnosis", english: "identification of the nature/cause of a disease", nepali: "निदान", unit: "2A" },
+    { word: "collaborate", english: "to work jointly with others", nepali: "सहकार्य गर्नु", unit: "2A" },
+    { word: "mentoring", english: "guidance and advice from an experienced person", nepali: "मार्गदर्शन गर्नु", unit: "2A" },
+    { word: "staffing", english: "arrangement/management of workers", nepali: "कर्मचारी व्यवस्थापन", unit: "2A" },
+    { word: "ICU", english: "Intensive Care Unit – special hospital department for critical patients", nepali: "गहन उपचार कक्ष", unit: "2A" },
+    { word: "infrastructure", english: "basic physical systems needed for an organization", nepali: "पूर्वाधार", unit: "2A" },
+    { word: "broadband", english: "high-speed internet connection", nepali: "ब्रडब्यान्ड", unit: "2A" },
+    { word: "connectivity", english: "the ability or state of being connected", nepali: "जडान क्षमता", unit: "2A" },
+    { word: "integration", english: "the act of combining parts into a whole", nepali: "एकीकरण", unit: "2A" },
+    { word: "deploy", english: "to bring into effective action or use", nepali: "प्रयोगमा ल्याउनु", unit: "2A" },
+
+    // ── 2B ──
+    { word: "benevolent", english: "kind and generous", nepali: "दयालु", unit: "2B" },
+    { word: "kind-hearted", english: "having a kind nature", nepali: "दयालु हृदयको", unit: "2B" },
+    { word: "couch potato", english: "a lazy person who spends time sitting/watching TV", nepali: "अल्छी मानिस", unit: "2B" },
+    { word: "obesity", english: "condition of being extremely fat", nepali: "मोटोपन", unit: "2B" },
+    { word: "bulky", english: "very large and heavy", nepali: "ठूलो र गह्रौं", unit: "2B" },
+    { word: "generous rewards", english: "large gifts given willingly", nepali: "उदार पुरस्कार", unit: "2B" },
+    { word: "enormous", english: "very large", nepali: "धेरै ठूलो", unit: "2B" },
+    { word: "in vain", english: "without success", nepali: "व्यर्थमा", unit: "2B" },
+    { word: "resided", english: "lived (in a place)", nepali: "बसोबास गर्नु", unit: "2B" },
+    { word: "refused", english: "said no to something", nepali: "अस्वीकार गर्नु", unit: "2B" },
+    { word: "cured", english: "made well again", nepali: "निको हुनु", unit: "2B" },
+    { word: "strenuous", english: "requiring great effort", nepali: "मिहिनेत चाहिने", unit: "2B" },
+    { word: "aided", english: "helped", nepali: "मद्दत गरिएको", unit: "2B" },
+    { word: "devotee", english: "person devoted to someone", nepali: "भक्त", unit: "2B" },
+    { word: "gradually", english: "slowly, over time", nepali: "बिस्तारै", unit: "2B" },
+    { word: "considerable", english: "fairly large in amount", nepali: "उल्लेखनीय", unit: "2B" },
+    { word: "regained", english: "got back something lost", nepali: "पुनः प्राप्त गर्नु", unit: "2B" },
+
+    // ── 3A ──
+    { word: "approached", english: "came near", nepali: "नजिक आउनु", unit: "3A" },
+    { word: "disappointed", english: "sad because expectations weren't met", nepali: "निराश", unit: "3A" },
+    { word: "pondered", english: "thought carefully", nepali: "गहिरिएर सोच्नु", unit: "3A" },
+    { word: "nodding", english: "moving head to say yes", nepali: "टाउको हल्लाउनु", unit: "3A" },
+    { word: "conveyed", english: "communicated a message", nepali: "सन्देश पुर्‍याउनु", unit: "3A" },
+    { word: "stunned", english: "shocked, unable to react", nepali: "छक्क परेको", unit: "3A" },
+    { word: "cabin", english: "small private office room", nepali: "साना कोठा (अफिस)", unit: "3A" },
+    { word: "dearly", english: "very much", nepali: "धेरै गरी", unit: "3A" },
+    { word: "burden", english: "a heavy load/responsibility", nepali: "बोझ", unit: "3A" },
+    { word: "departed", english: "left, especially to start a journey", nepali: "प्रस्थान गर्नु", unit: "3A" },
+    { word: "weird", english: "very strange; bizarre", nepali: "अनौठो", unit: "3A" },
+    { word: "guilty", english: "feeling responsible for wrongdoing", nepali: "दोषी महसुस गर्ने", unit: "3A" },
+    { word: "scurried", english: "moved/ran suddenly and rapidly", nepali: "हतारिएर दौडनु", unit: "3A" },
+    { word: "graveyard", english: "a burial ground", nepali: "चिहान गाडिने ठाउँ", unit: "3A" },
+    { word: "noticed", english: "observed", nepali: "देख्नु/याद गर्नु", unit: "3A" },
+    { word: "ashamed", english: "feeling shame", nepali: "लज्जित", unit: "3A" },
+    { word: "bustled", english: "moved about busily", nepali: "व्यस्त भएर हिँड्नु", unit: "3A" },
+    { word: "remained", english: "stayed", nepali: "रहिरहनु", unit: "3A" },
+    { word: "outsider", english: "person not belonging to a group", nepali: "बाहिरी मानिस", unit: "3A" },
+    { word: "apologised", english: "said sorry", nepali: "माफी माग्नु", unit: "3A" },
+    { word: "content", english: "satisfied", nepali: "सन्तुष्ट", unit: "3A" },
+    { word: "radiated", english: "shined with energy/happiness", nepali: "चम्किनु (खुसीले)", unit: "3A" },
+    { word: "spare", english: "set aside (time)", nepali: "समय दिनु", unit: "3A" },
+
+    // ── 3B ──
+    { word: "lovely", english: "very pleasant", nepali: "मनमोहक", unit: "3B" },
+    { word: "shy", english: "nervous about meeting/talking to people", nepali: "लजालु", unit: "3B" },
+    { word: "lads", english: "young men", nepali: "जवान केटाहरू", unit: "3B" },
+    { word: "chap", english: "a man or boy (informal)", nepali: "मान्छे / केटा", unit: "3B" },
+    { word: "nervously", english: "in an anxious manner", nepali: "अत्तालिँदै", unit: "3B" },
+    { word: "fellow", english: "a man", nepali: "मान्छे", unit: "3B" },
+    { word: "politely", english: "in a well-mannered way", nepali: "शिष्टतापूर्वक", unit: "3B" },
+    { word: "aching", english: "hurting with continuous pain", nepali: "दुखेको", unit: "3B" },
+    { word: "terrified", english: "extremely frightened", nepali: "अत्यन्त डराएको", unit: "3B" },
+    { word: "character", english: "a person (informal usage)", nepali: "व्यक्ति", unit: "3B" },
+    { word: "trousers", english: "pants", nepali: "पाइन्ट", unit: "3B" },
+    { word: "wedding anniversary", english: "date celebrating marriage", nepali: "विवाह वार्षिकोत्सव", unit: "3B" },
+    { word: "disco", english: "a place/event for dancing to music", nepali: "डिस्को (नाच्ने ठाउँ)", unit: "3B" },
+    { word: "pleasure", english: "a feeling of happiness/enjoyment", nepali: "खुसी/रमाइलो", unit: "3B" }
+  ];
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  APPLICATION STATE
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  let currentUnit = 'all';
+  let searchTerm = '';
+  let filteredWords = [...allWords];
+  let flashCards = [...allWords];
+  let flashIndex = 0;
+  let isFlipped = false;
+
+  let quizQuestions = [];
+  let quizIndex = 0;
+  let quizScore = 0;
+  let quizAnswered = false;
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  DOM REFS
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  const unitFilter = document.getElementById('unitFilter');
+  const searchInput = document.getElementById('searchInput');
+  const filterCount = document.getElementById('filterCount');
+  const totalWordsSpan = document.getElementById('totalWords');
+  const dictBody = document.getElementById('dictBody');
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  FILTER & SEARCH
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  function applyFilter() {
+    const unit = unitFilter.value;
+    const search = searchInput.value.toLowerCase().trim();
+    currentUnit = unit;
+    searchTerm = search;
+
+    filteredWords = allWords.filter(w => {
+      const matchUnit = (unit === 'all' || w.unit === unit);
+      const matchSearch = w.word.toLowerCase().includes(search) ||
+                          w.english.toLowerCase().includes(search) ||
+                          w.nepali.includes(search);
+      return matchUnit && matchSearch;
+    });
+
+    filterCount.textContent = `Showing: ${filteredWords.length}`;
+    totalWordsSpan.textContent = allWords.length;
+
+    renderDictionary();
+    // Update flashcards
+    flashCards = [...filteredWords];
+    if (flashIndex >= flashCards.length) flashIndex = Math.max(0, flashCards.length - 1);
+    renderFlashcard();
+
+    // Rebuild quiz with filtered list
+    buildQuiz();
+  }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  DICTIONARY
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  function renderDictionary() {
+    if (filteredWords.length === 0) {
+      dictBody.innerHTML = `<tr><td colspan="4" class="no-words">No words match your filter.</td></tr>`;
+      return;
+    }
+    let html = '';
+    filteredWords.forEach(w => {
+      html += `<tr>
+        <td class="word-col">${w.word}</td>
+        <td class="eng-col">${w.english}</td>
+        <td class="nep-col">${w.nepali}</td>
+        <td class="unit-col">${w.unit}</td>
+      </tr>`;
+    });
+    dictBody.innerHTML = html;
+  }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  FLASHCARD
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  function renderFlashcard() {
+    if (flashCards.length === 0) {
+      document.getElementById('wordDisplay').textContent = '—';
+      document.getElementById('engDisplay').textContent = 'No words';
+      document.getElementById('nepDisplay').textContent = '—';
+      document.getElementById('flashCounter').textContent = '0 / 0';
+      document.getElementById('flashPos').textContent = '0 / 0';
+      document.getElementById('progressFill').style.width = '0%';
+      document.getElementById('prevBtn').disabled = true;
+      document.getElementById('nextBtn').disabled = true;
+      return;
+    }
+    const card = flashCards[flashIndex];
+    document.getElementById('wordDisplay').textContent = card.word;
+    document.getElementById('engDisplay').textContent = card.english;
+    document.getElementById('nepDisplay').textContent = card.nepali;
+    document.getElementById('flashCounter').textContent = `${flashIndex + 1} / ${flashCards.length}`;
+    document.getElementById('flashPos').textContent = `${flashIndex + 1} / ${flashCards.length}`;
+    const progress = ((flashIndex + 1) / flashCards.length) * 100;
+    document.getElementById('progressFill').style.width = `${progress}%`;
+
+    if (isFlipped) {
+      document.getElementById('flashCard').classList.remove('flipped');
+      isFlipped = false;
+    }
+    document.getElementById('prevBtn').disabled = (flashIndex === 0);
+    document.getElementById('nextBtn').disabled = (flashIndex === flashCards.length - 1);
+  }
+
+  function flipCard() {
+    if (flashCards.length === 0) return;
+    document.getElementById('flashCard').classList.toggle('flipped');
+    isFlipped = !isFlipped;
+  }
+
+  function nextCard() {
+    if (flashIndex < flashCards.length - 1) { flashIndex++; renderFlashcard(); }
+  }
+  function prevCard() {
+    if (flashIndex > 0) { flashIndex--; renderFlashcard(); }
+  }
+  function shuffleCards() {
+    if (flashCards.length === 0) return;
+    for (let i = flashCards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [flashCards[i], flashCards[j]] = [flashCards[j], flashCards[i]];
+    }
+    flashIndex = 0;
+    renderFlashcard();
+  }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  QUIZ — NO NEPALI IN OPTIONS, ONLY IN QUESTIONS
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  function buildQuiz() {
+    const pool = filteredWords.length > 0 ? filteredWords : allWords;
+    if (pool.length === 0) {
+      document.getElementById('quizContainer').innerHTML = `
+        <div class="quiz-result"><div class="big-score">😅</div><div class="msg">No words to quiz</div>
+        <div class="sub-msg">Try adjusting your filter.</div></div>`;
+      return;
+    }
+
+    const selectedValue = document.getElementById('quizCount').value;
+    let count;
+    if (selectedValue === 'all') {
+      count = pool.length;
+    } else {
+      count = parseInt(selectedValue);
+    }
+
+    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    const selected = shuffled.slice(0, Math.min(count, pool.length));
+
+    quizQuestions = selected.map(item => {
+      // Two types: 0 = word → meaning (options are English meanings), 1 = meaning → word (options are words)
+      const type = Math.random() < 0.5 ? 0 : 1;
+
+      if (type === 0) {
+        // Word → English meaning (Nepali shown in question as hint)
+        const correctAnswer = item.english;
+        let distractorPool = pool.filter(d => d.word !== item.word);
+        let distractors = distractorPool.sort(() => Math.random() - 0.5).slice(0, 3);
+        let options = [correctAnswer];
+        distractors.forEach(d => options.push(d.english));
+        options = options.sort(() => Math.random() - 0.5);
+        const correctIndex = options.indexOf(correctAnswer);
+
+        return {
+          type: 'wordToMeaning',
+          word: item.word,
+          english: item.english,
+          nepali: item.nepali,
+          correct: correctAnswer,
+          options: options,
+          correctIndex: correctIndex,
+          questionText: `What is the meaning of "<span class="highlight-word">${item.word}</span>"?`,
+          hint: `🇳🇵 ${item.nepali}`
+        };
+      } else {
+        // Meaning → Word (both English and Nepali shown in question)
+        const correctAnswer = item.word;
+        let distractorPool = pool.filter(d => d.word !== item.word);
+        let distractors = distractorPool.sort(() => Math.random() - 0.5).slice(0, 3);
+        let options = [correctAnswer];
+        distractors.forEach(d => options.push(d.word));
+        options = options.sort(() => Math.random() - 0.5);
+        const correctIndex = options.indexOf(correctAnswer);
+
+        return {
+          type: 'meaningToWord',
+          word: item.word,
+          english: item.english,
+          nepali: item.nepali,
+          correct: correctAnswer,
+          options: options,
+          correctIndex: correctIndex,
+          questionText: `What is the word for:`,
+          hint: `📖 <span class="eng">${item.english}</span> &nbsp;|&nbsp; 🇳🇵 <span class="nep">${item.nepali}</span>`
+        };
+      }
+    });
+
+    quizIndex = 0;
+    quizScore = 0;
+    quizAnswered = false;
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    const container = document.getElementById('quizContainer');
+    if (quizQuestions.length === 0) {
+      container.innerHTML = `<div class="quiz-result"><div class="big-score">📭</div><div class="msg">No questions</div></div>`;
+      return;
+    }
+    if (quizIndex >= quizQuestions.length) {
+      const total = quizQuestions.length;
+      const pct = Math.round((quizScore / total) * 100);
+      let msg = pct >= 80 ? '🌟 Outstanding! Vocab master!' :
+                pct >= 60 ? '💪 Good effort! Keep reviewing!' :
+                '📖 Review the flashcards and try again!';
+      container.innerHTML = `
+        <div class="quiz-result">
+          <div class="big-score">${quizScore} / ${total}</div>
+          <div class="msg">${msg}</div>
+          <div class="sub-msg">You got ${pct}% correct</div>
+          <button class="reset-btn" onclick="buildQuiz()">🔄 Retry Quiz</button>
+        </div>`;
+      return;
+    }
+
+    const q = quizQuestions[quizIndex];
+    const letters = ['A', 'B', 'C', 'D'];
+    let optionsHtml = '';
+    q.options.forEach((opt, idx) => {
+      optionsHtml += `<div class="quiz-opt" data-idx="${idx}" onclick="selectQuizOption(${idx})">
+        <span class="letter">${letters[idx]}.</span> ${opt}
+      </div>`;
+    });
+
+    container.innerHTML = `
+      <div class="quiz-header">
+        <span class="q-counter">📝 <span>${quizIndex + 1}</span> / ${quizQuestions.length}</span>
+        <span class="q-score">✅ ${quizScore}</span>
+      </div>
+      <div class="quiz-question">
+        <div class="q-stem">
+          ${q.questionText}
+          <span class="meaning-display">${q.hint}</span>
+        </div>
+        <div class="quiz-options" id="quizOptions">${optionsHtml}</div>
+      </div>
+      <button class="quiz-next-btn" id="nextQuizBtn" disabled onclick="nextQuizQuestion()">Next Question →</button>`;
+    quizAnswered = false;
+  }
+
+  function selectQuizOption(selectedIdx) {
+    if (quizAnswered) return;
+    const q = quizQuestions[quizIndex];
+    const correct = q.correctIndex;
+    const isCorrect = (selectedIdx === correct);
+    if (isCorrect) quizScore++;
+
+    const options = document.querySelectorAll('.quiz-opt');
+    options.forEach((el, idx) => {
+      el.classList.add('disabled-opt');
+      if (idx === correct) el.classList.add('show-correct');
+      if (idx === selectedIdx && !isCorrect) el.classList.add('wrong');
+      if (idx === selectedIdx && isCorrect) el.classList.add('correct');
+    });
+    quizAnswered = true;
+    document.getElementById('nextQuizBtn').disabled = false;
+    const scoreSpan = document.querySelector('.q-score');
+    if (scoreSpan) scoreSpan.textContent = `✅ ${quizScore}`;
+  }
+
+  function nextQuizQuestion() { quizIndex++; renderQuizQuestion(); }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  TAB SWITCHING
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const tab = this.dataset.tab;
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`panel-${tab}`).classList.add('active');
+      if (tab === 'flash' && isFlipped) {
+        document.getElementById('flashCard').classList.remove('flipped');
+        isFlipped = false;
+      }
+      if (tab === 'quiz') buildQuiz();
+      if (tab === 'dict') renderDictionary();
+    });
+  });
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  EVENT LISTENERS & KEYBOARD SHORTCUTS
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  unitFilter.addEventListener('change', applyFilter);
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('quizCount').addEventListener('change', buildQuiz);
+
+  document.addEventListener('keydown', (e) => {
+    const flashPanel = document.getElementById('panel-flash');
+    if (!flashPanel.classList.contains('active')) return;
+    if (e.key === 'ArrowRight') nextCard();
+    if (e.key === 'ArrowLeft') prevCard();
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard(); }
+  });
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  INIT
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  applyFilter();
+  renderFlashcard();
+  buildQuiz();
+</script>
+</body>
+</html>

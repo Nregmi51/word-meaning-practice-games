@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 Vocab Forge – Units 7A to 9B</title>
+  <style>
+    /* ─── RESET & BASE ─── */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: #f5e6b8;
+      background: linear-gradient(145deg, #f5e6b8 0%, #e8d5a3 100%);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(255, 248, 235, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 40px;
+      padding: 24px 28px 35px;
+      border: 2px solid rgba(26, 42, 108, 0.15);
+      box-shadow: 0 25px 50px -8px rgba(26, 42, 108, 0.25);
+    }
+
+    /* ─── HEADER ─── */
+    .main-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid rgba(26, 42, 108, 0.2);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+    .title-group h1 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: #0d1b4a;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .title-group h1 span {
+      color: #c67a1a;
+    }
+    .title-group .sub {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a2a6c;
+      opacity: 0.85;
+    }
+    .word-count-badge {
+      background: rgba(26, 42, 108, 0.08);
+      padding: 6px 20px;
+      border-radius: 60px;
+      border: 2px solid rgba(26, 42, 108, 0.15);
+      font-weight: 800;
+      color: #0d1b4a;
+      font-size: 1rem;
+    }
+
+    /* ─── GHEE DROPDOWN FILTER ─── */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      background: rgba(255, 248, 235, 0.5);
+      padding: 12px 18px;
+      border-radius: 60px;
+      border: 2px solid rgba(26, 42, 108, 0.1);
+      align-items: center;
+    }
+    .controls label {
+      font-weight: 700;
+      color: #0d1b4a;
+      font-size: 0.95rem;
+    }
+    .controls select {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 8px 40px 8px 18px;
+      border-radius: 60px;
+      border: 2px solid #1a2a6c;
+      background: #ffffff;
+      color: #0d1b4a;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230d1b4a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+      transition: 0.2s;
+      min-width: 160px;
+    }
+    .controls select:hover {
+      border-color: #0d1b4a;
+      box-shadow: 0 0 20px rgba(26, 42, 108, 0.15);
+    }
+    .controls select:focus {
+      outline: none;
+      border-color: #0d1b4a;
+      box-shadow: 0 0 25px rgba(26, 42, 108, 0.2);
+    }
+    .controls input {
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 8px 18px;
+      border-radius: 60px;
+      border: 2px solid #c8b08a;
+      background: rgba(255,255,255,0.8);
+      color: #0d1b4a;
+      flex: 1;
+      min-width: 160px;
+      transition: 0.2s;
+    }
+    .controls input::placeholder {
+      color: #8a7a5a;
+    }
+    .controls input:focus {
+      border-color: #1a2a6c;
+      outline: none;
+      background: #ffffff;
+      box-shadow: 0 0 20px rgba(26, 42, 108, 0.1);
+    }
+    .controls .filter-count {
+      font-weight: 700;
+      color: #0d1b4a;
+      margin-left: auto;
+      background: rgba(26, 42, 108, 0.08);
+      padding: 2px 16px;
+      border-radius: 40px;
+      border: 1px solid rgba(26, 42, 108, 0.1);
+      white-space: nowrap;
+    }
+
+    /* ─── TABS ─── */
+    .tab-nav {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      background: rgba(255, 248, 235, 0.5);
+      padding: 6px;
+      border-radius: 60px;
+      border: 2px solid rgba(26, 42, 108, 0.08);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 12px 18px;
+      border: none;
+      background: transparent;
+      color: #1a2a6c;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.25s;
+      font-family: inherit;
+      letter-spacing: 0.3px;
+    }
+    .tab-btn:hover {
+      color: #0d1b4a;
+      background: rgba(26, 42, 108, 0.06);
+    }
+    .tab-btn.active {
+      background: #00a86b;
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 168, 107, 0.3);
+    }
+
+    /* ─── PANELS ─── */
+    .panel {
+      display: none;
+      animation: fadeUp 0.35s ease;
+    }
+    .panel.active { display: block; }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── DICTIONARY ─── */
+    .dict-wrapper {
+      max-height: 550px;
+      overflow-y: auto;
+      border-radius: 16px;
+      border: 2px solid rgba(26, 42, 108, 0.08);
+      background: rgba(255, 248, 235, 0.3);
+    }
+    .dict-wrapper::-webkit-scrollbar { width: 6px; }
+    .dict-wrapper::-webkit-scrollbar-track { background: rgba(26, 42, 108, 0.05); border-radius: 10px; }
+    .dict-wrapper::-webkit-scrollbar-thumb { background: #00a86b; border-radius: 10px; }
+    .dict-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .dict-table th {
+      text-align: left;
+      padding: 12px 10px;
+      background: rgba(26, 42, 108, 0.08);
+      color: #0d1b4a;
+      font-weight: 900;
+      border-bottom: 3px solid rgba(26, 42, 108, 0.15);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(4px);
+    }
+    .dict-table td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(26, 42, 108, 0.06);
+      color: #1a2a6c;
+      vertical-align: top;
+    }
+    .dict-table tr:hover td { background: rgba(0, 168, 107, 0.05); }
+    .dict-table .word-col { font-weight: 800; color: #0d1b4a; }
+    .dict-table .eng-col { color: #1a2a6c; }
+    .dict-table .nep-col { color: #0d1b4a; font-weight: 700; }
+    .dict-table .unit-col { color: #5a4a3a; font-size: 0.85rem; font-weight: 600; }
+    .no-words {
+      color: #5a4a3a;
+      text-align: center;
+      padding: 40px 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    /* ─── FLASHCARD ─── */
+    .flashcard-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      color: #1a2a6c;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: rgba(26, 42, 108, 0.12);
+      border-radius: 10px;
+      margin: 0 16px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00a86b, #2e8b57);
+      border-radius: 10px;
+      transition: width 0.3s ease;
+    }
+    .card-flip-container {
+      perspective: 1200px;
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
+    .card-flip {
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 28px;
+      min-height: 280px;
+      position: relative;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+      transform-style: preserve-3d;
+      border: 3px solid rgba(26, 42, 108, 0.12);
+      box-shadow: 0 8px 30px rgba(26, 42, 108, 0.08);
+    }
+    .card-flip.flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      padding: 40px 30px;
+      border-radius: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .card-front {
+      background: rgba(255, 248, 235, 0.8);
+      border: 2px dashed rgba(26, 42, 108, 0.12);
+    }
+    .card-front .word-big {
+      font-size: 3.4rem;
+      font-weight: 900;
+      color: #0d1b4a;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .card-front .hint { color: #8a7a5a; font-weight: 600; font-size: 0.95rem; }
+    .card-front .flip-icon {
+      margin-top: 20px;
+      font-size: 1.8rem;
+      color: #00a86b;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+      100% { opacity: 0.5; transform: scale(1); }
+    }
+    .card-back {
+      transform: rotateY(180deg);
+      background: rgba(255, 248, 235, 0.9);
+      border: 3px solid rgba(0, 168, 107, 0.2);
+      justify-content: center;
+      align-items: flex-start;
+      text-align: left;
+      gap: 14px;
+    }
+    .card-back .meaning-box { width: 100%; }
+    .card-back .meaning-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #00a86b;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+    .card-back .meaning-text {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #0d1b4a;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid rgba(26, 42, 108, 0.08);
+    }
+    .card-back .nepali-text {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #1a2a6c;
+    }
+    .card-back .nepali-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #8a7a5a;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .flash-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .flash-nav button {
+      background: #00a86b;
+      border: none;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 10px 24px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: inherit;
+      flex: 1;
+      max-width: 140px;
+      box-shadow: 0 4px 15px rgba(0, 168, 107, 0.25);
+    }
+    .flash-nav button:hover:not(:disabled) {
+      background: #2e8b57;
+      transform: scale(1.02);
+      box-shadow: 0 6px 25px rgba(0, 168, 107, 0.35);
+    }
+    .flash-nav button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+    .flash-nav .counter {
+      font-weight: 700;
+      color: #0d1b4a;
+      font-size: 1rem;
+    }
+    .shuffle-btn {
+      background: rgba(26, 42, 108, 0.1) !important;
+      color: #0d1b4a !important;
+      box-shadow: none !important;
+      flex: 0.5 !important;
+      max-width: 100px !important;
+      border: 2px solid rgba(26, 42, 108, 0.15) !important;
+    }
+    .shuffle-btn:hover {
+      background: rgba(26, 42, 108, 0.18) !important;
+      transform: scale(1.02) !important;
+      box-shadow: 0 4px 15px rgba(26, 42, 108, 0.1) !important;
+    }
+
+    /* ─── QUIZ ─── */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 248, 235, 0.5);
+      padding: 12px 22px;
+      border-radius: 60px;
+      margin-bottom: 24px;
+      border-left: 5px solid #00a86b;
+      border: 2px solid rgba(26, 42, 108, 0.06);
+    }
+    .quiz-header .q-counter {
+      font-weight: 700;
+      color: #0d1b4a;
+      font-size: 1.1rem;
+    }
+    .quiz-header .q-counter span { color: #00a86b; }
+    .quiz-header .q-score {
+      font-weight: 800;
+      color: #0d1b4a;
+      font-size: 1.1rem;
+      background: rgba(0, 168, 107, 0.1);
+      padding: 4px 18px;
+      border-radius: 40px;
+    }
+    .quiz-question {
+      background: rgba(255, 248, 235, 0.5);
+      border-radius: 24px;
+      padding: 28px 26px 24px;
+      margin-bottom: 20px;
+      border: 2px solid rgba(26, 42, 108, 0.06);
+    }
+    .quiz-question .q-stem {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0d1b4a;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+    .quiz-question .q-stem .highlight-word {
+      color: #0d1b4a;
+      background: rgba(0, 168, 107, 0.12);
+      padding: 2px 14px;
+      border-radius: 40px;
+      border: 2px solid rgba(0, 168, 107, 0.15);
+    }
+    .quiz-question .q-stem .meaning-hint {
+      display: none; /* HIDDEN – no hint shown before options */
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .quiz-options { grid-template-columns: 1fr; }
+      .card-front .word-big { font-size: 2.6rem; }
+      .container { padding: 16px; }
+      .flash-nav button { max-width: 100px; padding: 8px 14px; font-size: 0.9rem; }
+      .controls { flex-direction: column; align-items: stretch; }
+      .controls .filter-count { margin-left: 0; text-align: center; }
+      .dict-table { font-size: 0.8rem; }
+    }
+    .quiz-opt {
+      padding: 14px 18px 14px 48px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.5);
+      border: 2px solid rgba(26, 42, 108, 0.12);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0d1b4a;
+      position: relative;
+      transition: 0.12s;
+      user-select: none;
+    }
+    .quiz-opt:hover:not(.disabled-opt) {
+      background: rgba(0, 168, 107, 0.06);
+      border-color: #00a86b;
+    }
+    .quiz-opt .letter {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-weight: 800;
+      color: #00a86b;
+    }
+    .quiz-opt.correct {
+      background: rgba(0, 168, 107, 0.15);
+      border-color: #00a86b;
+      color: #0d1b4a;
+    }
+    .quiz-opt.correct .letter { color: #00a86b; }
+    .quiz-opt.wrong {
+      background: rgba(200, 50, 50, 0.12);
+      border-color: #c83232;
+      color: #0d1b4a;
+    }
+    .quiz-opt.wrong .letter { color: #c83232; }
+    .quiz-opt.show-correct {
+      background: rgba(0, 168, 107, 0.1);
+      border-color: #00a86b;
+      color: #0d1b4a;
+    }
+    .quiz-opt.show-correct .letter { color: #00a86b; }
+    .quiz-opt.disabled-opt {
+      cursor: default;
+      opacity: 0.7;
+    }
+    .quiz-next-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: #00a86b;
+      border: none;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: inherit;
+      margin-top: 8px;
+      box-shadow: 0 4px 20px rgba(0, 168, 107, 0.25);
+    }
+    .quiz-next-btn:hover:not(:disabled) {
+      background: #2e8b57;
+      transform: scale(1.01);
+      box-shadow: 0 6px 30px rgba(0, 168, 107, 0.35);
+    }
+    .quiz-next-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+    .quiz-result {
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .quiz-result .big-score {
+      font-size: 4rem;
+      font-weight: 900;
+      color: #0d1b4a;
+    }
+    .quiz-result .msg {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0d1b4a;
+      margin-top: 8px;
+    }
+    .quiz-result .sub-msg {
+      color: #5a4a3a;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .reset-btn {
+      background: rgba(26, 42, 108, 0.08);
+      border: 2px solid rgba(26, 42, 108, 0.15);
+      color: #0d1b4a;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 10px 30px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+      margin-top: 16px;
+    }
+    .reset-btn:hover {
+      background: rgba(26, 42, 108, 0.15);
+      border-color: #0d1b4a;
+      transform: scale(1.02);
+    }
+    .quiz-settings {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .quiz-settings label {
+      color: #0d1b4a;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .quiz-settings select {
+      font-family: inherit;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 40px;
+      border: 2px solid #1a2a6c;
+      background: #ffffff;
+      color: #0d1b4a;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .quiz-settings select:focus {
+      outline: none;
+      border-color: #00a86b;
+      box-shadow: 0 0 20px rgba(0, 168, 107, 0.15);
+    }
+    .quiz-settings select option {
+      background: #ffffff;
+      color: #0d1b4a;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <div class="main-header">
+    <div class="title-group">
+      <h1>📚 <span>Vocab</span> Forge</h1>
+      <div class="sub">Units 7A – 9B · 245 words</div>
+    </div>
+    <div class="word-count-badge">📖 Total: <span id="totalWords">245</span></div>
+  </div>
+
+  <!-- CONTROLS: Filter + Search -->
+  <div class="controls">
+    <label for="unitFilter">📂 Unit:</label>
+    <select id="unitFilter">
+      <option value="all">✨ All Units</option>
+      <option value="7A">🐾 7A – How do Animals Spend the Winter?</option>
+      <option value="7B">🦋 7B – The Resistant Moths</option>
+      <option value="8A">🤖 8A – Humanoid Robot Sophia</option>
+      <option value="8B">⚡ 8B – Alternative Energy Sources</option>
+      <option value="9A">🐜 9A – The Ant and the Grasshopper</option>
+      <option value="9B">🌿 9B – Leisure (Poem)</option>
+    </select>
+    <input type="text" id="searchInput" placeholder="🔍 Search word..." autocomplete="off">
+    <span class="filter-count" id="filterCount">Showing: 245</span>
+  </div>
+
+  <!-- TABS -->
+  <div class="tab-nav">
+    <button class="tab-btn active" data-tab="dict">📖 Dictionary</button>
+    <button class="tab-btn" data-tab="flash">🃏 Flashcards</button>
+    <button class="tab-btn" data-tab="quiz">🎯 Quiz</button>
+  </div>
+
+  <!-- ─── DICTIONARY ─── -->
+  <div class="panel active" id="panel-dict">
+    <div class="dict-wrapper" id="dictWrapper">
+      <table class="dict-table">
+        <thead><tr><th>Word</th><th>English Meaning</th><th>नेपाली अर्थ</th><th>Unit</th></tr></thead>
+        <tbody id="dictBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ─── FLASHCARD ─── -->
+  <div class="panel" id="panel-flash">
+    <div class="flashcard-progress">
+      <span id="flashCounter">1 / 0</span>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%;"></div></div>
+      <button class="shuffle-btn" onclick="shuffleCards()">🔀 Shuffle</button>
+    </div>
+    <div class="card-flip-container" onclick="flipCard()">
+      <div class="card-flip" id="flashCard">
+        <div class="card-face card-front">
+          <div class="word-big" id="wordDisplay">—</div>
+          <div class="hint">👆 Tap to flip</div>
+          <div class="flip-icon">🔄</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="meaning-box">
+            <div class="meaning-label">📖 English Meaning</div>
+            <div class="meaning-text" id="engDisplay"></div>
+          </div>
+          <div class="meaning-box">
+            <div class="nepali-label">🇳🇵 नेपाली अर्थ</div>
+            <div class="nepali-text" id="nepDisplay"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-nav">
+      <button id="prevBtn" onclick="prevCard()">◀ Prev</button>
+      <span class="counter" id="flashPos">1 / 0</span>
+      <button id="nextBtn" onclick="nextCard()">Next ▶</button>
+    </div>
+  </div>
+
+  <!-- ─── QUIZ ─── -->
+  <div class="panel" id="panel-quiz">
+    <div class="quiz-settings">
+      <label for="quizCount">📝 Questions:</label>
+      <select id="quizCount">
+        <option value="5">5</option>
+        <option value="10" selected>10</option>
+        <option value="15">15</option>
+        <option value="20">20</option>
+        <option value="all">✨ All</option>
+      </select>
+      <button class="reset-btn" style="margin:0; padding:6px 24px; font-size:0.9rem;" onclick="buildQuiz()">🔄 New Quiz</button>
+    </div>
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<script>
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  DATA — Units 7A to 9B (245 words)
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  const allWords = [
+    // ── 7A ──
+    { word: "grocery", english: "a shop that sells food and things used at home", nepali: "किराना पसल", unit: "7A" },
+    { word: "migrate", english: "to travel to warmer places for food", nepali: "बसाइँ सर्नु", unit: "7A" },
+    { word: "migration", english: "the movement of animals from one place to another", nepali: "बसाइँसराइ", unit: "7A" },
+    { word: "flock", english: "a group of birds or animals together", nepali: "बथान / झुण्ड", unit: "7A" },
+    { word: "geese", english: "plural of goose, a large water bird", nepali: "ठूला जलपंछी", unit: "7A" },
+    { word: "Arctic", english: "related to the North Pole region", nepali: "आर्कटिक क्षेत्र", unit: "7A" },
+    { word: "tern", english: "a seabird with long wings and forked tail", nepali: "समुद्री चरा", unit: "7A" },
+    { word: "navigate", english: "to find direction or the right way", nepali: "बाटो खोज्नु", unit: "7A" },
+    { word: "sailor", english: "a person who works on a ship", nepali: "नाविक", unit: "7A" },
+    { word: "compass", english: "a device for finding direction", nepali: "दिशासूचक यन्त्र", unit: "7A" },
+    { word: "mammal", english: "warm-blooded animal that feeds young with milk", nepali: "स्तनधारी प्राणी", unit: "7A" },
+    { word: "bat", english: "small flying mammal active at night", nepali: "चमेरा", unit: "7A" },
+    { word: "caribou", english: "a large North American reindeer", nepali: "क्यारिबु / हिरण जाति", unit: "7A" },
+    { word: "elk", english: "a large deer in the north of Europe, Asia, North America", nepali: "ठूलो हिरण", unit: "7A" },
+    { word: "whale", english: "a very large sea mammal", nepali: "ह्वेल माछा", unit: "7A" },
+    { word: "insect", english: "small six-legged creature", nepali: "कीरा-फट्याङ्ग्रा", unit: "7A" },
+    { word: "moth", english: "insect like a butterfly, active at night", nepali: "पतंगा", unit: "7A" },
+    { word: "termite", english: "small insect that destroys wood", nepali: "दीमक", unit: "7A" },
+    { word: "beetle", english: "insect with hard wing covers", nepali: "भृंग", unit: "7A" },
+    { word: "earthworm", english: "a worm living in the soil", nepali: "गँड्यौला", unit: "7A" },
+    { word: "adapt", english: "to change to suit a new situation", nepali: "अनुकूलन गर्नु", unit: "7A" },
+    { word: "behaviour", english: "the way a creature acts", nepali: "व्यवहार", unit: "7A" },
+    { word: "fur", english: "thick hair on animals' bodies", nepali: "रौँ / फर", unit: "7A" },
+    { word: "weasel", english: "small wild animal with long thin body", nepali: "नेवला जाति", unit: "7A" },
+    { word: "squirrel", english: "small furry animal that lives in trees", nepali: "कौशिका / काठ-बिराला", unit: "7A" },
+    { word: "beaver", english: "a large semiaquatic rodent", nepali: "बीभर", unit: "7A" },
+    { word: "store", english: "to keep for future use", nepali: "सञ्चय गर्नु", unit: "7A" },
+    { word: "moss", english: "small green plant growing on wet surfaces", nepali: "काई / सेवाल", unit: "7A" },
+    { word: "twig", english: "a small thin branch of a tree", nepali: "साना हाँगा", unit: "7A" },
+    { word: "bark", english: "the outer covering of a tree", nepali: "बोक्रा", unit: "7A" },
+    { word: "rodent", english: "small sharp-toothed animal like a rat", nepali: "मुसा जाति", unit: "7A" },
+    { word: "shelter", english: "protection from weather or danger", nepali: "आश्रय / बास", unit: "7A" },
+    { word: "log", english: "a thick piece of cut wood", nepali: "काठको टुक्रा", unit: "7A" },
+    { word: "underground", english: "below the surface of the ground", nepali: "भूमिगत", unit: "7A" },
+    { word: "tunnel", english: "an underground passage", nepali: "सुरुङ", unit: "7A" },
+    { word: "huddle", english: "to gather closely together for warmth", nepali: "थुप्रिनु", unit: "7A" },
+    { word: "frost-free", english: "without freezing", nepali: "हिमपात नहुने", unit: "7A" },
+    { word: "hibernate", english: "to spend winter in deep sleep", nepali: "शीतनिद्रा लिनु", unit: "7A" },
+    { word: "body temperature", english: "natural heat of the body", nepali: "शरीरको तापक्रम", unit: "7A" },
+    { word: "heartbeat", english: "regular movement of the heart", nepali: "मुटुको धड्कन", unit: "7A" },
+    { word: "energy", english: "power needed to be active", nepali: "ऊर्जा", unit: "7A" },
+    { word: "body fat", english: "fat stored in the body for energy", nepali: "शरीरको बोसो", unit: "7A" },
+    { word: "acorn", english: "the fruit of an oak tree", nepali: "ओकको फल", unit: "7A" },
+    { word: "bear", english: "a large heavy mammal", nepali: "भालु", unit: "7A" },
+    { word: "skunk", english: "small black-white animal with bad smell", nepali: "स्कंक", unit: "7A" },
+    { word: "chipmunk", english: "small striped North American animal", nepali: "चिपमंक", unit: "7A" },
+    { word: "cold-blooded", english: "body temperature changes with surroundings", nepali: "शीतरक्त", unit: "7A" },
+    { word: "frog", english: "small jumping animal near water", nepali: "भ्यागुता", unit: "7A" },
+    { word: "snake", english: "long legless reptile", nepali: "साँप", unit: "7A" },
+    { word: "turtle", english: "reptile with a hard shell", nepali: "कछुवा", unit: "7A" },
+    { word: "reptile", english: "cold-blooded animal like lizard or snake", nepali: "सरीसृप", unit: "7A" },
+    { word: "burrow", english: "a hole or tunnel dug by animals", nepali: "माटोमा खनिएको प्वाल", unit: "7A" },
+    { word: "inactive", english: "not doing anything", nepali: "निष्क्रिय", unit: "7A" },
+    { word: "dormant", english: "with body functions slowed down", nepali: "सुसुप्त", unit: "7A" },
+    { word: "hibernation", english: "spending winter in deep sleep", nepali: "शीतनिद्रा", unit: "7A" },
+    { word: "pond", english: "a small area of still water", nepali: "पोखरी", unit: "7A" },
+    { word: "mud", english: "wet soft earth", nepali: "हिलो", unit: "7A" },
+    { word: "oxygen", english: "gas animals need to breathe", nepali: "प्राणवायु / अक्सिजन", unit: "7A" },
+    { word: "absorb", english: "to take in a substance", nepali: "सोस्नु", unit: "7A" },
+    { word: "skin", english: "the outer covering of a body", nepali: "छाला", unit: "7A" },
+    { word: "breathe", english: "to take in and let out air", nepali: "श्वास लिनु", unit: "7A" },
+
+    // ── 7B ──
+    { word: "poisons", english: "toxic substances", nepali: "विष", unit: "7B" },
+    { word: "pests", english: "harmful insects/organisms", nepali: "कीराहरू", unit: "7B" },
+    { word: "bitterly", english: "with great sadness/anger", nepali: "दुःखसाथ", unit: "7B" },
+    { word: "combat", english: "to fight against", nepali: "सामना गर्नु", unit: "7B" },
+    { word: "pesticides", english: "chemicals used to kill insects", nepali: "कीटनाशक", unit: "7B" },
+    { word: "swamped", english: "overwhelmed, flooded", nepali: "डुबेको/अत्यधिक भरिएको", unit: "7B" },
+    { word: "plague", english: "sudden large trouble-causing number", nepali: "महामारी/प्रकोप", unit: "7B" },
+    { word: "shift", english: "to remove or move", nepali: "हटाउनु", unit: "7B" },
+    { word: "crop", english: "agricultural produce", nepali: "बाली", unit: "7B" },
+    { word: "officials", english: "persons in authority", nepali: "अधिकारीहरू", unit: "7B" },
+    { word: "available", english: "accessible, obtainable", nepali: "उपलब्ध", unit: "7B" },
+    { word: "avalanche", english: "sudden overwhelming amount", nepali: "अत्यधिक मात्रा/बाढी", unit: "7B" },
+    { word: "overpowering", english: "too strong to resist", nepali: "अत्यधिक प्रभावशाली", unit: "7B" },
+    { word: "indiscriminately", english: "without careful thought", nepali: "विचार नगरी", unit: "7B" },
+    { word: "claims", english: "says, asserts", nepali: "दावी गर्छ", unit: "7B" },
+    { word: "whims", english: "unpredictable changes/desires", nepali: "मनमौजी इच्छाहरू", unit: "7B" },
+    { word: "nasty", english: "very unpleasant", nepali: "अप्रिय", unit: "7B" },
+    { word: "despite", english: "in spite of", nepali: "भए तापनि", unit: "7B" },
+    { word: "survived", english: "stayed alive", nepali: "बाँचे", unit: "7B" },
+    { word: "reproduced", english: "Multiplied", nepali: "प्रजनन गरे", unit: "7B" },
+    { word: "terrifying", english: "very frightening", nepali: "डरलाग्दो", unit: "7B" },
+    { word: "devouring", english: "eating greedily", nepali: "लालचसाथ खाँदै", unit: "7B" },
+    { word: "disturbed", english: "upset the natural order", nepali: "बिगारेको", unit: "7B" },
+    { word: "balance", english: "Equilibrium", nepali: "सन्तुलन", unit: "7B" },
+    { word: "predators", english: "animals that hunt others", nepali: "शिकारी जनावर", unit: "7B" },
+    { word: "reaction", english: "Response", nepali: "प्रतिक्रिया", unit: "7B" },
+    { word: "dose", english: "amount of chemical", nepali: "मात्रा", unit: "7B" },
+    { word: "resistant", english: "able to withstand", nepali: "प्रतिरोधी", unit: "7B" },
+    { word: "strain", english: "variety/type", nepali: "प्रजाति", unit: "7B" },
+    { word: "immune", english: "protected against", nepali: "प्रतिरक्षित", unit: "7B" },
+    { word: "permanent", english: "lasting, not temporary", nepali: "स्थायी", unit: "7B" },
+    { word: "despair", english: "hopelessness", nepali: "निराशा", unit: "7B" },
+    { word: "harvest", english: "collected crops", nepali: "फसल", unit: "7B" },
+    { word: "fallow", english: "uncultivated land", nepali: "बाँझो", unit: "7B" },
+    { word: "irrigation", english: "watering system for crops", nepali: "सिंचाई", unit: "7B" },
+    { word: "hopeful", english: "optimistic", nepali: "आशावादी", unit: "7B" },
+    { word: "munch", english: "to eat steadily and often noisily", nepali: "चबाएर खानु", unit: "7B" },
+    { word: "nibble", english: "to eat in small bites", nepali: "थोरै थोरै गरी खानु", unit: "7B" },
+
+    // ── 8A ──
+    { word: "humanoid", english: "resembling a human in form", nepali: "मानव आकारको", unit: "8A" },
+    { word: "citizen", english: "a member of a state or nation", nepali: "नागरिक", unit: "8A" },
+    { word: "applause", english: "clapping to show appreciation", nepali: "तालीको आवाज", unit: "8A" },
+    { word: "awe", english: "wonder mixed with respect or fear", nepali: "विस्मय", unit: "8A" },
+    { word: "admiring", english: "regarding with approval and wonder", nepali: "प्रशंसा गर्दै", unit: "8A" },
+    { word: "proceeded", english: "continued forward", nepali: "अगाडि बढी", unit: "8A" },
+    { word: "keynote", english: "central or most important", nepali: "मुख्य", unit: "8A" },
+    { word: "highlighting", english: "drawing attention to something", nepali: "उजागर गर्दै", unit: "8A" },
+    { word: "championing", english: "actively supporting a cause", nepali: "समर्थन गर्दै", unit: "8A" },
+    { word: "innovation", english: "introduction of new ideas or methods", nepali: "नवप्रवर्तन", unit: "8A" },
+    { word: "applicability", english: "the quality of being relevant or suitable", nepali: "लागू हुने क्षमता", unit: "8A" },
+    { word: "transform", english: "to change completely", nepali: "रूपान्तरण गर्नु", unit: "8A" },
+    { word: "institutions", english: "established organizations", nepali: "संस्थाहरू", unit: "8A" },
+    { word: "sustainable", english: "able to be maintained long-term", nepali: "दिगो", unit: "8A" },
+    { word: "artificial intelligence", english: "intelligence demonstrated by machines", nepali: "कृत्रिम बुद्धिमत्ता", unit: "8A" },
+    { word: "revolution", english: "a dramatic wide-reaching change", nepali: "क्रान्ति", unit: "8A" },
+    { word: "sector", english: "a distinct part or area", nepali: "क्षेत्र", unit: "8A" },
+    { word: "resources", english: "available supplies", nepali: "स्रोतहरू", unit: "8A" },
+    { word: "celebrity", english: "a widely recognized famous person", nepali: "प्रसिद्ध व्यक्ति", unit: "8A" },
+    { word: "poverty", english: "the state of being extremely poor", nepali: "गरिबी", unit: "8A" },
+    { word: "starvation", english: "suffering from lack of food", nepali: "भोकमरी", unit: "8A" },
+    { word: "corruption", english: "dishonest or fraudulent conduct", nepali: "भ्रष्टाचार", unit: "8A" },
+    { word: "gender equality", english: "equal rights for all genders", nepali: "लैङ्गिक समानता", unit: "8A" },
+    { word: "comprising", english: "consisting of or made up of", nepali: "मिलेर बनेको", unit: "8A" },
+    { word: "enthusiasts", english: "people very interested in a subject", nepali: "उत्साही व्यक्तिहरू", unit: "8A" },
+    { word: "applauded", english: "clapped to show approval", nepali: "तालि बजाए", unit: "8A" },
+    { word: "inspire", english: "fill someone with urge to do something", nepali: "प्रेरणा दिनु", unit: "8A" },
+    { word: "brilliant", english: "exceptionally clever or talented", nepali: "उत्कृष्ट", unit: "8A" },
+    { word: "vision", english: "ability to plan for the future", nepali: "दृष्टिकोण", unit: "8A" },
+    { word: "takeover", english: "an act of taking control", nepali: "नियन्त्रण", unit: "8A" },
+    { word: "erupt", english: "break out suddenly", nepali: "फुट्नु / विस्फोट हुनु", unit: "8A" },
+    { word: "showcasing", english: "displaying publicly", nepali: "प्रदर्शन गर्दै", unit: "8A" },
+    { word: "prototype", english: "the first design of something new", nepali: "नमुना", unit: "8A" },
+    { word: "empowerment", english: "becoming stronger and more confident", nepali: "सशक्तिकरण", unit: "8A" },
+    { word: "telemedicine", english: "remote medical treatment", nepali: "टेलिमेडिसिन", unit: "8A" },
+    { word: "remote", english: "far away from populated areas", nepali: "दुर्गम", unit: "8A" },
+    { word: "green energy", english: "energy from renewable natural sources", nepali: "हरित ऊर्जा", unit: "8A" },
+
+    // ── 8B ──
+    { word: "fossil", english: "remains of ancient organisms", nepali: "जीवाश्म", unit: "8B" },
+    { word: "fuel", english: "material burned to produce energy", nepali: "इन्धन", unit: "8B" },
+    { word: "finite", english: "having a limit; not infinite", nepali: "सीमित", unit: "8B" },
+    { word: "deposits", english: "natural accumulation of a resource", nepali: "भण्डार", unit: "8B" },
+    { word: "dependent", english: "relying on something or someone", nepali: "निर्भर", unit: "8B" },
+    { word: "alternative", english: "available as another option", nepali: "वैकल्पिक", unit: "8B" },
+    { word: "embraced", english: "accepted willingly", nepali: "अँगाल्नु", unit: "8B" },
+    { word: "efficient", english: "working without waste", nepali: "कुशल", unit: "8B" },
+    { word: "potential", english: "possibility of development or success", nepali: "सम्भावना", unit: "8B" },
+    { word: "atmosphere", english: "the layer of gases surrounding the Earth", nepali: "वायुमण्डल", unit: "8B" },
+    { word: "fleet", english: "a group of satellites or vehicles", nepali: "बेडा", unit: "8B" },
+    { word: "inflatable", english: "capable of being filled with air", nepali: "हावाले फुलाउन सकिने", unit: "8B" },
+    { word: "radiation", english: "energy emitted in waves or particles", nepali: "विकिरण", unit: "8B" },
+    { word: "convert", english: "change from one form to another", nepali: "रूपान्तरण गर्नु", unit: "8B" },
+    { word: "microwaves", english: "electromagnetic waves used to transmit energy", nepali: "माइक्रोवेभ", unit: "8B" },
+    { word: "beam", english: "send a signal or ray in a direction", nepali: "किरण पठाउनु", unit: "8B" },
+    { word: "aerospace", english: "relating to aviation and space technology", nepali: "एयरोस्पेस", unit: "8B" },
+    { word: "viability", english: "ability to work successfully", nepali: "व्यवहार्यता", unit: "8B" },
+    { word: "renewable", english: "able to be naturally replaced", nepali: "नवीकरणीय", unit: "8B" },
+    { word: "harvesting", english: "collecting or gathering energy", nepali: "संग्रह गर्नु", unit: "8B" },
+    { word: "microwatt", english: "one millionth of a watt", nepali: "माइक्रोवाट", unit: "8B" },
+    { word: "harness", english: "control and use a force or resource", nepali: "उपयोग गर्नु", unit: "8B" },
+    { word: "vane", english: "flat blade moved by wind or water", nepali: "पाल", unit: "8B" },
+    { word: "vibrate", english: "move back and forth rapidly", nepali: "कम्पन गर्नु", unit: "8B" },
+    { word: "coastline", english: "the outline of a coast", nepali: "समुद्री किनारा", unit: "8B" },
+    { word: "viable", english: "capable of working successfully", nepali: "व्यवहार्य", unit: "8B" },
+    { word: "colourless", english: "having no colour", nepali: "रंगहीन", unit: "8B" },
+    { word: "odourless", english: "having no smell", nepali: "गन्धहीन", unit: "8B" },
+    { word: "mass", english: "the amount of matter in an object", nepali: "द्रव्यमान", unit: "8B" },
+    { word: "universe", english: "all existing matter and space", nepali: "ब्रह्माण्ड", unit: "8B" },
+    { word: "yields", english: "produces or provides", nepali: "उत्पादन गर्छ", unit: "8B" },
+    { word: "pollution", english: "contamination of the natural environment", nepali: "प्रदूषण", unit: "8B" },
+    { word: "fuel cell", english: "a device converting hydrogen to electricity", nepali: "इन्धन सेल", unit: "8B" },
+    { word: "turbines", english: "machines generating electricity via rotation", nepali: "टर्बाइन", unit: "8B" },
+    { word: "skyscrapers", english: "very tall buildings", nepali: "गगनचुम्बी भवन", unit: "8B" },
+    { word: "airborne", english: "operating in or from the air", nepali: "हवाई", unit: "8B" },
+    { word: "buoyant", english: "able to float in water or air", nepali: "तैरने", unit: "8B" },
+    { word: "autonomous", english: "able to operate independently", nepali: "स्वायत्त", unit: "8B" },
+    { word: "optimal", english: "best or most favourable", nepali: "अनुकूलतम", unit: "8B" },
+    { word: "fusion", english: "the joining of nuclei to release energy", nepali: "संलयन", unit: "8B" },
+    { word: "inexhaustible", english: "impossible to use up completely", nepali: "असीमित", unit: "8B" },
+    { word: "emits", english: "sends out or releases", nepali: "उत्सर्जन गर्छ", unit: "8B" },
+    { word: "pollutants", english: "substances that contaminate the environment", nepali: "प्रदूषक", unit: "8B" },
+    { word: "greenhouse gases", english: "gases that trap heat in the atmosphere", nepali: "हरितगृह ग्यासहरू", unit: "8B" },
+    { word: "fission", english: "splitting of an atomic nucleus", nepali: "विखण्डन", unit: "8B" },
+    { word: "bountiful", english: "present in large quantities", nepali: "प्रचुर", unit: "8B" },
+    { word: "isotopes", english: "forms of an element with different neutron numbers", nepali: "आइसोटोप", unit: "8B" },
+    { word: "thermonuclear", english: "relating to nuclear fusion at high temperature", nepali: "थर्मोन्यूक्लियर", unit: "8B" },
+
+    // ── 9A ──
+    { word: "fable", english: "a short story with a moral lesson", nepali: "दन्तकथा", unit: "9A" },
+    { word: "moral", english: "the lesson of a story", nepali: "नैतिक शिक्षा", unit: "9A" },
+    { word: "devised", english: "planned or invented", nepali: "बनाइएको", unit: "9A" },
+    { word: "imperfect", english: "not perfect", nepali: "अपूर्ण", unit: "9A" },
+    { word: "industry", english: "hard work and diligence", nepali: "परिश्रम", unit: "9A" },
+    { word: "giddiness", english: "being irresponsible or frivolous", nepali: "चञ्चलता", unit: "9A" },
+    { word: "admirable", english: "deserving admiration", nepali: "प्रशंसनीय", unit: "9A" },
+    { word: "laborious", english: "requiring great effort", nepali: "कठिन परिश्रमी", unit: "9A" },
+    { word: "larder", english: "a place where food is stored", nepali: "खाद्य भण्डार", unit: "9A" },
+    { word: "gloom", english: "sadness or depression", nepali: "उदासी", unit: "9A" },
+    { word: "suspected", english: "thought something was likely true", nepali: "शंका गरें", unit: "9A" },
+    { word: "unfortunate", english: "unlucky", nepali: "दुर्भाग्यपूर्ण", unit: "9A" },
+    { word: "hilarious", english: "extremely funny or merry", nepali: "अत्यन्त हाँसिलो", unit: "9A" },
+    { word: "sighed", english: "breathed out heavily with sadness", nepali: "सास फेर्यो", unit: "9A" },
+    { word: "chuck", english: "give up or abandon", nepali: "छोड्नु", unit: "9A" },
+    { word: "black sheep", english: "a disgraceful member of a family", nepali: "कालो भेडा", unit: "9A" },
+    { word: "trial", english: "a source of trouble", nepali: "कष्ट", unit: "9A" },
+    { word: "decently", english: "in a respectable manner", nepali: "सम्मानजनक रूपमा", unit: "9A" },
+    { word: "respectable", english: "regarded well by society", nepali: "सम्माननीय", unit: "9A" },
+    { word: "honourable", english: "deserving honour", nepali: "इज्जतदार", unit: "9A" },
+    { word: "expostulations", english: "strong objections or protests", nepali: "विरोध", unit: "9A" },
+    { word: "rumours", english: "unverified stories or gossip", nepali: "अफवाहरू", unit: "9A" },
+    { word: "profoundly", english: "deeply", nepali: "गहिरो रूपमा", unit: "9A" },
+    { word: "charming", english: "very pleasing or attractive", nepali: "आकर्षक", unit: "9A" },
+    { word: "unscrupulous", english: "without moral principles", nepali: "बेइमान", unit: "9A" },
+    { word: "loan", english: "money borrowed", nepali: "ऋण", unit: "9A" },
+    { word: "necessities", english: "essential things", nepali: "आवश्यक वस्तुहरू", unit: "9A" },
+    { word: "luxuries", english: "expensive or unnecessary things", nepali: "विलासिताका वस्तुहरू", unit: "9A" },
+    { word: "insensible", english: "not responsive or affected", nepali: "असंवेदनशील", unit: "9A" },
+    { word: "enticements", english: "tempting offers", nepali: "प्रलोभनहरू", unit: "9A" },
+    { word: "amendment", english: "change for the better", nepali: "सुधार", unit: "9A" },
+    { word: "qualm", english: "without guilt or hesitation", nepali: "कुनै पश्चात्ताप बिना", unit: "9A" },
+    { word: "blackmail", english: "threaten someone for money", nepali: "ब्ल्याकमेल", unit: "9A" },
+    { word: "decent", english: "acceptable or satisfactory", nepali: "उचित", unit: "9A" },
+    { word: "oblige", english: "do a favour for someone", nepali: "एहसान गर्नु", unit: "9A" },
+    { word: "discreditable", english: "bringing shame", nepali: "लज्जाजनक", unit: "9A" },
+    { word: "thoughtless", english: "not thinking of consequences", nepali: "विचारहीन", unit: "9A" },
+    { word: "selfish", english: "caring only for oneself", nepali: "स्वार्थी", unit: "9A" },
+    { word: "dishonest", english: "not honest", nepali: "बेइमानी", unit: "9A" },
+    { word: "illegal", english: "against the law", nepali: "गैरकानूनी", unit: "9A" },
+    { word: "prosecuted", english: "taken to court", nepali: "मुद्दा चलाइयो", unit: "9A" },
+    { word: "convicted", english: "found guilty", nepali: "दोषी ठहरिने", unit: "9A" },
+    { word: "gaol", english: "jail", nepali: "कारागार", unit: "9A" },
+    { word: "vindictive", english: "wanting revenge", nepali: "बदलाखोरी", unit: "9A" },
+    { word: "scoundrel", english: "a dishonest or wicked person", nepali: "बदमाश", unit: "9A" },
+    { word: "infinite", english: "endless or without limits", nepali: "अपार", unit: "9A" },
+    { word: "rage", english: "violent anger", nepali: "क्रोध", unit: "9A" },
+    { word: "settle", english: "resolve or come to agreement", nepali: "मिलाउनु", unit: "9A" },
+
+    // ── 9B ──
+    { word: "care", english: "worry, anxiety", nepali: "चिन्ता", unit: "9B" },
+    { word: "stare", english: "to look at something for a long time", nepali: "एकटक हेर्नु", unit: "9B" },
+    { word: "boughs", english: "branches of a tree", nepali: "हाँगाहरू", unit: "9B" },
+    { word: "woods", english: "an area of trees", nepali: "जंगल", unit: "9B" },
+    { word: "squirrels", english: "small tree-climbing animals", nepali: "काठेमुसा", unit: "9B" },
+    { word: "nuts", english: "hard-shelled seeds or fruits", nepali: "गेडागुडी", unit: "9B" },
+    { word: "broad daylight", english: "full open daytime", nepali: "दिउँसो खुला उज्यालो", unit: "9B" },
+    { word: "streams", english: "small narrow rivers", nepali: "खोलाहरू", unit: "9B" },
+    { word: "Beauty's glance", english: "a quick look/glimpse of beauty", nepali: "सौन्दर्यको एक दृष्टि", unit: "9B" },
+    { word: "enrich", english: "to improve or enhance the quality", nepali: "समृद्ध गर्नु", unit: "9B" },
+    { word: "poor", english: "miserable, sad, pitiable", nepali: "दयनीय/दुखद", unit: "9B" },
+    { word: "leisure", english: "free time; time away from work", nepali: "फुर्सत / विश्राम", unit: "9B" },
+    { word: "beneath", english: "under or below something", nepali: "तल / मुनि", unit: "9B" }
+  ];
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  APPLICATION STATE
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  let currentUnit = 'all';
+  let searchTerm = '';
+  let filteredWords = [...allWords];
+  let flashCards = [...allWords];
+  let flashIndex = 0;
+  let isFlipped = false;
+
+  let quizQuestions = [];
+  let quizIndex = 0;
+  let quizScore = 0;
+  let quizAnswered = false;
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  DOM REFS
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  const unitFilter = document.getElementById('unitFilter');
+  const searchInput = document.getElementById('searchInput');
+  const filterCount = document.getElementById('filterCount');
+  const totalWordsSpan = document.getElementById('totalWords');
+  const dictBody = document.getElementById('dictBody');
+  const quizCountSelect = document.getElementById('quizCount');
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  FILTER & SEARCH
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  function applyFilter() {
+    const unit = unitFilter.value;
+    const search = searchInput.value.toLowerCase().trim();
+    currentUnit = unit;
+    searchTerm = search;
+
+    filteredWords = allWords.filter(w => {
+      const matchUnit = (unit === 'all' || w.unit === unit);
+      const matchSearch = w.word.toLowerCase().includes(search) ||
+                          w.english.toLowerCase().includes(search) ||
+                          w.nepali.includes(search);
+      return matchUnit && matchSearch;
+    });
+
+    filterCount.textContent = `Showing: ${filteredWords.length}`;
+    totalWordsSpan.textContent = allWords.length;
+
+    renderDictionary();
+    flashCards = [...filteredWords];
+    if (flashIndex >= flashCards.length) flashIndex = Math.max(0, flashCards.length - 1);
+    renderFlashcard();
+    buildQuiz();
+  }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  DICTIONARY
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  function renderDictionary() {
+    if (filteredWords.length === 0) {
+      dictBody.innerHTML = `<tr><td colspan="4" class="no-words">No words match your filter.</td></tr>`;
+      return;
+    }
+    let html = '';
+    filteredWords.forEach(w => {
+      html += `<tr>
+        <td class="word-col">${w.word}</td>
+        <td class="eng-col">${w.english}</td>
+        <td class="nep-col">${w.nepali}</td>
+        <td class="unit-col">${w.unit}</td>
+      </tr>`;
+    });
+    dictBody.innerHTML = html;
+  }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  FLASHCARD
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  function renderFlashcard() {
+    if (flashCards.length === 0) {
+      document.getElementById('wordDisplay').textContent = '—';
+      document.getElementById('engDisplay').textContent = 'No words';
+      document.getElementById('nepDisplay').textContent = '—';
+      document.getElementById('flashCounter').textContent = '0 / 0';
+      document.getElementById('flashPos').textContent = '0 / 0';
+      document.getElementById('progressFill').style.width = '0%';
+      document.getElementById('prevBtn').disabled = true;
+      document.getElementById('nextBtn').disabled = true;
+      return;
+    }
+    const card = flashCards[flashIndex];
+    document.getElementById('wordDisplay').textContent = card.word;
+    document.getElementById('engDisplay').textContent = card.english;
+    document.getElementById('nepDisplay').textContent = card.nepali;
+    document.getElementById('flashCounter').textContent = `${flashIndex + 1} / ${flashCards.length}`;
+    document.getElementById('flashPos').textContent = `${flashIndex + 1} / ${flashCards.length}`;
+    const progress = ((flashIndex + 1) / flashCards.length) * 100;
+    document.getElementById('progressFill').style.width = `${progress}%`;
+
+    if (isFlipped) {
+      document.getElementById('flashCard').classList.remove('flipped');
+      isFlipped = false;
+    }
+    document.getElementById('prevBtn').disabled = (flashIndex === 0);
+    document.getElementById('nextBtn').disabled = (flashIndex === flashCards.length - 1);
+  }
+
+  function flipCard() {
+    if (flashCards.length === 0) return;
+    document.getElementById('flashCard').classList.toggle('flipped');
+    isFlipped = !isFlipped;
+  }
+
+  function nextCard() {
+    if (flashIndex < flashCards.length - 1) { flashIndex++; renderFlashcard(); }
+  }
+  function prevCard() {
+    if (flashIndex > 0) { flashIndex--; renderFlashcard(); }
+  }
+  function shuffleCards() {
+    if (flashCards.length === 0) return;
+    for (let i = flashCards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [flashCards[i], flashCards[j]] = [flashCards[j], flashCards[i]];
+    }
+    flashIndex = 0;
+    renderFlashcard();
+  }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  QUIZ — FIXED: NO HINT BEFORE OPTIONS, OPTIONS ALWAYS ENGLISH
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  function buildQuiz() {
+    const pool = filteredWords.length > 0 ? filteredWords : allWords;
+    if (pool.length === 0) {
+      document.getElementById('quizContainer').innerHTML = `
+        <div class="quiz-result"><div class="big-score">😅</div><div class="msg">No words to quiz</div>
+        <div class="sub-msg">Try adjusting your filter.</div></div>`;
+      return;
+    }
+
+    const selectedValue = quizCountSelect.value;
+    let count;
+    if (selectedValue === 'all') {
+      count = pool.length;
+    } else {
+      count = parseInt(selectedValue);
+    }
+
+    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    const selected = shuffled.slice(0, Math.min(count, pool.length));
+
+    quizQuestions = selected.map(item => {
+      // Two types: 0 = word → meaning (options are English meanings), 1 = meaning → word (options are English words)
+      const type = Math.random() < 0.5 ? 0 : 1;
+
+      if (type === 0) {
+        // Word → English meaning – NO HINT shown
+        const correctAnswer = item.english;
+        let distractorPool = pool.filter(d => d.word !== item.word);
+        let distractors = distractorPool.sort(() => Math.random() - 0.5).slice(0, 3);
+        let options = [correctAnswer];
+        distractors.forEach(d => options.push(d.english));
+        options = options.sort(() => Math.random() - 0.5);
+        const correctIndex = options.indexOf(correctAnswer);
+
+        return {
+          type: 'wordToMeaning',
+          word: item.word,
+          english: item.english,
+          nepali: item.nepali,
+          correct: correctAnswer,
+          options: options,
+          correctIndex: correctIndex,
+          questionText: `What is the meaning of "<span class="highlight-word">${item.word}</span>"?`
+        };
+      } else {
+        // Meaning → Word – show English (and optionally Nepali) as the question, options are English words
+        const correctAnswer = item.word;
+        let distractorPool = pool.filter(d => d.word !== item.word);
+        let distractors = distractorPool.sort(() => Math.random() - 0.5).slice(0, 3);
+        let options = [correctAnswer];
+        distractors.forEach(d => options.push(d.word));
+        options = options.sort(() => Math.random() - 0.5);
+        const correctIndex = options.indexOf(correctAnswer);
+
+        // Show both English and Nepali meanings in the question, but options are words (English)
+        return {
+          type: 'meaningToWord',
+          word: item.word,
+          english: item.english,
+          nepali: item.nepali,
+          correct: correctAnswer,
+          options: options,
+          correctIndex: correctIndex,
+          questionText: `What is the word for?<br><span style="font-size:1rem; color:#1a2a6c; display:inline-block; margin-top:6px; background:rgba(255,248,235,0.5); padding:4px 16px; border-radius:12px;">📖 ${item.english} &nbsp;|&nbsp; 🇳🇵 ${item.nepali}</span>`
+        };
+      }
+    });
+
+    quizIndex = 0;
+    quizScore = 0;
+    quizAnswered = false;
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    const container = document.getElementById('quizContainer');
+    if (quizQuestions.length === 0) {
+      container.innerHTML = `<div class="quiz-result"><div class="big-score">📭</div><div class="msg">No questions</div></div>`;
+      return;
+    }
+    if (quizIndex >= quizQuestions.length) {
+      const total = quizQuestions.length;
+      const pct = Math.round((quizScore / total) * 100);
+      let msg = pct >= 80 ? '🌟 Outstanding! Vocab master!' :
+                pct >= 60 ? '💪 Good effort! Keep reviewing!' :
+                '📖 Review the flashcards and try again!';
+      container.innerHTML = `
+        <div class="quiz-result">
+          <div class="big-score">${quizScore} / ${total}</div>
+          <div class="msg">${msg}</div>
+          <div class="sub-msg">You got ${pct}% correct</div>
+          <button class="reset-btn" onclick="buildQuiz()">🔄 Retry Quiz</button>
+        </div>`;
+      return;
+    }
+
+    const q = quizQuestions[quizIndex];
+    const letters = ['A', 'B', 'C', 'D'];
+    let optionsHtml = '';
+    q.options.forEach((opt, idx) => {
+      optionsHtml += `<div class="quiz-opt" data-idx="${idx}" onclick="selectQuizOption(${idx})">
+        <span class="letter">${letters[idx]}.</span> ${opt}
+      </div>`;
+    });
+
+    container.innerHTML = `
+      <div class="quiz-header">
+        <span class="q-counter">📝 <span>${quizIndex + 1}</span> / ${quizQuestions.length}</span>
+        <span class="q-score">✅ ${quizScore}</span>
+      </div>
+      <div class="quiz-question">
+        <div class="q-stem">${q.questionText}</div>
+        <div class="quiz-options" id="quizOptions">${optionsHtml}</div>
+      </div>
+      <button class="quiz-next-btn" id="nextQuizBtn" disabled onclick="nextQuizQuestion()">Next Question →</button>`;
+    quizAnswered = false;
+  }
+
+  function selectQuizOption(selectedIdx) {
+    if (quizAnswered) return;
+    const q = quizQuestions[quizIndex];
+    const correct = q.correctIndex;
+    const isCorrect = (selectedIdx === correct);
+    if (isCorrect) quizScore++;
+
+    const options = document.querySelectorAll('.quiz-opt');
+    options.forEach((el, idx) => {
+      el.classList.add('disabled-opt');
+      if (idx === correct) el.classList.add('show-correct');
+      if (idx === selectedIdx && !isCorrect) el.classList.add('wrong');
+      if (idx === selectedIdx && isCorrect) el.classList.add('correct');
+    });
+    quizAnswered = true;
+    document.getElementById('nextQuizBtn').disabled = false;
+    const scoreSpan = document.querySelector('.q-score');
+    if (scoreSpan) scoreSpan.textContent = `✅ ${quizScore}`;
+  }
+
+  function nextQuizQuestion() { quizIndex++; renderQuizQuestion(); }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  TAB SWITCHING
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const tab = this.dataset.tab;
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`panel-${tab}`).classList.add('active');
+      if (tab === 'flash' && isFlipped) {
+        document.getElementById('flashCard').classList.remove('flipped');
+        isFlipped = false;
+      }
+      if (tab === 'quiz') buildQuiz();
+      if (tab === 'dict') renderDictionary();
+    });
+  });
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  EVENT LISTENERS & KEYBOARD SHORTCUTS
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  unitFilter.addEventListener('change', applyFilter);
+  searchInput.addEventListener('input', applyFilter);
+  quizCountSelect.addEventListener('change', buildQuiz);
+
+  document.addEventListener('keydown', (e) => {
+    const flashPanel = document.getElementById('panel-flash');
+    if (!flashPanel.classList.contains('active')) return;
+    if (e.key === 'ArrowRight') nextCard();
+    if (e.key === 'ArrowLeft') prevCard();
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard(); }
+  });
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  INIT
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  applyFilter();
+  renderFlashcard();
+  buildQuiz();
+</script>
+</body>
+</html>

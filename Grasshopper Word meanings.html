@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐜 The Ant & Grasshopper – Vocab Builder</title>
+  <style>
+    /* ─── RESET & BASE ─── */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(145deg, #0b0e1a 0%, #1a1f33 100%);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .container {
+      max-width: 820px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 40px;
+      padding: 24px 28px 35px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.8);
+    }
+
+    /* ─── HEADER ─── */
+    .main-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid rgba(250, 204, 21, 0.2);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+
+    .title-group h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #facc15, #ff8c00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .title-group .sub {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #a5b4fc;
+      -webkit-text-fill-color: #a5b4fc;
+    }
+
+    /* ─── TAB NAVIGATION ─── */
+    .tab-nav {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 6px;
+      border-radius: 60px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px 18px;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 1.05rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.25s;
+      font-family: inherit;
+      letter-spacing: 0.3px;
+    }
+
+    .tab-btn:hover {
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-btn.active {
+      background: rgba(250, 204, 21, 0.15);
+      color: #facc15;
+      box-shadow: 0 0 25px rgba(250, 204, 21, 0.06);
+    }
+
+    /* ─── PANELS ─── */
+    .panel {
+      display: none;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ──────────────────────────────────────
+       FLASHCARD STYLES
+    ────────────────────────────────────── */
+
+    .flashcard-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      color: #94a3b8;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 5px;
+      background: #2d3250;
+      border-radius: 10px;
+      margin: 0 16px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #facc15, #ff8c00);
+      border-radius: 10px;
+      transition: width 0.3s ease;
+    }
+
+    .card-flip-container {
+      perspective: 1200px;
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
+
+    .card-flip {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 28px;
+      min-height: 280px;
+      position: relative;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .card-flip.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      padding: 40px 30px;
+      border-radius: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card-front {
+      background: rgba(255, 255, 255, 0.04);
+      border: 2px dashed rgba(250, 204, 21, 0.2);
+    }
+
+    .card-front .word-big {
+      font-size: 3.4rem;
+      font-weight: 800;
+      color: #f1f5f9;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #facc15, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .card-front .hint {
+      color: #64748b;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .card-front .flip-icon {
+      margin-top: 20px;
+      font-size: 1.8rem;
+      color: #4a507a;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+      100% { opacity: 0.5; transform: scale(1); }
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: rgba(250, 204, 21, 0.06);
+      border: 1px solid rgba(250, 204, 21, 0.15);
+      justify-content: center;
+      align-items: flex-start;
+      text-align: left;
+      gap: 14px;
+    }
+
+    .card-back .meaning-box {
+      width: 100%;
+    }
+
+    .card-back .meaning-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #818cf8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    .card-back .meaning-text {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .card-back .nepali-text {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fde047;
+      font-family: 'Segoe UI', 'Poppins', system-ui;
+    }
+
+    .card-back .nepali-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .flash-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .flash-nav button {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid #333a5a;
+      color: #e2e8f0;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 10px 24px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: inherit;
+      flex: 1;
+      max-width: 140px;
+    }
+
+    .flash-nav button:hover:not(:disabled) {
+      background: rgba(250, 204, 21, 0.1);
+      border-color: #facc15;
+      color: #fde047;
+    }
+
+    .flash-nav button:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .flash-nav .counter {
+      font-weight: 700;
+      color: #94a3b8;
+      font-size: 1rem;
+    }
+
+    .shuffle-btn {
+      background: rgba(255, 255, 255, 0.04) !important;
+      border-color: #4a507a !important;
+      flex: 0.5 !important;
+      max-width: 100px !important;
+    }
+
+    .shuffle-btn:hover {
+      background: rgba(250, 204, 21, 0.08) !important;
+      border-color: #facc15 !important;
+    }
+
+    /* ──────────────────────────────────────
+       QUIZ STYLES
+    ────────────────────────────────────── */
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 12px 22px;
+      border-radius: 60px;
+      margin-bottom: 24px;
+      border-left: 4px solid #facc15;
+    }
+
+    .quiz-header .q-counter {
+      font-weight: 700;
+      color: #e2e8f0;
+      font-size: 1.1rem;
+    }
+
+    .quiz-header .q-counter span {
+      color: #facc15;
+    }
+
+    .quiz-header .q-score {
+      font-weight: 700;
+      color: #fde047;
+      font-size: 1.1rem;
+    }
+
+    .quiz-question {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 24px;
+      padding: 28px 26px 24px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .quiz-question .q-stem {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+
+    .quiz-question .q-stem .highlight-word {
+      color: #facc15;
+      background: rgba(250, 204, 21, 0.1);
+      padding: 2px 14px;
+      border-radius: 40px;
+      border: 1px solid rgba(250, 204, 21, 0.15);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-options { grid-template-columns: 1fr; }
+      .card-front .word-big { font-size: 2.6rem; }
+      .container { padding: 16px; }
+      .flash-nav button { max-width: 100px; padding: 8px 14px; font-size: 0.9rem; }
+    }
+
+    .quiz-opt {
+      padding: 14px 18px 14px 48px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 2px solid #333a5a;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #e2e8f0;
+      position: relative;
+      transition: 0.12s;
+      user-select: none;
+    }
+
+    .quiz-opt:hover:not(.disabled-opt) {
+      background: rgba(250, 204, 21, 0.06);
+      border-color: #facc15;
+    }
+
+    .quiz-opt .letter {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-weight: 800;
+      color: #818cf8;
+    }
+
+    .quiz-opt.correct {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: #22c55e;
+      color: #bbf7d0;
+    }
+    .quiz-opt.correct .letter { color: #4ade80; }
+
+    .quiz-opt.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #ef4444;
+      color: #fecaca;
+    }
+    .quiz-opt.wrong .letter { color: #f87171; }
+
+    .quiz-opt.show-correct {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: #22c55e;
+      color: #bbf7d0;
+    }
+    .quiz-opt.show-correct .letter { color: #4ade80; }
+
+    .quiz-opt.disabled-opt {
+      cursor: default;
+      opacity: 0.9;
+    }
+
+    .quiz-next-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: rgba(250, 204, 21, 0.12);
+      border: 2px solid #facc15;
+      color: #fde047;
+      font-weight: 800;
+      font-size: 1.1rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: inherit;
+      margin-top: 8px;
+    }
+
+    .quiz-next-btn:hover:not(:disabled) {
+      background: rgba(250, 204, 21, 0.2);
+      transform: scale(1.01);
+    }
+
+    .quiz-next-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .quiz-result {
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .quiz-result .big-score {
+      font-size: 4rem;
+      font-weight: 800;
+      color: #facc15;
+    }
+    .quiz-result .msg {
+      font-size: 1.3rem;
+      color: #e2e8f0;
+      margin-top: 8px;
+    }
+    .quiz-result .sub-msg {
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    .reset-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid #4a507a;
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 10px 30px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+      margin-top: 16px;
+    }
+
+    .reset-btn:hover {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <div class="main-header">
+    <div class="title-group">
+      <h1>🐜 Vocab Forge</h1>
+      <div class="sub">The Ant & Grasshopper · 13 words</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tab-nav">
+    <button class="tab-btn active" data-tab="flash">📚 Flashcards</button>
+    <button class="tab-btn" data-tab="quiz">🎯 Quiz</button>
+  </div>
+
+  <!-- ─── FLASHCARD PANEL ─── -->
+  <div class="panel active" id="panel-flash">
+    <div class="flashcard-progress">
+      <span id="flashCounter">1 / 13</span>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 7.69%;"></div>
+      </div>
+      <button class="shuffle-btn" onclick="shuffleCards()">🔀 Shuffle</button>
+    </div>
+
+    <div class="card-flip-container" onclick="flipCard()">
+      <div class="card-flip" id="flashCard">
+        <div class="card-face card-front">
+          <div class="word-big" id="wordDisplay">Fable</div>
+          <div class="hint">👆 Tap to flip</div>
+          <div class="flip-icon">🔄</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="meaning-box">
+            <div class="meaning-label">📖 English Meaning</div>
+            <div class="meaning-text" id="engDisplay">A short story with a moral lesson</div>
+          </div>
+          <div class="meaning-box">
+            <div class="nepali-label">🇳🇵 नेपाली अर्थ</div>
+            <div class="nepali-text" id="nepDisplay">दन्तकथा</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flash-nav">
+      <button id="prevBtn" onclick="prevCard()">◀ Prev</button>
+      <span class="counter" id="flashPos">1 / 13</span>
+      <button id="nextBtn" onclick="nextCard()">Next ▶</button>
+    </div>
+  </div>
+
+  <!-- ─── QUIZ PANEL ─── -->
+  <div class="panel" id="panel-quiz">
+    <div id="quizContainer">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</div>
+
+<script>
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  VOCABULARY DATA
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  const vocabData = [
+    { word: "Fable", english: "A short story with a moral lesson", nepali: "दन्तकथा" },
+    { word: "Industry", english: "Hard work and diligence", nepali: "परिश्रम" },
+    { word: "Larder", english: "A place where food is stored", nepali: "खाद्य भण्डार" },
+    { word: "Gloom", english: "Sadness or depression", nepali: "उदासी" },
+    { word: "Black sheep", english: "A disgraceful member of a family", nepali: "कालो भेडा" },
+    { word: "Respectable", english: "Regarded well by society", nepali: "सम्माननीय" },
+    { word: "Expostulations", english: "Strong objections or protests", nepali: "विरोध" },
+    { word: "Unscrupulous", english: "Without moral principles", nepali: "बेइमान" },
+    { word: "Luxuries", english: "Expensive or unnecessary things", nepali: "विलासिताका वस्तुहरू" },
+    { word: "Qualm", english: "Without guilt or hesitation", nepali: "कुनै पश्चात्ताप बिना" },
+    { word: "Infinite", english: "Endless or without limits", nepali: "अपार" },
+    { word: "Vindictive", english: "Wanting revenge", nepali: "बदलाखोरी" },
+    { word: "Scoundrel", english: "A dishonest or wicked person", nepali: "बदमाश" }
+  ];
+
+  let flashCards = [...vocabData];
+  let currentIndex = 0;
+  let isFlipped = false;
+
+  // ─── QUIZ STATE ───
+  let quizQuestions = [];
+  let quizIndex = 0;
+  let quizScore = 0;
+  let quizAnswered = false;
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  FLASHCARD LOGIC
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  function renderFlashcard() {
+    const card = flashCards[currentIndex];
+    document.getElementById('wordDisplay').textContent = card.word;
+    document.getElementById('engDisplay').textContent = card.english;
+    document.getElementById('nepDisplay').textContent = card.nepali;
+    document.getElementById('flashCounter').textContent = `${currentIndex + 1} / ${flashCards.length}`;
+    document.getElementById('flashPos').textContent = `${currentIndex + 1} / ${flashCards.length}`;
+
+    const progress = ((currentIndex + 1) / flashCards.length) * 100;
+    document.getElementById('progressFill').style.width = `${progress}%`;
+
+    // Unflip if going to a new card
+    if (isFlipped) {
+      document.getElementById('flashCard').classList.remove('flipped');
+      isFlipped = false;
+    }
+
+    document.getElementById('prevBtn').disabled = (currentIndex === 0);
+    document.getElementById('nextBtn').disabled = (currentIndex === flashCards.length - 1);
+  }
+
+  function flipCard() {
+    document.getElementById('flashCard').classList.toggle('flipped');
+    isFlipped = !isFlipped;
+  }
+
+  function nextCard() {
+    if (currentIndex < flashCards.length - 1) {
+      currentIndex++;
+      renderFlashcard();
+    }
+  }
+
+  function prevCard() {
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderFlashcard();
+    }
+  }
+
+  function shuffleCards() {
+    // Fisher-Yates shuffle
+    for (let i = flashCards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [flashCards[i], flashCards[j]] = [flashCards[j], flashCards[i]];
+    }
+    currentIndex = 0;
+    renderFlashcard();
+  }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  QUIZ LOGIC
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  function buildQuiz() {
+    // Generate 10 random questions from the pool
+    const shuffled = [...vocabData].sort(() => Math.random() - 0.5);
+    const selected = shuffled.slice(0, Math.min(10, vocabData.length));
+    quizQuestions = selected.map(item => {
+      // Randomly decide: ask for English or Nepali?
+      const askEnglish = Math.random() < 0.5;
+      const correctAnswer = askEnglish ? item.english : item.nepali;
+      // Build distractors
+      let pool = vocabData.filter(d => d.word !== item.word);
+      let distractors = pool.sort(() => Math.random() - 0.5).slice(0, 3);
+      let options = [correctAnswer];
+      distractors.forEach(d => {
+        options.push(askEnglish ? d.english : d.nepali);
+      });
+      // Shuffle options
+      options = options.sort(() => Math.random() - 0.5);
+      const correctIndex = options.indexOf(correctAnswer);
+
+      return {
+        word: item.word,
+        askEnglish: askEnglish,
+        correct: correctAnswer,
+        options: options,
+        correctIndex: correctIndex
+      };
+    });
+
+    quizIndex = 0;
+    quizScore = 0;
+    quizAnswered = false;
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    const container = document.getElementById('quizContainer');
+
+    if (quizIndex >= quizQuestions.length) {
+      // Show results
+      const total = quizQuestions.length;
+      const pct = Math.round((quizScore / total) * 100);
+      let msg = pct >= 80 ? '🌟 Amazing! You\'re a vocab master!' :
+                pct >= 60 ? '💪 Good job! Keep practicing!' :
+                '📖 Review the flashcards and try again!';
+      container.innerHTML = `
+        <div class="quiz-result">
+          <div class="big-score">${quizScore} / ${total}</div>
+          <div class="msg">${msg}</div>
+          <div class="sub-msg">You got ${pct}% correct</div>
+          <button class="reset-btn" onclick="buildQuiz()">🔄 Retry Quiz</button>
+        </div>
+      `;
+      return;
+    }
+
+    const q = quizQuestions[quizIndex];
+    const letters = ['A', 'B', 'C', 'D'];
+    let optionsHtml = '';
+    q.options.forEach((opt, idx) => {
+      optionsHtml += `<div class="quiz-opt" data-idx="${idx}" onclick="selectQuizOption(${idx})">
+        <span class="letter">${letters[idx]}.</span> ${opt}
+      </div>`;
+    });
+
+    const askText = q.askEnglish ? 'English meaning' : 'Nepali meaning (नेपाली अर्थ)';
+
+    container.innerHTML = `
+      <div class="quiz-header">
+        <span class="q-counter">📝 <span>${quizIndex + 1}</span> / ${quizQuestions.length}</span>
+        <span class="q-score">✅ ${quizScore}</span>
+      </div>
+      <div class="quiz-question">
+        <div class="q-stem">
+          What is the <span class="highlight-word">"${q.word}"</span> ? <br>
+          <span style="font-size:0.9rem; color:#94a3b8; font-weight:400;">(Choose the ${askText})</span>
+        </div>
+        <div class="quiz-options" id="quizOptions">
+          ${optionsHtml}
+        </div>
+      </div>
+      <button class="quiz-next-btn" id="nextQuizBtn" disabled onclick="nextQuizQuestion()">Next Question →</button>
+    `;
+
+    quizAnswered = false;
+  }
+
+  function selectQuizOption(selectedIdx) {
+    if (quizAnswered) return;
+    const q = quizQuestions[quizIndex];
+    const correct = q.correctIndex;
+    const isCorrect = (selectedIdx === correct);
+
+    if (isCorrect) quizScore++;
+
+    const options = document.querySelectorAll('.quiz-opt');
+    options.forEach((el, idx) => {
+      el.classList.add('disabled-opt');
+      if (idx === correct) el.classList.add('show-correct');
+      if (idx === selectedIdx && !isCorrect) el.classList.add('wrong');
+      if (idx === selectedIdx && isCorrect) el.classList.add('correct');
+    });
+
+    quizAnswered = true;
+    document.getElementById('nextQuizBtn').disabled = false;
+
+    // Update score in header
+    const scoreSpan = document.querySelector('.q-score');
+    if (scoreSpan) scoreSpan.textContent = `✅ ${quizScore}`;
+  }
+
+  function nextQuizQuestion() {
+    quizIndex++;
+    renderQuizQuestion();
+  }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  TAB SWITCHING
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+
+      const tab = this.dataset.tab;
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`panel-${tab}`).classList.add('active');
+
+      // Reset flashcard flip when switching away and back
+      if (tab === 'flash') {
+        if (isFlipped) {
+          document.getElementById('flashCard').classList.remove('flipped');
+          isFlipped = false;
+        }
+      }
+      if (tab === 'quiz') {
+        // If quiz hasn't been built yet, build it
+        if (quizQuestions.length === 0) buildQuiz();
+      }
+    });
+  });
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  KEYBOARD SHORTCUTS (for flashcards)
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  document.addEventListener('keydown', (e) => {
+    const flashPanel = document.getElementById('panel-flash');
+    if (!flashPanel.classList.contains('active')) return;
+
+    if (e.key === 'ArrowRight') nextCard();
+    if (e.key === 'ArrowLeft') prevCard();
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      flipCard();
+    }
+  });
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  //  INIT
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  renderFlashcard();
+  buildQuiz(); // pre-build quiz so it's ready
+</script>
+</body>
+</html>
